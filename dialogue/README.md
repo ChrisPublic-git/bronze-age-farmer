@@ -51,3 +51,25 @@ else
   (`affinity_smith`, `village_favor`). Never displayed as meters.
 - Seed future beats in dialogue early (Mara's tribute warning, the Smith's
   Ea-Nasir grumble) — cheap foreshadowing, no code.
+
+## Check your work (the linter)
+
+After editing dialogue, run the linter. It catches the mistakes that fail
+SILENTLY and prints exactly the file + line:
+
+```
+/Applications/GODOT/Godot.app/Contents/MacOS/Godot --headless \
+  --path "/Volumes/The Boneyard/GODOT_projects/BronzeAgeFarmer" \
+  -s tools/lint_dialogue.gd
+```
+
+It flags:
+- a choice condition written `[if ...]` without the closing ` /]`
+- a `=> jump` to a title that doesn't exist in that file
+- a flag READ but never SET anywhere (a typo — it would always read 0)
+- (warnings) flags SET but never READ, and duplicate titles
+
+It also rewrites **`dialogue/FLAGS.md`** — a glossary of every story flag and
+where it's set/read. Check there when you can't remember a flag's name.
+"SET but never READ" flags are often intentional (affinity counters and
+`*_reckoning` flags set now, paid off by later content) — warnings, not errors.
