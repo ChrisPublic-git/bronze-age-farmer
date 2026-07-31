@@ -2,6 +2,8 @@
 if GameState.get_var("forge_lit") == 0
 	Smith: The forge sleeps until you work the bellows, chieftain. Last summer's lesson — have you forgotten it already?
 	=> END
+if GameState.get_var("affinity_smith") >= 3
+	Smith: You again — and welcome. There are chieftains I'd not let breathe on my crucible. You stopped being one of them a while back.
 Smith: The fire is hungry and the crucible is clean. Show me what the roads sold you.
 - Smelt the fen copper [if InventoryManager.count("copper_ore") >= 2 /]
 	do InventoryManager.remove_item("copper_ore", 2)

@@ -5,6 +5,8 @@ if GameState.get_var("meteor_fallen") == 0
 if GameState.get_var("sky_iron_pledged") == 1
 	Smith: When the snow breaks, chieftain. Sky-iron waits better than we do — it has had practice.
 	=> END
+if GameState.get_var("affinity_smith") >= 4
+	Smith: Sit — no, you never sit, your father never sat either, good. Then hear a smith who has trusted three chieftains and buried two of them.
 Smith: You saw it. The whole valley saw it. That was no falling star, chieftain — that was METAL. Iron that fell already smelted, straight from the gods' own crucible.
 Smith: Bronze bends, bronze breaks, and bronze begs for tin we do not have. But sky-iron... a blade of that would name this valley for a thousand years.
 - "When the snow breaks, we go to the deep woods and take it."

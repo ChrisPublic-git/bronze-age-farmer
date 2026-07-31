@@ -5,6 +5,10 @@ if GameState.get_var("sword_forged") == 1
 if InventoryManager.count("sky_iron") == 0
 	Smith: The sky-stone still sleeps out in the deep woods, chieftain. Fetch it home, and then we will talk about legends.
 	=> END
+if GameState.get_var("affinity_smith") >= 5
+	Smith: When you were a green boy with a timber sled, I thought this valley was finished. I have never been so glad to be a fool. Reckon this blade the apology I owe you.
+elif GameState.get_var("affinity_smith") >= 3
+	Smith: We have kept a forge lit together three years, chieftain — longer than most marriages in this valley. Let us make a thing that outlasts us both.
 Smith: The sky-iron is stubborn. It does not melt — it ARGUES. But hammered hot against a bronze spine... this could be a blade no valley on this river has seen.
 Smith: Give me the word and three days of charcoal. And I want the Sisters on the hilt. Your father would ask it.
 - "Forge it. The Sisters on the hilt."
