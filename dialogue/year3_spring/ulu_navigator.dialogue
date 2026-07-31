@@ -1,5 +1,7 @@
 ~ start
 if GameState.get_var("ship_pledged") == 1
+	if GameState.get_var("affinity_ulu") >= 1
+		Ulu: You keep coming down to the water to check on us. I have started to expect it — and I expect no one, as a rule.
 	Ulu: High tide, midsummer, every strong back the valley can spare. My captain holds the ship until then — and holds her temper, which is harder.
 	=> END
 Ulu: You are the valley chieftain? Ulu. Navigator of the ship aground in your estuary — forty oars, out of the far coast, riding too deep with copper and tin when the wind died on us.

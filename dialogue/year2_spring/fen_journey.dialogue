@@ -1,5 +1,7 @@
 ~ start
 if GameState.get_var("visited_fen") == 1
+	if GameState.get_var("affinity_fen") >= 1
+		Forge-Mistress Senna: The grain-chief, back again. Sit by the smoke — you have earned a place at it, which is more than most.
 	The road east is a known thing now. The fens smell of smoke and wet reed, and the pile-houses creak like ships at anchor.
 	=> END
 if GameState.get_var("fen_contact") == 0

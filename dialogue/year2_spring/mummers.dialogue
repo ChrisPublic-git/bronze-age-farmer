@@ -1,5 +1,7 @@
 ~ start
 if GameState.get_var("mummers_reencountered") == 1
+	if GameState.get_var("affinity_troupe") >= 1
+		Healer: For you, patron — the good wine, the one we do not water. Sit, sit. The show is free to friends of the troupe.
 	Healer: The chief who counts twice! Our FAVORITE audience. No, no — today we sell nothing. Today we rehearse.
 	=> END
 Healer: Approach, approach! Wandering healers, blessed in seven valleys! Today only: the tincture that cures toothache, fear of geese, and disappointing sons!

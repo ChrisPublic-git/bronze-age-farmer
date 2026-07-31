@@ -1,5 +1,7 @@
 ~ start
 if GameState.get_var("ship_refloated") == 1
+	if GameState.get_var("affinity_ulu") >= 2
+		Ulu: My captain asked what manner of chieftain hauls a stranger's ship off a bar for nothing. I told her — the manner worth crossing a sea for. She agreed, and she agrees with no one.
 	Ulu: She swims. My captain has renamed her luck after your valley — sailors are sentimental about rescues and stingy about everything else.
 	=> END
 if GameState.get_var("ship_pledged") == 0

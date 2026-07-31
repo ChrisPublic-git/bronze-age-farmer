@@ -64,6 +64,15 @@ func _ready():
 	var s_warm = await _walk_text(smelt, "start")
 	check(("welcome" in s_warm) and not ("welcome" in s_cold), "the smelt greeting warms with affinity")
 
+	# Ulu warms on repeat visits once the pact is sworn.
+	var ulu = _load("res://dialogue/year3_spring/ulu_navigator.dialogue")
+	GameState.set_var("ship_pledged", 1)
+	GameState.set_var("affinity_ulu", 0)
+	var u_cold = await _walk_text(ulu, "start")
+	GameState.set_var("affinity_ulu", 2)
+	var u_warm = await _walk_text(ulu, "start")
+	check(("expect no one" in u_warm) and not ("expect no one" in u_cold), "Ulu warms once she has come to trust you")
+
 	if failures == 0:
 		print("AFFINITY SMOKE: PASS")
 	else:
