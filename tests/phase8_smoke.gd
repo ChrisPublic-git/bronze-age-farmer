@@ -101,8 +101,13 @@ func _ready():
 	# --- interact opens the balloon in-world ---
 	var smith_npc = nature.get_node("SmithNPC")
 	player.global_position = smith_npc.global_position + Vector2(0, 14)
-	for i in 3:
+	# wait for the proximity Area2D to actually register the player before
+	# pressing (teleport + area detection takes a few physics frames)
+	for i in 30:
 		await get_tree().physics_frame
+		if smith_npc.player_near:
+			break
+	check(smith_npc.player_near, "player registered within the NPC's talk range")
 	var press = InputEventAction.new()
 	press.action = "interact"
 	press.pressed = true

@@ -36,4 +36,5 @@ func open_dialogue():
 	var resource = DialogueManager.create_resource_from_text(text)
 	var balloon = preload("res://scenes/ui/dialogue_balloon.tscn").instantiate()
 	get_tree().root.add_child(balloon)
+	balloon.speaker_world_position = global_position  # let the camera frame us both
 	balloon.start(resource, start_title)

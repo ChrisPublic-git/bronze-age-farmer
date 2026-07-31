@@ -15,6 +15,11 @@ var resource
 var dialogue_line
 var waiting_for_input = false
 
+## World position of who's speaking, so the camera can frame the midpoint
+## between the player and them. Vector2.INF = no specific speaker (an
+## auto-played scene), and the camera just leans in on the player.
+var speaker_world_position := Vector2.INF
+
 @onready var name_plate = $Box/NamePlate
 @onready var portrait = $Box/Portrait
 @onready var dialogue_label = $Box/DialogueLabel
