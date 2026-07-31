@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://bodmmibd77wjs"
+path="res://.godot/imported/fen_journey.dialogue-9983975bfd9c502cbc3feae0a0dd2c15.tres"
+
+[deps]
+
+source_file="res://dialogue/year2_spring/fen_journey.dialogue"
+dest_files=["res://.godot/imported/fen_journey.dialogue-9983975bfd9c502cbc3feae0a0dd2c15.tres"]
+
+[params]
+
+defaults=true

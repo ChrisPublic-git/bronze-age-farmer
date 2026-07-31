@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://bo648hhj1llc8"
+path="res://.godot/imported/wall_gate.dialogue-107edbcd8f8e54aee9d43357d71803d3.tres"
+
+[deps]
+
+source_file="res://dialogue/year2_winter/wall_gate.dialogue"
+dest_files=["res://.godot/imported/wall_gate.dialogue-107edbcd8f8e54aee9d43357d71803d3.tres"]
+
+[params]
+
+defaults=true

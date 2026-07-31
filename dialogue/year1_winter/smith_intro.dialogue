@@ -1,0 +1,29 @@
+~ start
+if GameState.get_var("smith_quest_done") == 1
+	Smith: The forge breathes again. Bring me ore worth the charcoal — and pray it is not from that Ea-Nasir.
+	=> END
+Smith: Cold forge, colder winter. No tin left in the whole valley, boy.
+if GameState.get_var("village_favor") > 0
+	Smith: ...Though folk say you kept the grain store honest through the hunger. Maybe you are not hopeless.
+	Smith: Bring me a sled of timber — ten good logs — and I will show you what a bellows is for.
+	- Hand over the timber sled [if InventoryManager.count("timber") >= 10 /]
+		do InventoryManager.remove_item("timber", 10)
+		do GameState.set_var("smith_quest_done", 1)
+		do GameState.adjust_var("affinity_smith", 2)
+		Smith: ...Dry, straight, and none of it green. Your father's son after all.
+		Smith: Come at dawn. We relight the forge, and you will work the bellows until your arms learn the song.
+		=> END
+	- Ask about the forge
+		do GameState.adjust_var("affinity_smith", 1)
+		Smith: Bellows, charcoal, and two strong arms. We have none of the three.
+		=> END
+	- Leave quietly
+		=> END
+else
+	Smith: And I do not waste what breath I have on an untested chieftain.
+	- Ask about the forge
+		do GameState.adjust_var("affinity_smith", 1)
+		Smith: Bellows, charcoal, and two strong arms. We have none of the three.
+		=> END
+	- Leave quietly
+		=> END

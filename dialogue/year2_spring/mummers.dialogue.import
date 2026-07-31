@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://wphepv3bfm6w"
+path="res://.godot/imported/mummers.dialogue-b43b569ce7fc3951163b84b21ee52205.tres"
+
+[deps]
+
+source_file="res://dialogue/year2_spring/mummers.dialogue"
+dest_files=["res://.godot/imported/mummers.dialogue-b43b569ce7fc3951163b84b21ee52205.tres"]
+
+[params]
+
+defaults=true

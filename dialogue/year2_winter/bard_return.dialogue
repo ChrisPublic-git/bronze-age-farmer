@@ -1,0 +1,18 @@
+~ start
+if GameState.get_var("fen_contact") == 1
+	Bard: The fen-folk expect you when the ice breaks, chieftain. Bring grain — and your best manners. Trade is a song with strict verses.
+	=> END
+Bard: Back again, with colder feet and warmer news! I wintered three nights in the fen village, chieftain.
+if GameState.get_var("scouted_beyond") == 1
+	Bard: And they know of YOU. Your scouts were seen from the water. The fen-folk see everything from the water.
+Bard: Their forge-mistress asks after your village. They are short of grain; you are short of metal. I believe that is what traders call a beginning.
+- Send a gift of keeping-grain with the Bard [if InventoryManager.count("dried_emmer") >= 1 /]
+	do InventoryManager.remove_item("dried_emmer", 1)
+	do GameState.set_var("fen_contact", 1)
+	do GameState.adjust_var("affinity_fen", 1)
+	Bard: Generous! I shall compose the gift a verse to travel in. Expect an answer when the river runs free.
+	=> END
+- "When the ice breaks, I will go myself."
+	do GameState.set_var("fen_contact", 1)
+	Bard: Bold! Then I will sing ahead of you. First impressions travel faster on music.
+	=> END

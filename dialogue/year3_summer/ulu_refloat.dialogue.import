@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://duybsubgerpde"
+path="res://.godot/imported/ulu_refloat.dialogue-c60593ec230a3bd2657ec6825b7f78f2.tres"
+
+[deps]
+
+source_file="res://dialogue/year3_summer/ulu_refloat.dialogue"
+dest_files=["res://.godot/imported/ulu_refloat.dialogue-c60593ec230a3bd2657ec6825b7f78f2.tres"]
+
+[params]
+
+defaults=true

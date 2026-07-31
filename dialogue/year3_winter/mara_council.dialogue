@@ -1,0 +1,35 @@
+~ start
+if GameState.get_var("year3_council_done") == 1
+	Elder Mara: The council has spoken and the winter is for preparing. Spring decides the rest.
+	=> END
+if GameState.get_var("relocation_stance") == 1
+	Elder Mara: The elders howled, as promised. And then they packed, as promised. Come thaw, the scouting caravan crosses the wall for good ground.
+	Elder Mara: One cart. Six baskets' weight and no more — the fords allow nothing else. So choose what the caravan is FOR, chieftain.
+	- Load seed-grain and tools. We go to build.
+		do GameState.set_var("caravan_load", 1)
+		do GameState.set_var("year3_council_done", 1)
+		Elder Mara: Builders, then. Hungry builders, if the hunting runs thin — but fields where we land. Your father's son.
+		=> END
+	- Load food and fodder. We go to survive the going.
+		do GameState.set_var("caravan_load", 2)
+		do GameState.set_var("year3_council_done", 1)
+		Elder Mara: Fed, slow, and safe. No one buried on the road. There are worse doctrines, chieftain.
+		=> END
+	- Load bronze and gift-goods. We go to be welcomed.
+		do GameState.set_var("caravan_load", 3)
+		do GameState.set_var("year3_council_done", 1)
+		Elder Mara: Politics on a cart. If the fens and the lake speak for us, every door on the river opens. If they do not — we arrive rich and friendless.
+		=> END
+else
+	Elder Mara: You chose the fathers' ground, so the ground must be made to hold us. That means the fens' fish, the lake's tin, and every neighbor's goodwill — bound tight.
+	Elder Mara: Winter is for choosing where the first envoy goes when the ice breaks. Choose, chieftain.
+	- Bind the fens first. Grain for fish, sworn yearly.
+		do GameState.set_var("ally_focus", 1)
+		do GameState.set_var("year3_council_done", 1)
+		Elder Mara: Senna deals true and remembers kindness. A good first knot.
+		=> END
+	- Bind the lake first. Tin terms, sworn at the pass.
+		do GameState.set_var("ally_focus", 2)
+		do GameState.set_var("year3_council_done", 1)
+		Elder Mara: Hard bargainers respect early arrivals. Bring the ingot and your best face.
+		=> END

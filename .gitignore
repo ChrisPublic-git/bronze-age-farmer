@@ -1,0 +1,15 @@
+# Godot 4 cache/import data
+.godot/
+
+# macOS
+.DS_Store
+
+# Local Netlify folder
+.netlify
+
+# Exported builds (regenerate via Godot export presets)
+build/
+
+# Staging dump of downloaded third-party asset packs (licenses unconfirmed;
+# only vetted art is copied into assets/). See CREDITS.md.
+BronzeAgeFarmer_raw_assets/

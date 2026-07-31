@@ -1,0 +1,19 @@
+~ start
+if GameState.get_var("seeds_given") == 1
+	Elder Mara: The Sisters have set, chieftain. Every seed in the ground before the moon fills.
+	=> END
+Elder Mara: Thaw. You can smell it — the river talking again under the ice.
+Elder Mara: Look up tonight. The Seven Sisters are gone from the sky. Your father would tell you what that means.
+- "When they go from the sky, you plant."
+	Elder Mara: So he did teach you. Here — the seed grain we guarded all winter. Six measures. Spend them like they were blood.
+	do InventoryManager.add_item("emmer_seed", 6)
+	do GameState.set_var("seeds_given", 1)
+	do GameState.adjust_var("village_favor", 1)
+	Elder Mara: And chieftain — the river road is open again. If men come asking the king's tribute, count twice and pay once.
+	=> END
+- "It means winter is finally over."
+	Elder Mara: It means SOWING. Here — the seed grain, six measures. In the ground before the moon fills, or we starve twice.
+	do InventoryManager.add_item("emmer_seed", 6)
+	do GameState.set_var("seeds_given", 1)
+	Elder Mara: And mind the river road. Tribute men come with the thaw. Count twice, pay once.
+	=> END

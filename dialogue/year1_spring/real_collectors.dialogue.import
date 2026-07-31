@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://ur6p5kewigqd"
+path="res://.godot/imported/real_collectors.dialogue-b48e92ed7f94f2b642f7a3b2a2e733e2.tres"
+
+[deps]
+
+source_file="res://dialogue/year1_spring/real_collectors.dialogue"
+dest_files=["res://.godot/imported/real_collectors.dialogue-b48e92ed7f94f2b642f7a3b2a2e733e2.tres"]
+
+[params]
+
+defaults=true

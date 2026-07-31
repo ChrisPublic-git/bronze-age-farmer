@@ -1,0 +1,539 @@
+# Bronze Age Farmer — Design Notes
+
+Running log of decisions made while translating the narrative bible into
+concrete systems. Newest entries at the bottom of each section.
+
+## Scope decisions (confirmed with user, 2026-07-15)
+
+- **Project location:** standalone project at `GODOT_projects/BronzeAgeFarmer`,
+  sibling to SunnyLand / Wizardland — not inside an existing repo.
+- **Engine:** Godot **4.5** (the CLI installed on this machine), not the 4.3
+  named in the brief. Everything in the build plan uses APIs that are the same
+  in both. CLI: `/Applications/GODOT/Godot.app/Contents/MacOS/Godot`.
+- **Platform/input:** desktop only for now; every input action gets both
+  keyboard and gamepad bindings from day one so the unified combat grammar
+  (press = hit, hold = block, hold-and-aim) works on both.
+- **Save location:** `user://` (Godot default per-platform app-data dir),
+  via custom Resources per Phase 7.
+
+## Content boundaries (hard constraints — amended 2026-07-15)
+
+- **No sexual content of any kind exists anywhere in this game, ever.**
+- Narrative is organized as **Season Chapters** — Winter/Spring/Summer/Fall
+  across 3 years, 12 chapters, written ONE chapter at a time in Phase 8.
+- **Canonical ages (user decision 2026-07-16):** the protagonist is **18 at
+  Year 1 Winter** and ~21 by Year 3 Summer. Ulu is his adult peer (18+ from
+  first meeting). The earlier 14-start and its timeline-arithmetic problem
+  are superseded. The "too young, untested" theme stays — he is the
+  youngest chieftain the valley has known, not a child.
+- Romance pacing is now a *narrative* choice, not a compliance gate: Ulu is
+  friendship/alliance through Years 1–2, with a tasteful, non-sexual,
+  dialogue-based courtship thread no earlier than Year 3 — earned slowly,
+  matching the game's restrained tone. Family relationships are never
+  romantic. (And regardless of ages: this game contains no sexual content,
+  full stop.)
+- Violence exists (Old Mr. Brown, ambush trails, the kingdom's threat) but is
+  survival-framed and non-graphic, matching the muted, tactile tone.
+
+## Dialogue system (Phase 7 spec, amended 2026-07-15)
+
+- **Dialogue Manager addon**; all conversations as external `.dialogue`
+  files under `dialogue/<yearN_season>/` (e.g. `dialogue/year1_winter/`),
+  never embedded in GDScript.
+- Custom classic-RPG balloon replacing the default: bottom-anchored bordered
+  box, name plate, optional portrait, typewriter reveal, blinking continue
+  indicator, vertical choice list — carved-wood/inked-icon diegetic styling.
+- Branching via DM condition/mutation syntax on hidden state variables
+  (`affinity_ulu`, `village_favor`, ...) — never surfaced as meters.
+
+## Rendering & display (Phase 1)
+
+- Forward+ renderer (Godot default; nothing written to project.godot).
+- Base resolution 640x360; test window override 1280x720.
+- Stretch: `viewport` / `keep` / `integer` for pixel-perfect scaling.
+- Default texture filter: **Nearest** (crisp pixel art).
+
+## Input map (Phase 1)
+
+| Action | Keyboard | Mouse | Gamepad |
+|---|---|---|---|
+| `move_left/right/up/down` | WASD + arrows | — | left stick (axes 0/1) |
+| `hit` | Space | Left click | bottom face button (A/Cross) |
+| `interact` | E | — | left face button (X/Square) |
+
+- `hit` is the *only* combat/tool input by design (Design Pillar: unified
+  control grammar). Press = strike/use, hold = block/parry, hold-and-release =
+  aim (bow/sling/atlatl). States interpret the hold, not separate actions.
+- Physical keycodes are used so WASD works on non-QWERTY layouts.
+
+## House style
+
+- Plain GDScript with tabs, following the user's established style in their
+  other Godot projects. One folder per entity, scene + script together.
+- Exception to "no class_name": the Phase 2 reusable base classes
+  (`NodeStateMachine`, `NodeState`, components) get `class_name` so scenes can
+  reference them as node types — that's the point of them being base classes.
+- Small, signal-driven, decoupled components (Hit/Hurt/Damage/Collectible
+  pattern) over monolithic scripts.
+
+## Art standard (Phase 3, user decision 2026-07-15)
+
+- **Guiding standard: Cainos "Pixel Art Top Down — Basic" v1.2.3** (user's
+  pick; "spectacular" — all future art must sit comfortably next to it).
+  Concretely that means: **32×32 tiles**, muted olive/sage greens and cool
+  stone greys, soft dark outlines, painterly cluster shading, restrained
+  dithering, small warm accents (terracotta pots) — which happens to match
+  the "beauty in scarcity" palette brief exactly.
+- The pack covers environment only. Its "player" is a mascot block — **no
+  usable character art**, so characters stay programmer-placeholder until a
+  sheet matching these proportions/palette is found or commissioned.
+- Pack gaps filled with generated placeholders in the same palette: water
+  (animated) and tilled dirt (terrain blob), via `tools/gen_placeholder_art.gd`.
+- Cainos slab/path tiles are *scatter* tiles by design (no terrain
+  transitions); grass variants are painted randomly. Terrain-set autotiling
+  is used for Tilled Dirt (16-tile MATCH_SIDES blob).
+- License confirmation for all staged packs is tracked in CREDITS.md.
+
+## Movement & depth systems (Phase 4, per user's technical direction)
+
+- **Movement:** states set `velocity`, then call `move_and_slide()` with no
+  arguments — never manual `position += velocity * delta` (skips collision).
+  Player CharacterBody2D uses `motion_mode = Floating` (top-down, no gravity).
+- **Y-sort structure:** Y-sort is OFF on the Game root (it would shuffle the
+  ground TileMapLayers, which all sit at y=0). The **Nature TileMapLayer is
+  the single shared sort parent** — player, NPCs, trees, and buildings all
+  live under it, because Y-sort only compares siblings.
+- **Ground-contact origin convention:** every sorted entity keeps its node
+  origin at the feet/base; sprites are offset upward to compensate (player:
+  `centered = false, offset = (-16, -30)`). Scene tiles use TileData
+  y_sort_origin the same way.
+- **Canopy reveal (built now, applied to trees in Phase 5):**
+  `assets/shaders/canopy_reveal.gdshader` — smoothstep alpha fade around
+  `player_world_position`, a **global shader uniform** registered in
+  project.godot and written ONCE per frame by the player via
+  `RenderingServer.global_shader_parameter_set()`. Never set per-tree
+  shader params. Canopies are separate Sprite2Ds above the sort, trunks are
+  the Y-sorted StaticBody2D that collides/chops.
+- **Gotchas learned:** (1) hand-authored .tscn node-reference exports need
+  `node_paths=PackedStringArray(...)` in the node header or the property
+  silently loads as null; (2) NodeStateMachine defers initial-state entry
+  until `owner.ready` because parents' @onready vars don't exist while
+  children ready; (3) headless runs return null for shader globals — verify
+  those in windowed runs.
+- Placeholder player sheet (3 rows down/up/side × 6 cols idle/walk/action)
+  is generated by `tools/gen_placeholder_player.gd`; SpriteFrames built by
+  `tools/build_player_frames.gd`. Side row faces right, `flip_h` for left.
+
+## NPCs & navigation (Phase 6)
+
+- NPCs (goat, boar, bear) reuse the player's NodeStateMachine. Movement runs
+  through **NavigationAgent2D avoidance**: states set `nav_agent.velocity`
+  (desired), `velocity_computed` returns the safe velocity, and the NPC base
+  applies it via move_and_slide() — same no-manual-position rule as the player.
+- Wander targets come from `NavigationServer2D.map_get_random_point` inside
+  the meadow NavigationRegion2D; Idle pauses are randomized per entry
+  (1–3s). First-frames guard: if the nav map hasn't synced (iteration id 0),
+  Wander finishes immediately and Idle retries.
+- **Old Mr. Brown** (bear.gd extends npc.gd) layers a threat system on top:
+  an 80px ThreatRange Area2D sets `threat_target`, Idle/Wander check it via
+  `owner.get("threat_target")` (null on non-threat species), and Chase
+  re-targets every 0.2s at higher speed. Harm-on-contact is deferred to the
+  save-point failure system (Phase 7+), per "save points, not death".
+- Known placeholder gap: the nav polygon is a plain meadow rectangle — tree
+  bases/hut aren't carved out, so NPCs can path into them and slide around
+  via collision. Carve obstacles (or bake at runtime) when real maps arrive.
+
+## Phase 7 systems (decisions)
+
+- **Autoload spine:** ToolManager, GameState (hidden vars), InventoryManager,
+  DayNightCycle, SaveManager, DialogueManager. Seasons live INSIDE
+  DayNightCycle (one time source; `season_changed` every 7 days, starts
+  winter per the narrative). Both former open questions now resolved.
+- **Dialogue Manager pinned at 3.10.1** (cloned 2026-07-16). Gotcha: the
+  typewriter label script lives at
+  `addons/dialogue_manager/nodes/dialogue_label/dialogue_label.gd`.
+  Custom balloon: `scenes/ui/dialogue_balloon.tscn` (carved-wood, name
+  plate, portrait slot, typewriter, blinking indicator, choice list).
+  Conversations are `.dialogue` files under `dialogue/<yearN_season>/`;
+  branching/mutations go through GameState hidden vars (no meters).
+- **Save system:** SceneDataResource snapshot (time, season, inventory,
+  hidden state, player pos, variable save point) + NodeDataResource per
+  "persist_node" (crops implement save_data/apply_save). Failure states call
+  SaveManager.respawn_at_save_point() — never a game-over screen.
+- **Crops:** stage-per-day growth gated on watering; watering/harvest run
+  through the normal tool grammar (Water jar / Sickle HurtComponents).
+  Watered feedback is a subtle damp tint — deliberately not a status icon.
+- **Diegetic inventory:** clay counting-tokens on a wood board (hidden when
+  empty). Numeric tallies are carved-count style, not a meter; acceptable
+  under Pillar 1 (quantities are diegetic bookkeeping, not hidden state).
+- **Audio:** Music/SFX buses in default_bus_layout.tres; generated thump
+  SFX through an AudioStreamRandomizer (pitch-varied) on player swings —
+  the template for all future ambient/NPC audio.
+
+## Phase 8 — chapter architecture (Year 1 Winter built)
+
+- Chapters are self-contained orchestration nodes (`game/chapters/<id>.gd`);
+  only the active season chapter loads. Each spawns its cast (villager
+  scenes with per-NPC dialogue files), plays its opening beat, and leaves
+  all persistent consequences in GameState hidden vars — so save/load and
+  later chapters read one source of truth.
+- Talkable NPCs: `scenes/npcs/villager.tscn` (InteractableComponent range +
+  interact press → balloon). Dialogue is runtime-parsed from text files.
+- **Y1 Winter beats:** father's passing (succession flags), Elder Mara's
+  regency choice (village_favor branch; her warning seeds the tribute-men
+  arrival for Y1 Spring — that's where the fraud twist lands), the Smith's
+  timber-sled quest (inventory-gated response consuming 10 timber, unlocks
+  smithing mentorship, "done" line seeds Ea-Nasir).
+- Cast naming: "Elder Mara" is an invented name for the lead regent (the
+  bible names the role, not the person). Flag for user approval.
+- Test-harness gotcha: `Input.action_press()` doesn't reach
+  `_unhandled_input` — dispatch a real `InputEventAction` via
+  `Input.parse_input_event()` instead.
+
+## Y1 Spring (chapter 2)
+
+- **Chapter advancement is season-driven:** game.gd maps
+  (current chapter, new season) -> next chapter and swaps the orchestration
+  node; cast cleanup via the "chapter_cast" group. Chapter id persists in
+  GameState so saves resume mid-chapter.
+- **Sowing:** interact on empty tilled soil with `emmer_seed` plants a crop
+  (one per cell). Seeds are granted narratively by Mara's thaw scene —
+  mechanics unlock through story, not menus.
+- **The fraud:** false collectors (mummers) arrive first; pay/refuse/stall
+  all set flags; the real Taxman spawns after the encounter resolves and
+  the reveal branches on whether you paid (favor swing both ways). The
+  troupe is now a live recurring thread ("the mummers went upriver").
+- Both smoke tests (winter regression + spring) pass.
+
+## Y1 Summer (chapter 3)
+
+- **Summer wilt rule (crop.gd):** in summer, a dry day withers a crop one
+  stage (min 0). Telegraphed by Mara's heat line, never by an icon.
+- **Bellows minigame** (`scenes/minigames/bellows_minigame.tscn`): the
+  flame IS the interface — swells per pump, starves on rest; survive to the
+  pour. Success lights the forge (`forge_lit`), casts the first
+  `bronze_sickle` (metal-ages ladder rung 1), +affinity_smith. Failure
+  resets `bellows_started` for a free retry via the Smith. Dialogue
+  triggers minigames via flags the chapter node watches — the pattern for
+  the loom/festival minigames.
+- **Bard debut:** his verse is world-state-reactive (mocks the mummers
+  affair if `fraud_revealed`, else sings the fen-village rumor); either way
+  seeds `fen_rumor` for the Act 2 fen village.
+- All three chapter smoke tests pass together (winter, spring, summer).
+
+## Y1 Fall (chapter 4) — Year 1 complete
+
+- **Harvest bonuses stack diegetically:** base yield 2, +1 owning the
+  bronze sickle (metal ladder), +1 under `blessing_yield` (festival). No
+  numbers shown; players feel it in the granary.
+- **Festival offering rite** (`scenes/minigames/festival_offering.tscn`):
+  timing game on the hearth-fire pulse, 3 throws; blessing = good throws
+  (+1 if village_favor >= 2, the village's own fervor); feeds nature_favor
+  and sets blessing_yield when >= 2. Pillar 6 delivered: rites grant real,
+  mechanical blessings scaled by hidden favor.
+- **Drying rack:** emmer -> dried_emmer in batches of 3; the intake side of
+  the preservation layer (spoilage lands with the calorie system).
+- **Mara's reckoning** closes Act 1's opening movement: "the land is thin"
+  — aiming Year 2 at scouting/relocation. Branch acknowledges festival
+  strength.
+- All four Year 1 chapter tests pass together.
+
+## Y2 Winter (chapter 5)
+
+- **Consequence chapter:** Mara's stores count reads Y1's preservation
+  directly (dried_emmer >= 3 -> village eats, favor up; else lean_winter +
+  favor down). Choices echo across chapters via nothing but hidden vars.
+- **The threshold made mechanical:** the wall gate is an interactable whose
+  crossing option is provision-gated (2 dried_emmer) — leaving home costs,
+  per the pillar. Scout event names Old Mr. Brown and sights the fen
+  village; Bard follow-up reacts if scouts were seen.
+- **Fen contact opened:** gift or promise, both set fen_contact; the gift
+  starts hidden affinity_fen. Y2 Spring owes the fen-folk's answer.
+- **⚠ DM 3.10 syntax bug found & fixed everywhere:** response conditions
+  MUST be `[if cond /]` — plain `[if cond]` is silently literal text and
+  the choice always shows. Also: DM returns unallowed responses flagged
+  `is_allowed=false`; the balloon now hides them (no greyed teasers), and
+  smoke tests count allowed responses only. Cheat sheet updated.
+
+## Map workflow (baked 2026-07-18)
+
+- Terrain now lives as baked TileMapLayer data inside game.tscn — **edit
+  the map by opening game.tscn in the Godot editor and painting** (terrain
+  autotiling, animated water, and scene tiles all work in the palette).
+- `tools/bake_village_map.gd` regenerates the original demo layout
+  (fixed-seed) — it OVERWRITES hand edits; it exists for reset/reference,
+  not as part of the normal workflow. game.gd no longer paints ground.
+
+## Y2 Spring (chapter 6)
+
+- **Fen journey** rides the wall gate: refused if unsung (fen_contact
+  required), first grain->copper trade with Forge-Mistress Senna
+  (affinity_fen), and her Ea-Nasir warning lands the same beat he debuts.
+- **Ea-Nasir** sells `ea_nasir_copper` (distinct item from honest
+  `copper_ore`) — the Y2 Summer smelt pays off the difference.
+- **Mummers as healers:** the recognize option exists only for fraud
+  survivors ([if fraud_revealed /]); calling them out warms affinity_troupe
+  and seeds their Act 3 heist skills ("a crowd distracted, a wall climbed,
+  a very convincing funeral").
+- Cast naming: "Forge-Mistress Senna" invented for the fen leader — flag
+  for user approval alongside Elder Mara.
+- Full suite: 7 chapter/system tests pass together.
+
+## Y2 Summer (chapter 7)
+
+- **The smelt pays off spring's purchases:** copper_ore -> bronze_ingot
+  (arsenical rung; smith warns it's a "liar's metal" -> tin_rumor names the
+  lake village). ea_nasir_copper -> slag + forge_scare (the brief's
+  forge-fire risk event, story-form, favor hit) + the complaint-tablet
+  line ("EA-NASIR SELLS BAD COPPER") — the Nanni tablet wink.
+- Items are the memory: honest vs. bad copper stayed distinct items from
+  purchase to pour, so the payoff needed zero extra plumbing.
+- Mara reacts to both outcomes independently (scare scold + ingot pride).
+- Suite: 8 tests green.
+
+## Y2 Fall (chapter 8) — Year 2 complete
+
+- **Festival flags reset per fall** (chapter _ready zeroes festival_done/
+  started/harvest_blessing/blessing_yield): each year's rite stands alone;
+  blessings last exactly one year. Same offering minigame reused.
+- **Lake village first contact:** envoy arrives as passes close; doctrine
+  is toll-keeping/exact-terms (fen = trade, lake = tolls+strength). Showing
+  the bronze_ingot earns tin_promise (first-thaw terms) + affinity_lake.
+  Ötzi nod: "found in spring — still crossing."
+- **Relocation stance recorded:** Mara's second reckoning asks it plainly;
+  relocation_stance = 1 (scout new ground) / 2 (stay and ally harder) —
+  Year 3 reads this. Either answer is valid per Pillar 4.
+- Test gotcha for future chapters: if a dialogue sets flags mid-walk
+  BEFORE its responses (lake_envoy), tests must collect text and responses
+  in ONE walk — a second walk-from-start hits the done-state.
+- Suite: 9 tests green. Lake envoy unnamed for now (role-title only).
+
+## Y3 Winter (chapter 9)
+
+- **Meteor auto-scene** (year1_winter pattern): falls out of the Sisters'
+  corner into Old Mr. Brown's wood — sword arc opens; retrieval is the Y3
+  Spring bear beat (sky_iron_pledged gates it).
+- **Council pays out the stance:** movers pick a caravan-load doctrine
+  (caravan_load 1 build / 2 survive / 3 be-welcomed — Pillar 4's
+  what-to-carry choice in story form; the mechanical pack sim remains
+  Phase 9); stayers pick first-envoy focus (ally_focus 1 fens / 2 lake).
+- **Kingdom pressure begins:** bard's verse — clean boots asking after
+  three villages BY NAME; branches acknowledge fen/lake contact;
+  kingdom_rumor set. "Shining city" named for the first time.
+- Suite: 10 tests green.
+
+## Y3 Fall (chapter 12) — the raid
+
+- **Militia command layer** (`scenes/npcs/militia.gd`): never individually
+  controlled — the horn broadcast is one signal; each militiaman filters
+  it through HEARING radius (140px — commands travel at the speed of
+  sound; stragglers keep stale orders) and hidden courage (fed by
+  village_favor and the forged sword; damaged courage breaks toward home).
+  Rally is always answered and restores 1 courage — standing somewhere
+  dangerous IS the leadership mechanic.
+- **Bloodless by design:** militia at 0 courage/max damage scatter home
+  alive; raiders break and run at max damage (queue_free + aftermath
+  narration). The children are behind walls in the muster line itself.
+- **Tool-channel trick for sides:** raider strikes are tool-NONE (hurt
+  player + militia, whose HurtComponents listen on NONE); defender strikes
+  are tool-AXE (hurt raiders, who listen on AXE). No friendly fire, no
+  faction system needed.
+- **The meteor sword** (smith_sword): sky_iron -> meteor_sword, Sisters on
+  the hilt; +1 militia courage while forged — legitimacy made mechanical.
+- Aftermath seeds the finale: herald_seeded — the kingdom watched the
+  whole fight from the far bank. Suite: 13 tests green.
+
+## Phase 9 — vertical slice systems
+
+- **Hidden hunger (Hunger autoload):** satiety burns across a working day;
+  calories move slowly. NO display — hunger shows in the legs
+  (speed_factor 1.0 / 0.8 / 0.65) and in a hollow-morning signal. Dawn
+  meal auto-consumes from stores (raw grain first, because it spoils);
+  every third day one raw measure turns — the drying rack is the
+  counter-move. Hunger state itself is not yet persisted in saves (v1).
+- **Save-fires:** two banked-ember stones (hut + shrine); interacting
+  saves THERE — variable save points per Pillar 7.
+- **Tool cycling:** one button (Q / pad button 3) turns the hand;
+  ToolManager.cycle_tool() rotation; horn joins once carried. Hand token
+  on the board's left shows the held tool — diegetic, not a HUD.
+- Engine gotchas recorded the hard way: (1) elapsed-minutes anchors must
+  init from the clock, not lazily on first tick, or lump advances vanish;
+  (2) `is_action_just_pressed` polling belongs on the PHYSICS tick —
+  process-frame stamps miss presses made during physics awaits; (3) the
+  Godot editor re-saves project.godot and can clobber concurrent file
+  edits — recheck [input]/[autoload] after editor sessions.
+- Suite: 15 tests green.
+
+## The enormous world (baked 2026-07-19)
+
+- 96x64 tiles (3072x2048 px, ~30 screens), baked by
+  `tools/bake_world_map.gd` (fixed seed; OVERWRITES hand edits — after
+  baking, paint in the editor; the camera bounds follow the water layer
+  automatically).
+- Regions: home village unchanged at its original coordinates (top-west —
+  every chapter/test/NPC position still valid); deep woods east (60
+  scattered trees); the RIVER channel near x=66 with ONE ford (rows
+  29-31) — the threshold motif in terrain: crossing to the fens is a
+  place, not a loading screen; marsh-speckled fen-lands beyond (sparse
+  trees); open meadows and stony ground south (24 rocks). A slab road
+  runs east from the village to the ford.
+- Wilds scatter is seeded code (`game.gd _spawn_wilds`) so it survives
+  rebakes; NavigationRegion2D now spans the land (NPCs may wander far —
+  intended).
+- Story gating unchanged: the wall-gate/journey dialogues remain the
+  narrative thresholds even where the terrain is walkable.
+
+## Fire Stick / Android export (prepped 2026-07-19)
+
+- Input map now includes gamepad D-pad on movement (buttons 11-14)
+  alongside stick axes; A=hit, X=interact, Y=cycle tool. Dialogue choices
+  ride the built-in ui_* actions.
+- `renderer/rendering_method.mobile="gl_compatibility"` — Android exports
+  use GLES3 Compatibility (bulletproof on Fire OS); desktop stays Forward+.
+- `export_presets.cfg`: "Android (Fire Stick)" preset — armv7+arm64, APK
+  to `build/`, show_in_android_tv=true (required for the Fire launcher),
+  immersive mode, tests/tools excluded, `*.dialogue` files included
+  (runtime-parsed text must ship!).
+- One-time editor setup on the Mac: install Android export templates
+  (Editor > Manage Export Templates), point Editor Settings at a JDK 17 +
+  Android SDK, let Godot make the debug keystore. Then Project > Export >
+  Android > Export Project.
+- Sideload: enable ADB debugging on the stick (Settings > My Fire TV >
+  Developer Options), then:
+  `adb connect <stick-ip>:5555 && adb install build/bronze_age_farmer.apk`
+- Watch on first TV run: overscan clipping the token board (fix = nudge
+  UI margins); pixel shimmer under camera smoothing (fix =
+  snap_2d_transforms_to_pixel).
+
+## Architecture & interiors (Must Farm pass, 2026-07-19)
+
+- **Building style split (user decision):** ROUNDHOUSES (conical thatch,
+  `roundhouse.tscn` dwelling + `roundhouse_hall.tscn` great hall) are the
+  GENERAL Bronze Age style — home village and inland halls. The Must Farm
+  stilts-over-water / pile-dwelling treatment is reserved for the FEN
+  VILLAGE specifically (arrives with its Act 2 map region). Palisade posts
+  ring the home village (water-line, gapped at the east road + south
+  causeway gates).
+- **Walk-in interiors:** `door.tscn` teleports the player to an interior
+  scene living far off in the fen corner of the same world (INTERIOR_POS)
+  — same clocks, hunger, and state keep running; camera snaps across. The
+  flagship is `scenes/interiors/hearth_hall.tscn` (radial plank floor,
+  central hearth = a save-fire, hanging larder racks, a Hearthkeeper).
+  Pattern generalizes: any building → its own interior scene + a door pair.
+- **Everyone converses:** villager.gd falls back to
+  `dialogue/ambient/*.dialogue` (world-state-reactive small talk) when an
+  NPC has no chapter part — no more mute villagers/children.
+- **Foliage density:** grass tufts + flowers scattered on every grass cell,
+  reeds along the river and fens, richer tree trunk/canopy + emmer sheet
+  (same canvas sizes, so no scene offsets changed).
+
+## The in-game map (design decision, 2026-07-23)
+
+- The IN-GAME map is diegetic, hand-drawn, and **progressive**: a fog-of-war
+  inked parchment that shows ONLY areas the player has actually discovered
+  (Design Pillar 2). No god's-eye overview, no full-valley minimap, no
+  title-screen map. Regions ink themselves in as the player first reaches
+  them. (Not yet built — future system.)
+- `design_reference/world_map.png` is a WORLDBUILDING REFERENCE for us only
+  — the whole-game overworld (all 3 acts, all regions/thresholds). It is NOT
+  a game asset and must never be shipped or shown in-game. Regenerate with
+  `design_reference/gen_world_map.gd` (headless, CPU-drawn + bitmap font).
+
+## Environment gotcha — TWO project copies on disk (2026-07-23)
+
+- The REAL project is `/Volumes/The Boneyard/GODOT_projects/BronzeAgeFarmer`
+  (all code, art, .git, what the editor opens). A near-empty STRAY copy sits
+  at `/Users/christopherdell/Documents/GODOT_projects/BronzeAgeFarmer`.
+- Editor/CLI resolve `res://` to whichever project `--path` points at, and a
+  bare `$PWD`/`cd` can land on the stray copy — files then generate into the
+  wrong place and the editor shows "missing dependencies". **Always run Godot
+  with the explicit absolute `/Volumes/...` path.** File tools (Read/Edit/
+  Write) currently root at `/Volumes` too.
+- Also: windowed Godot runs HANG in this environment (4.7.1) — no window
+  opens. Visual verification must be done by CPU-drawn Image generators
+  (headless), not viewport screenshots.
+
+## Ranged combat & hunting (Phase 10 v1, 2026-07-23)
+
+- **Draw-aim-loose** completes the unified grammar: ranged tools (SLING/
+  BOW/ATLATL) map to a new `Aim` player state — press begins the draw,
+  holding builds power (to MAX_DRAW 0.5s), release looses. Power scales
+  missile speed & range (0.5..1x range, 0.6..1x speed). Melee still
+  press=swing / hold=block; ranged never reaches Block (guarded in
+  idle/walk via `player.is_ranged_tool()`).
+- **Projectile** (`scenes/combat/projectile.tscn`): carries a HitComponent
+  stamped with the weapon's tool type, so the same hit/hurt grammar that
+  fells trees takes game. Flies a fixed range, DRIFTS with `GameState.wind`
+  (a longer shot is a less certain one — distance matters), despawns on
+  first hurtbox or when range runs out.
+- **Huntable game** (`scenes/npcs/huntable.gd`, hare.tscn): wander until
+  startled by a shot's NOISE (per-weapon radius) or a glancing hit, then
+  bolt from the threat; brought down, drops `raw_meat` collectibles.
+  HurtComponent gained `extra_tools` so game accepts BOW/SLING/ATLATL (but
+  not the wood-axe). ATLATL added to the Tools enum (at end — indices
+  preserved).
+- **Progression:** ranged weapons join the tool-cycle only once owned
+  (inventory items `sling`/`bow`/`atlatl`). The Phase 9 slice hands a sling
+  at start so hunting is playable now; the final game gates it behind
+  crafting/trade (snares -> sling -> bow -> atlatl).
+- **v1 boundaries (deliberate, follow-ups):** no ammo consumption yet
+  (scarcity layer); no random spread (accuracy is wind+distance only); no
+  time-limited butchering/spoilage for large game; boar not yet huntable
+  (reuses huntable.gd trivially); snares unbuilt. All verified headless
+  (17 smoke tests green) — feel/aim tuning needs a human playtest since
+  windowed runs hang here.
+
+## Randomized wildlife (Phase 11, 2026-07-23)
+
+- `game/wildlife.gd` (static `Wildlife.populate(parent, rng)`) seeds the
+  wilderness by SPECIES x HABITAT: deer, boar, pheasant, hare, duck. Each
+  species config sets herd size (min,max), group count, speeds, meat yield,
+  hp, scale, and temperament. Some move in herds (jittered clusters), some
+  solo. game.gd calls it with a randomized RNG (truly random per
+  playthrough) plus a few guaranteed hares in the start meadow; tests seed
+  the RNG for determinism.
+- One generic `scenes/npcs/wild_animal.tscn` configured per-species at spawn
+  (texture, offset, stats) — no per-species scene. `huntable.gd` now a
+  GRAZE/FLEE/CHARGE state machine with temperament flags: `flighty` prey
+  (deer/pheasant/duck) bolt fast & far; `dangerous` boar turns a wounding
+  hit into a CHARGE, its `ContactHit` gore-box live only while charging
+  (tool NONE, so it hurts the player like a raider), then breaks off.
+  Stable `species` id field (node names auto-suffix on duplicates).
+- Habitats are land rects clear of the village core / water. 4 habitats
+  (meadow/woods/south/fen) mapped in world px on the 3072x2048 map.
+- **Follow-ups:** habitat rects are coarse (may occasionally drop an animal
+  on a scattered water tile — fine for placeholder); no herd cohesion
+  (herds are spawn-clusters that then wander independently); day/season
+  spawn variation and predator/prey behaviour unbuilt. 19 smoke tests green.
+
+## Web build, hosting & touch controls (2026-07-24)
+
+- **Live web build:** https://bronze-age-farmer.netlify.app (Netlify
+  site id f2f49d44-3812-4fa0-b76c-25d7da2eafb5, user's `chrispublic` team;
+  renamed from the original -32304 subdomain, which now 404s).
+  Godot Web preset "Web" in export_presets.cfg, **single-threaded**
+  (`variant/thread_support=false`) — only the `web_nothreads_*` templates
+  are installed, and no-threads needs no COOP/COEP headers, so it hosts on
+  any static host. Re-deploy after changes:
+  `Godot --headless --path <V> --export-release "Web" build/web/index.html`
+  then `netlify deploy --dir=build/web --prod --site=f2f49d44-...`.
+- **Touch controls** (`scenes/ui/touch_controls.tscn`, in game.tscn):
+  7 built-in `TouchScreenButton`s mapped straight to input actions — a
+  d-pad (move_*) bottom-left, hit/interact/cycle bottom-right. Native
+  multitouch (walk + act together). `visibility_mode=1` (touchscreen-only)
+  auto-hides them on desktop/Fire Stick; the script also hides the layer
+  during dialogue so choices stay tappable and the hero holds still.
+  `hit` button covers press/hold/release, so melee/block/bow-draw all work
+  by thumb. Title-screen buttons are tappable already via Godot's default
+  emulate-mouse-from-touch.
+- Env note: windowed Godot hangs here, but headless `--export-release`
+  works fine (templates present). 20 smoke tests green (phase8 interact
+  test is mildly input-timing flaky under sequential load; passes solo).
+
+## Open questions
+
+- User approval pending: "Elder Mara" as the lead regent's name.
+- User approval pending: "Forge-Mistress Senna" as the fen village leader.
+- User approval pending: "Tekem" as the old hunter's name.
+- Phase 9 slice awaiting USER PLAYTEST confirmation (per brief) before
+  further content expansion.

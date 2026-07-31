@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://ckfaacgrgnsqt"
+path="res://.godot/imported/smith_smelt.dialogue-1c65e8204587a63451a3af3924395434.tres"
+
+[deps]
+
+source_file="res://dialogue/year2_summer/smith_smelt.dialogue"
+dest_files=["res://.godot/imported/smith_smelt.dialogue-1c65e8204587a63451a3af3924395434.tres"]
+
+[params]
+
+defaults=true

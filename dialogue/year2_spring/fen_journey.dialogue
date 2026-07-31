@@ -1,0 +1,22 @@
+~ start
+if GameState.get_var("visited_fen") == 1
+	The road east is a known thing now. The fens smell of smoke and wet reed, and the pile-houses creak like ships at anchor.
+	=> END
+if GameState.get_var("fen_contact") == 0
+	The gate stands open, but the fens expect no one. Send word with the Bard first — arriving unsung is arriving unwelcome.
+	=> END
+Two days east, past the pines the scouts marked, the land goes soft and silver. Houses on legs stand over the water, and fish-traps ride the current like penned birds.
+Forge-Mistress Senna: So. The grain chieftain. The bard's verse said you were taller.
+Forge-Mistress Senna: We smelt copper when we can get ore, and we eat fish until we are tired of being healthy. You have grain. Speak plainly and we will get along.
+- Trade three measures of keeping-grain for copper [if InventoryManager.count("dried_emmer") >= 3 /]
+	do InventoryManager.remove_item("dried_emmer", 3)
+	do InventoryManager.add_item("copper_ore", 2)
+	do GameState.set_var("visited_fen", 1)
+	do GameState.adjust_var("affinity_fen", 1)
+	Forge-Mistress Senna: Honest weight. Two lumps, river-washed, no lies in them. Your smith will know the difference — which is more than I can say for what walks the roads these days.
+	Forge-Mistress Senna: There is a dealer working the valleys. Ea-Nasir, he calls himself. If he offers you copper — count twice. Buy never.
+	=> END
+- "This season I come only to see and be seen."
+	do GameState.set_var("visited_fen", 1)
+	Forge-Mistress Senna: A careful answer. Careful men live long and trade small. Come back with grain, grain-chief.
+	=> END

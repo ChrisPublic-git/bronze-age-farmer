@@ -1,0 +1,20 @@
+~ start
+if GameState.get_var("festival_done") == 0
+	Elder Mara: Harvest moon, chieftain. Cut what stands, dry what you cut — and when the granary knows its count, we hold the festival. The valley needs the old rites more than it will admit.
+	- "Begin the festival at the hearth." [if InventoryManager.count("emmer") >= 2 /]
+		do InventoryManager.remove_item("emmer", 2)
+		do GameState.set_var("festival_started", 1)
+		Elder Mara: Two measures for the fire. Throw true, chieftain — the whole village is watching. And so is the valley.
+		=> END
+	- "Not yet. The fields are still standing."
+		Elder Mara: Then cut them. Frost does not wait on ceremony.
+		=> END
+Elder Mara: The rites are kept. Now hear the year's truth, and hear it plain.
+if GameState.get_var("harvest_blessing") >= 2
+	Elder Mara: The fire took the offerings well. Folk will sleep easier — and seed sown with hope grows deeper roots. Even I believe that, some years.
+else
+	Elder Mara: The fire sputtered, and folk saw it sputter. Rites half-kept are doors half-closed, chieftain.
+Elder Mara: But no rite changes this: the land is thin. Three harvests more, maybe four, and this soil gives nothing. Your father knew it. Now you do.
+do GameState.set_var("year1_reckoning", 1)
+Elder Mara: Winter first. Then we speak of what lies past the river and the wall.
+=> END

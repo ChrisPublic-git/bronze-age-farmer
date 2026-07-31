@@ -1,0 +1,37 @@
+[gd_resource type="SpriteFrames" load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/characters/placeholder/boar_sheet.png" id="1_1k5s2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_coavc"]
+atlas = ExtResource("1_1k5s2")
+region = Rect2(0, 0, 24, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rcsq3"]
+atlas = ExtResource("1_1k5s2")
+region = Rect2(0, 0, 24, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a4185"]
+atlas = ExtResource("1_1k5s2")
+region = Rect2(24, 0, 24, 16)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_coavc")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rcsq3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a4185")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 6.0
+}]

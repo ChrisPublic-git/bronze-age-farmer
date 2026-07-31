@@ -1,0 +1,87 @@
+[gd_scene load_steps=19 format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/touch_controls.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ui/placeholder/touch/dpad_up.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/ui/placeholder/touch/dpad_up_p.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/ui/placeholder/touch/dpad_down.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/ui/placeholder/touch/dpad_down_p.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/ui/placeholder/touch/dpad_left.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/ui/placeholder/touch/dpad_left_p.png" id="7"]
+[ext_resource type="Texture2D" path="res://assets/ui/placeholder/touch/dpad_right.png" id="8"]
+[ext_resource type="Texture2D" path="res://assets/ui/placeholder/touch/dpad_right_p.png" id="9"]
+[ext_resource type="Texture2D" path="res://assets/ui/placeholder/touch/btn_hit.png" id="10"]
+[ext_resource type="Texture2D" path="res://assets/ui/placeholder/touch/btn_hit_p.png" id="11"]
+[ext_resource type="Texture2D" path="res://assets/ui/placeholder/touch/btn_interact.png" id="12"]
+[ext_resource type="Texture2D" path="res://assets/ui/placeholder/touch/btn_interact_p.png" id="13"]
+[ext_resource type="Texture2D" path="res://assets/ui/placeholder/touch/btn_cycle.png" id="14"]
+[ext_resource type="Texture2D" path="res://assets/ui/placeholder/touch/btn_cycle_p.png" id="15"]
+
+[sub_resource type="CircleShape2D" id="s22"]
+radius = 22.0
+
+[sub_resource type="CircleShape2D" id="s30"]
+radius = 30.0
+
+[node name="TouchControls" type="CanvasLayer"]
+layer = 8
+script = ExtResource("1")
+
+[node name="Up" type="TouchScreenButton" parent="."]
+position = Vector2(48, 188)
+texture_normal = ExtResource("2")
+texture_pressed = ExtResource("3")
+shape = SubResource("s22")
+passby_press = true
+action = &"move_up"
+visibility_mode = 0
+
+[node name="Down" type="TouchScreenButton" parent="."]
+position = Vector2(48, 262)
+texture_normal = ExtResource("4")
+texture_pressed = ExtResource("5")
+shape = SubResource("s22")
+passby_press = true
+action = &"move_down"
+visibility_mode = 0
+
+[node name="Left" type="TouchScreenButton" parent="."]
+position = Vector2(20, 225)
+texture_normal = ExtResource("6")
+texture_pressed = ExtResource("7")
+shape = SubResource("s22")
+passby_press = true
+action = &"move_left"
+visibility_mode = 0
+
+[node name="Right" type="TouchScreenButton" parent="."]
+position = Vector2(76, 225)
+texture_normal = ExtResource("8")
+texture_pressed = ExtResource("9")
+shape = SubResource("s22")
+passby_press = true
+action = &"move_right"
+visibility_mode = 0
+
+[node name="Hit" type="TouchScreenButton" parent="."]
+position = Vector2(540, 218)
+texture_normal = ExtResource("10")
+texture_pressed = ExtResource("11")
+shape = SubResource("s30")
+action = &"hit"
+visibility_mode = 0
+
+[node name="Interact" type="TouchScreenButton" parent="."]
+position = Vector2(492, 184)
+texture_normal = ExtResource("12")
+texture_pressed = ExtResource("13")
+shape = SubResource("s22")
+action = &"interact"
+visibility_mode = 0
+
+[node name="Cycle" type="TouchScreenButton" parent="."]
+position = Vector2(576, 162)
+texture_normal = ExtResource("14")
+texture_pressed = ExtResource("15")
+shape = SubResource("s22")
+action = &"cycle_tool"
+visibility_mode = 0

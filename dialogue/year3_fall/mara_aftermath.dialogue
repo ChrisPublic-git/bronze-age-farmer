@@ -1,0 +1,11 @@
+~ start
+if GameState.get_var("herald_seeded") == 1
+	Elder Mara: Before the frost, then. Let him come. The valley has its answer rehearsed — and a sword to say it plainly.
+	=> END
+Elder Mara: Not one of ours in the ground. Bruises, a bitten thumb, and Tekem's wounded pride — he called the scatter one breath before you did.
+Elder Mara: The raiders broke for the river the moment the line HELD. That is the secret nobody sings, chieftain: battles are lost in the legs, not the arms.
+do GameState.set_var("herald_seeded", 1)
+if GameState.get_var("sword_forged") == 1
+	Elder Mara: And every man on that line saw the Sisters flash on your hilt. The fens will hear of it. The lake will hear of it. The blade is doing its work already.
+Elder Mara: One more thing. Clean boots watched the whole of it from the far bank — counting, as kingdoms do. A herald will come before the frost. The valley should decide its answer while the bruises still ache.
+=> END

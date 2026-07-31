@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://b4ttavwbl1hx4"
+path="res://.godot/imported/ulu_navigator.dialogue-d309edc6b4add1f43169e973f5b63281.tres"
+
+[deps]
+
+source_file="res://dialogue/year3_spring/ulu_navigator.dialogue"
+dest_files=["res://.godot/imported/ulu_navigator.dialogue-d309edc6b4add1f43169e973f5b63281.tres"]
+
+[params]
+
+defaults=true

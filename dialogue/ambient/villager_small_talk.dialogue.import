@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://cahpmdxqoeaow"
+path="res://.godot/imported/villager_small_talk.dialogue-231df3a34de6ea1b0dd3cf2ed7f51030.tres"
+
+[deps]
+
+source_file="res://dialogue/ambient/villager_small_talk.dialogue"
+dest_files=["res://.godot/imported/villager_small_talk.dialogue-231df3a34de6ea1b0dd3cf2ed7f51030.tres"]
+
+[params]
+
+defaults=true

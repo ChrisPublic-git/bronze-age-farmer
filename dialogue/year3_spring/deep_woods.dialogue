@@ -1,0 +1,19 @@
+~ start
+if GameState.get_var("sky_iron_taken") == 1
+	The woods are quieter now. Not empty — quieter. The sled tracks will show until the next snow.
+	=> END
+if GameState.get_var("expedition_started") == 1
+	The trail is broken eastward. The stone waits in the clearing — and so, perhaps, does the wood's owner.
+	=> END
+if GameState.get_var("sky_iron_pledged") == 0
+	The deep woods keep their own counsel. Without the Smith's sled and a sworn purpose, crossing here is only trespass.
+	=> END
+The snow has broken. The Smith's sled is waxed, the axes are honed, and the trail east goes dark under old pines.
+- Lead the expedition to the fallen star
+	do GameState.set_var("expedition_started", 1)
+	You go quiet and single-file. Claw-marks stripe the pines at shoulder height. In the clearing ahead, something glitters black and green in a crater of steam-melted snow.
+	The wood smells of wet fur. He knows you are here.
+	=> END
+- Not yet
+	The stone has waited since the sky. It can wait for you.
+	=> END

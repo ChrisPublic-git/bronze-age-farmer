@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://dlcloveld7l0j"
+path="res://.godot/imported/troupe_ship.dialogue-518d09f9b1f8fb87efcdae89411c2109.tres"
+
+[deps]
+
+source_file="res://dialogue/year3_spring/troupe_ship.dialogue"
+dest_files=["res://.godot/imported/troupe_ship.dialogue-518d09f9b1f8fb87efcdae89411c2109.tres"]
+
+[params]
+
+defaults=true

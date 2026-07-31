@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://bf1sfhq4yy8ed"
+path="res://.godot/imported/herald_ultimatum.dialogue-0a44622b9d044bdb2b7ace0bd3feee21.tres"
+
+[deps]
+
+source_file="res://dialogue/year3_fall/herald_ultimatum.dialogue"
+dest_files=["res://.godot/imported/herald_ultimatum.dialogue-0a44622b9d044bdb2b7ace0bd3feee21.tres"]
+
+[params]
+
+defaults=true

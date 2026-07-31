@@ -1,0 +1,22 @@
+~ start
+if GameState.get_var("ship_refloated") == 1
+	Ulu: She swims. My captain has renamed her luck after your valley — sailors are sentimental about rescues and stingy about everything else.
+	=> END
+if GameState.get_var("ship_pledged") == 0
+	Ulu: The tide-count runs out, chieftain. No pact was made with your valley — but the water does not care about pacts. High tide is TONIGHT.
+	- "The valley hauls tonight. All of us."
+		do GameState.set_var("ship_pledged", 1)
+		Ulu: Late friends pull hardest, they say. Prove it. Bring rope.
+		=> END
+	- "I cannot spare the backs."
+		Ulu: Then wish us a kind current — and forget you ever saw the cargo.
+		=> END
+Ulu: High tide, as counted. Forty backs on the ropes, and your circus folk bawling a work-song that made the kingdom's tide-watcher laugh until he watched nothing at all.
+Ulu: She came off the bar at the third heave. My captain sends this — and her word with it, which she has never once broken in my hearing.
+do InventoryManager.add_item("copper_ore", 2)
+do InventoryManager.add_item("glass_beads", 3)
+do GameState.set_var("ship_refloated", 1)
+do GameState.adjust_var("affinity_ulu", 1)
+do GameState.adjust_var("affinity_troupe", 1)
+Ulu: We stay through the fall — there are charts to redraw, and a debt to sit with. The captain wants to meet the chieftain who answers becalmed strangers. Few do, these years.
+=> END

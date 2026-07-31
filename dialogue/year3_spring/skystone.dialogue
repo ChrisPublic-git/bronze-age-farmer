@@ -1,0 +1,16 @@
+~ start
+if GameState.get_var("sky_iron_taken") == 1
+	The crater is empty now, already filling with pine needles. In a hundred years, no one will know the sky touched here.
+	=> END
+The sky-stone. Black skin, green-glinting fractures, heavier-looking than any stone has a right to be. The Sisters' corner of the sky, delivered.
+if GameState.get_var("bear_driven") == 0
+	Somewhere close, a weight moves between the pines. The wood's owner has not yielded the clearing, and the stone cannot be worked loose while he circles.
+	=> END
+- Work the stone onto the sled [if GameState.get_var("bear_driven") == 1 /]
+	do InventoryManager.add_item("sky_iron", 1)
+	do GameState.set_var("sky_iron_taken", 1)
+	do GameState.adjust_var("nature_favor", -1)
+	It takes four men, two levers, and every word your father taught you not to say. But it comes. The wood watches you take it, and keeps its opinion.
+	=> END
+- Leave it for now
+	=> END

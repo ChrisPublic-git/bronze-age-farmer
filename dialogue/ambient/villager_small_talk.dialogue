@@ -1,0 +1,12 @@
+~ start
+if GameState.get_var("raid_won") == 1
+	Villager: Chieftain. I was on the line, you know. Well — near the line. Adjacent to it. My war-song was VERY loud.
+	=> END
+if GameState.get_var("fraud_revealed") == 1
+	Villager: Morning, chieftain. No collectors today? A joke. A SMALL joke. Please do not raise the count.
+	=> END
+if GameState.get_var("chieftain") == 1
+	Villager: Chieftain. The soil is thin, but the pot still boils. That is more than some years gave your father.
+	=> END
+Villager: Cold enough to crack a quern-stone. Keep the fire fed, young master.
+=> END

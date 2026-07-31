@@ -1,0 +1,10 @@
+~ start
+if GameState.get_var("seeds_given_y2") == 1
+	Elder Mara: Seed is in the ground or it is wasted daylight, chieftain.
+	=> END
+Elder Mara: Second sowing. You know the rule by now — Sisters gone, seed in.
+do InventoryManager.add_item("emmer_seed", 4)
+do GameState.set_var("seeds_given_y2", 1)
+if GameState.get_var("visited_fen") == 1
+	Elder Mara: The village talks of nothing but the fens. Houses on water! Copper for grain! Careful, chieftain — hope is a crop that wants watering too.
+=> END

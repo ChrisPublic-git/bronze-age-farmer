@@ -1,0 +1,41 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scenes/world_objects/destructible.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/objects/placeholder/rock.png" id="2"]
+[ext_resource type="Shader" path="res://assets/shaders/hit_shake.gdshader" id="3"]
+[ext_resource type="Script" path="res://scripts/components/hurt_component.gd" id="4"]
+[ext_resource type="Script" path="res://scripts/components/damage_component.gd" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/collectibles/collectible_flint.tscn" id="6"]
+
+[sub_resource type="ShaderMaterial" id="shake_mat"]
+shader = ExtResource("3")
+
+[sub_resource type="RectangleShape2D" id="base_shape"]
+size = Vector2(16, 8)
+
+[node name="Rock" type="StaticBody2D"]
+script = ExtResource("1")
+drop_scene = ExtResource("6")
+drop_count = 2
+
+[node name="Visual" type="Sprite2D" parent="."]
+material = SubResource("shake_mat")
+texture = ExtResource("2")
+centered = false
+offset = Vector2(-11, -16)
+
+[node name="BaseShape" type="CollisionShape2D" parent="."]
+position = Vector2(0, -4)
+shape = SubResource("base_shape")
+
+[node name="HurtComponent" type="Area2D" parent="."]
+script = ExtResource("4")
+tool = 1
+
+[node name="HurtShape" type="CollisionShape2D" parent="HurtComponent"]
+position = Vector2(0, -6)
+shape = SubResource("base_shape")
+
+[node name="DamageComponent" type="Node" parent="."]
+script = ExtResource("5")
+max_damage = 2

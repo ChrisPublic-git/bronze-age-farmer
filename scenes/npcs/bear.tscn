@@ -1,0 +1,85 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://scenes/npcs/bear.gd" id="1"]
+[ext_resource type="SpriteFrames" path="res://scenes/npcs/bear_frames.tres" id="2"]
+[ext_resource type="Script" path="res://scripts/state_machine/node_state_machine.gd" id="3"]
+[ext_resource type="Script" path="res://scenes/npcs/states/npc_idle.gd" id="4"]
+[ext_resource type="Script" path="res://scenes/npcs/states/npc_wander.gd" id="5"]
+[ext_resource type="Script" path="res://scenes/npcs/states/npc_chase.gd" id="6"]
+[ext_resource type="Script" path="res://scripts/components/hit_component.gd" id="7"]
+[ext_resource type="Script" path="res://scripts/components/hurt_component.gd" id="8"]
+[ext_resource type="Script" path="res://scripts/components/damage_component.gd" id="9"]
+
+[sub_resource type="RectangleShape2D" id="body"]
+size = Vector2(18, 8)
+
+[sub_resource type="CircleShape2D" id="threat_range"]
+radius = 80.0
+
+[sub_resource type="RectangleShape2D" id="swipe"]
+size = Vector2(12, 12)
+
+[sub_resource type="RectangleShape2D" id="hide"]
+size = Vector2(18, 12)
+
+[node name="Bear" type="CharacterBody2D"]
+motion_mode = 1
+script = ExtResource("1")
+speed = 30.0
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+sprite_frames = ExtResource("2")
+animation = &"idle"
+autoplay = "idle"
+centered = false
+offset = Vector2(-18, -25)
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+position = Vector2(0, -4)
+shape = SubResource("body")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
+path_desired_distance = 4.0
+target_desired_distance = 6.0
+avoidance_enabled = true
+radius = 10.0
+
+[node name="ThreatRange" type="Area2D" parent="."]
+position = Vector2(0, -6)
+
+[node name="RangeShape" type="CollisionShape2D" parent="ThreatRange"]
+shape = SubResource("threat_range")
+
+[node name="SwipeHit" type="Area2D" parent="."]
+script = ExtResource("7")
+hit_damage = 2
+
+[node name="SwipeShape" type="CollisionShape2D" parent="SwipeHit"]
+shape = SubResource("swipe")
+disabled = true
+
+[node name="HurtComponent" type="Area2D" parent="."]
+script = ExtResource("8")
+tool = 1
+
+[node name="HurtShape" type="CollisionShape2D" parent="HurtComponent"]
+position = Vector2(0, -6)
+shape = SubResource("hide")
+
+[node name="DamageComponent" type="Node" parent="."]
+script = ExtResource("9")
+max_damage = 3
+
+[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_node_state")]
+script = ExtResource("3")
+initial_node_state = NodePath("Idle")
+
+[node name="Idle" type="Node" parent="StateMachine"]
+script = ExtResource("4")
+
+[node name="Wander" type="Node" parent="StateMachine"]
+script = ExtResource("5")
+
+[node name="Chase" type="Node" parent="StateMachine"]
+script = ExtResource("6")
+chase_speed = 55.0

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://ub7sp27cumai"
+path="res://.godot/imported/bard_kingdom.dialogue-876eb5905932fd49a063c102414b0322.tres"
+
+[deps]
+
+source_file="res://dialogue/year3_winter/bard_kingdom.dialogue"
+dest_files=["res://.godot/imported/bard_kingdom.dialogue-876eb5905932fd49a063c102414b0322.tres"]
+
+[params]
+
+defaults=true

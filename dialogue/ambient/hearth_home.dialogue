@@ -1,0 +1,5 @@
+~ start
+Hearthkeeper: Mind the fire, chieftain — she has been fed at dawn and dusk since before your father. The hall keeps the village, and the fire keeps the hall.
+if GameState.get_var("festival_done") == 1
+	Hearthkeeper: The festival ash is in the ring there. We keep a pinch of every year's. Ask Mara why — or better, ask the ash.
+=> END

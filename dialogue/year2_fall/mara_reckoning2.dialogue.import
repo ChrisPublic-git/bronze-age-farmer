@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://5qcb0rkeu816"
+path="res://.godot/imported/mara_reckoning2.dialogue-0052a5e9209e12b5bbaf06c4b7ed976b.tres"
+
+[deps]
+
+source_file="res://dialogue/year2_fall/mara_reckoning2.dialogue"
+dest_files=["res://.godot/imported/mara_reckoning2.dialogue-0052a5e9209e12b5bbaf06c4b7ed976b.tres"]
+
+[params]
+
+defaults=true

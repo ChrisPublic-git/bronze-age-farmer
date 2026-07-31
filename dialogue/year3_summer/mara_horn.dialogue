@@ -1,0 +1,10 @@
+~ start
+if GameState.get_var("horn_received") == 1
+	Elder Mara: Your father could set the far bank running with one breath of that horn. Learn its songs, chieftain. All of them.
+	=> END
+Elder Mara: Midsummer, and the valley has neighbors, pacts — and enemies doing arithmetic. Time you carried this.
+Elder Mara: Your father's signal horn. Aurochs horn, bronze mouth. Half the calls died with the old hunters — but old Tekem remembers, and he is waiting in the meadow. He does not wait sweetly.
+do InventoryManager.add_item("signal_horn", 1)
+do GameState.set_var("horn_received", 1)
+Elder Mara: A village that answers one horn is a wall, chieftain. A village that answers none is a harvest. Someone else's.
+=> END

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://5optq17dpje4"
+path="res://.godot/imported/smith_skyiron.dialogue-1e0586943d1bd85f3583ef0cc0ffbf93.tres"
+
+[deps]
+
+source_file="res://dialogue/year3_winter/smith_skyiron.dialogue"
+dest_files=["res://.godot/imported/smith_skyiron.dialogue-1e0586943d1bd85f3583ef0cc0ffbf93.tres"]
+
+[params]
+
+defaults=true

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://ctcefxkugrlq1"
+path="res://.godot/imported/elder_mara.dialogue-3e14410b9a4ea0ad0ab4f1f47b4e5b38.tres"
+
+[deps]
+
+source_file="res://dialogue/year1_winter/elder_mara.dialogue"
+dest_files=["res://.godot/imported/elder_mara.dialogue-3e14410b9a4ea0ad0ab4f1f47b4e5b38.tres"]
+
+[params]
+
+defaults=true

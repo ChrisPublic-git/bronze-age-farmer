@@ -1,0 +1,15 @@
+~ start
+if GameState.get_var("forge_lit") == 1
+	Smith: Hear it roar? First fire in this pit in three years. Now bring me ore when you find a seller — an honest one, if the gods still make them.
+	=> END
+if GameState.get_var("smith_quest_done") == 0
+	Smith: Still no timber sled, chieftain. The forge stays cold until then.
+	=> END
+Smith: The charcoal is stacked and the pit is dry. All it wants now is wind — and wind is young man's work.
+- "Show me the bellows."
+	do GameState.set_var("bellows_started", 1)
+	Smith: Two hands on the arms. When the fire dims, you pump. Simple as breathing — until your arms disagree.
+	=> END
+- "Later. The fields need me."
+	Smith: The fire has waited three years. It can outlast your barley too.
+	=> END

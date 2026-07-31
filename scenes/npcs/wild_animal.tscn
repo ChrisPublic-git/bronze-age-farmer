@@ -1,0 +1,47 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scenes/npcs/huntable.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/components/hurt_component.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/components/damage_component.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/components/hit_component.gd" id="4"]
+
+[sub_resource type="RectangleShape2D" id="body"]
+size = Vector2(12, 6)
+
+[sub_resource type="RectangleShape2D" id="hide"]
+size = Vector2(18, 14)
+
+[sub_resource type="RectangleShape2D" id="gore"]
+size = Vector2(18, 14)
+
+[node name="WildAnimal" type="CharacterBody2D"]
+motion_mode = 1
+script = ExtResource("1")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+centered = false
+
+[node name="BodyShape" type="CollisionShape2D" parent="."]
+position = Vector2(0, -3)
+shape = SubResource("body")
+
+[node name="HurtComponent" type="Area2D" parent="."]
+script = ExtResource("2")
+tool = 5
+extra_tools = Array[int]([6, 11])
+
+[node name="HurtShape" type="CollisionShape2D" parent="HurtComponent"]
+position = Vector2(0, -7)
+shape = SubResource("hide")
+
+[node name="DamageComponent" type="Node" parent="."]
+script = ExtResource("3")
+max_damage = 2
+
+[node name="ContactHit" type="Area2D" parent="."]
+script = ExtResource("4")
+
+[node name="ContactShape" type="CollisionShape2D" parent="ContactHit"]
+position = Vector2(0, -7)
+shape = SubResource("gore")
+disabled = true

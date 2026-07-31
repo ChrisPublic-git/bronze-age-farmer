@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://defg0psl3ee4e"
+path="res://.godot/imported/child_play.dialogue-405829f7897d4652ebd1090d0e11cff4.tres"
+
+[deps]
+
+source_file="res://dialogue/ambient/child_play.dialogue"
+dest_files=["res://.godot/imported/child_play.dialogue-405829f7897d4652ebd1090d0e11cff4.tres"]
+
+[params]
+
+defaults=true

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://bfm3mi6no0xkw"
+path="res://.godot/imported/mara_spring3.dialogue-7b1a412b9d6d1061476d1a560d7587ce.tres"
+
+[deps]
+
+source_file="res://dialogue/year3_spring/mara_spring3.dialogue"
+dest_files=["res://.godot/imported/mara_spring3.dialogue-7b1a412b9d6d1061476d1a560d7587ce.tres"]
+
+[params]
+
+defaults=true

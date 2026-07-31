@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://s31oovajjgl3"
+path="res://.godot/imported/mara_sowing2.dialogue-a4d6f579b5d4f9c2ec15e4697c909f72.tres"
+
+[deps]
+
+source_file="res://dialogue/year2_spring/mara_sowing2.dialogue"
+dest_files=["res://.godot/imported/mara_sowing2.dialogue-a4d6f579b5d4f9c2ec15e4697c909f72.tres"]
+
+[params]
+
+defaults=true

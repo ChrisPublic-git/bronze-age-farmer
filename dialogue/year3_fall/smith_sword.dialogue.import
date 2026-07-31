@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://picahlwctijm"
+path="res://.godot/imported/smith_sword.dialogue-f5f1d28f8f66dd7ff32bee1f5f798385.tres"
+
+[deps]
+
+source_file="res://dialogue/year3_fall/smith_sword.dialogue"
+dest_files=["res://.godot/imported/smith_sword.dialogue-f5f1d28f8f66dd7ff32bee1f5f798385.tres"]
+
+[params]
+
+defaults=true

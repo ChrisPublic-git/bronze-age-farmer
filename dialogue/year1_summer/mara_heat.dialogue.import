@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://dydvdt3cylqwi"
+path="res://.godot/imported/mara_heat.dialogue-be5c89843e508a5afe216f68ffa81d88.tres"
+
+[deps]
+
+source_file="res://dialogue/year1_summer/mara_heat.dialogue"
+dest_files=["res://.godot/imported/mara_heat.dialogue-be5c89843e508a5afe216f68ffa81d88.tres"]
+
+[params]
+
+defaults=true

@@ -1,0 +1,16 @@
+~ start
+if GameState.get_var("war_games_done") == 1
+	Tekem: The children know the calls better than the grown ones now. Good. Fear forgets slowest what it learned laughing.
+	=> END
+if GameState.get_var("horn_received") == 0
+	Tekem: You come to the meadow with empty hands? The horn, chieftain. Mara keeps it. I keep the songs.
+	=> END
+Tekem: So. The horn comes back to the meadow. Three calls kept us alive when I was young — ONE LONG to gather, THREE SHORT to strike, SHORT-SHORT-LONG to scatter home.
+Tekem: Saying is not knowing. The children are set for war games — strawmen for raiders, and those circus folk of yours playing bandit-chief like they were born to it. Suspiciously like it.
+- "Sound the games. I'll call the drills."
+	do GameState.set_var("war_games_started", 1)
+	Tekem: Then breathe deep and mean it. A horn half-blown teaches half a lesson.
+	=> END
+- "Later. Let me practice the breathing first."
+	Tekem: The strawmen are patient. The season is not.
+	=> END

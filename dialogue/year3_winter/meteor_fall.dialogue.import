@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://box2yy4qdsc5b"
+path="res://.godot/imported/meteor_fall.dialogue-3875f30a9446e8b3606fde3325e9673c.tres"
+
+[deps]
+
+source_file="res://dialogue/year3_winter/meteor_fall.dialogue"
+dest_files=["res://.godot/imported/meteor_fall.dialogue-3875f30a9446e8b3606fde3325e9673c.tres"]
+
+[params]
+
+defaults=true

@@ -1,0 +1,17 @@
+~ start
+if GameState.get_var("lake_contact") == 1
+	Lake Envoy: The terms stand, valley-chief. First thaw. Grain, and proof of bronze-work. The passes open for serious people.
+	=> END
+Lake Envoy: I speak for the lake village above the passes. We heard two things of this valley — that it grows grain, and that it deals with the fen-folk as equals. Both interest us.
+Lake Envoy: Winter closes the passes behind me tonight. Men who cross alone after first snow are found in spring. Still crossing.
+do GameState.set_var("lake_contact", 1)
+if GameState.get_var("tin_rumor") == 1
+	Lake Envoy: Your smith wants tin. Everyone's smith wants tin. Tin is why the passes have tolls — and tolls are why the lake village eats well.
+- Show the bronze ingot [if InventoryManager.count("bronze_ingot") >= 1 /]
+	do GameState.adjust_var("affinity_lake", 1)
+	do GameState.set_var("tin_promise", 1)
+	Lake Envoy: ...Valley-poured. Huh. Then hear the terms, bronze-chief. Come at first thaw with grain and bronze-work, and the lake will talk tin. Cross unserious, and you have wasted a mountain.
+	=> END
+- "Tell your village the valley will send word."
+	Lake Envoy: Word is wind. Grain is grain. Send whichever you can spare, valley-chief.
+	=> END

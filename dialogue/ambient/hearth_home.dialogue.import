@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://dswwdsfwu8kps"
+path="res://.godot/imported/hearth_home.dialogue-46b4924bd72d810e42c145cf295ed082.tres"
+
+[deps]
+
+source_file="res://dialogue/ambient/hearth_home.dialogue"
+dest_files=["res://.godot/imported/hearth_home.dialogue-46b4924bd72d810e42c145cf295ed082.tres"]
+
+[params]
+
+defaults=true

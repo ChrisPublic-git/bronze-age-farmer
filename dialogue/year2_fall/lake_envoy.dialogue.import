@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://duc01wwekhyej"
+path="res://.godot/imported/lake_envoy.dialogue-963c209ac190bbe49fbba7d77384f611.tres"
+
+[deps]
+
+source_file="res://dialogue/year2_fall/lake_envoy.dialogue"
+dest_files=["res://.godot/imported/lake_envoy.dialogue-963c209ac190bbe49fbba7d77384f611.tres"]
+
+[params]
+
+defaults=true

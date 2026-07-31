@@ -1,0 +1,9 @@
+~ start
+if GameState.get_var("war_games_done") == 1
+	Child: LONG is gather, three short is charge, short-short-long is home! Ask me again. ASK ME AGAIN.
+	=> END
+if GameState.get_var("horn_received") == 1
+	Child: Is that the old chief's horn? Blow it! Blow the— wait. Tekem says I am not allowed to say that anymore.
+	=> END
+Child: We are playing raiders. I am the raider. It is the best part, because you get to fall down LOUDLY.
+=> END

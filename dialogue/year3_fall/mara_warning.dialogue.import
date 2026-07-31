@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://w1bobq2ixwr6"
+path="res://.godot/imported/mara_warning.dialogue-919466925aaea5b35e0c1c5dd242c9fd.tres"
+
+[deps]
+
+source_file="res://dialogue/year3_fall/mara_warning.dialogue"
+dest_files=["res://.godot/imported/mara_warning.dialogue-919466925aaea5b35e0c1c5dd242c9fd.tres"]
+
+[params]
+
+defaults=true

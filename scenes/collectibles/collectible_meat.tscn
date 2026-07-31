@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/objects/placeholder/raw_meat.png" id="1"]
+[ext_resource type="Script" path="res://scripts/components/collectible_component.gd" id="2"]
+
+[sub_resource type="CircleShape2D" id="pickup"]
+radius = 10.0
+
+[node name="CollectibleMeat" type="Node2D"]
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("1")
+offset = Vector2(0, -5)
+
+[node name="CollectibleComponent" type="Area2D" parent="."]
+script = ExtResource("2")
+collectible_name = "raw_meat"
+
+[node name="Shape" type="CollisionShape2D" parent="CollectibleComponent"]
+shape = SubResource("pickup")

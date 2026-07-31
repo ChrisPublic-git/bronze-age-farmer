@@ -1,0 +1,19 @@
+~ start
+if GameState.get_var("sword_forged") == 1
+	Smith: Sky-iron edge, valley-bronze spine, and the Seven Sisters cut into the hilt. When folk see it, they see every hand that made it. That is the whole trick of banners, chieftain.
+	=> END
+if InventoryManager.count("sky_iron") == 0
+	Smith: The sky-stone still sleeps out in the deep woods, chieftain. Fetch it home, and then we will talk about legends.
+	=> END
+Smith: The sky-iron is stubborn. It does not melt — it ARGUES. But hammered hot against a bronze spine... this could be a blade no valley on this river has seen.
+Smith: Give me the word and three days of charcoal. And I want the Sisters on the hilt. Your father would ask it.
+- "Forge it. The Sisters on the hilt."
+	do InventoryManager.remove_item("sky_iron", 1)
+	do InventoryManager.add_item("meteor_sword", 1)
+	do GameState.set_var("sword_forged", 1)
+	do GameState.adjust_var("affinity_smith", 1)
+	Smith: Three days, then. When I hand it back it will not be mine, and not quite yours either. It will be the VALLEY'S. That is what makes it worth carrying.
+	=> END
+- "After the harvest. The fields come first."
+	Smith: Spoken like a farmer. Fine. The sky has waited this long — it can wait for barley.
+	=> END

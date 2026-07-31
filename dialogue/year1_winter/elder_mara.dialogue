@@ -1,0 +1,18 @@
+~ start
+if GameState.get_var("father_died") == 0
+	Elder Mara: The chieftain is asking for you. Go to him. Nothing else matters tonight.
+	=> END
+Elder Mara: So. Chieftain at eighteen. Your father led forty winters, and still the hunger found us twice.
+if GameState.get_var("elder_blessing") == 1
+	Elder Mara: The count, chieftain. Keep the count. Thaw is coming, and the river road with it.
+	=> END
+- "I know the granary count. A quarter full, twelve hearths, ninety days of frost left."
+	do GameState.adjust_var("village_favor", 1)
+	do GameState.set_var("elder_blessing", 1)
+	Elder Mara: ...He taught you the numbers, at least. Very well. The elders will not stand against you. Yet.
+	Elder Mara: One more thing, and hear it well. At first thaw the tribute men come down the river road. Have the count ready — they weigh honesty like tin.
+	=> END
+- "Perhaps the elders should manage the stores until spring."
+	do GameState.set_var("elder_blessing", 1)
+	Elder Mara: Careful. Hand us the storehouse keys now, and you will knock at your own door forever after.
+	=> END

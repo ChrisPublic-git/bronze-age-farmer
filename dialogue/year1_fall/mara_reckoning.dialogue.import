@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://cadroxyowvn7m"
+path="res://.godot/imported/mara_reckoning.dialogue-7c644e067d216baeb9954a8ff5de4f92.tres"
+
+[deps]
+
+source_file="res://dialogue/year1_fall/mara_reckoning.dialogue"
+dest_files=["res://.godot/imported/mara_reckoning.dialogue-7c644e067d216baeb9954a8ff5de4f92.tres"]
+
+[params]
+
+defaults=true

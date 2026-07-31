@@ -1,0 +1,15 @@
+~ start
+if GameState.get_var("mummers_reencountered") == 1
+	Healer: The chief who counts twice! Our FAVORITE audience. No, no — today we sell nothing. Today we rehearse.
+	=> END
+Healer: Approach, approach! Wandering healers, blessed in seven valleys! Today only: the tincture that cures toothache, fear of geese, and disappointing sons!
+- "Nice robes. Better than the tax-collector costumes." [if GameState.get_var("fraud_revealed") == 1 /]
+	do GameState.set_var("mummers_reencountered", 1)
+	do GameState.adjust_var("affinity_troupe", 1)
+	Healer: ...Ah. AH. The vale of the double tribute! Chief, in our defense — you paid BEAUTIFULLY. Not one voice cracked. Art was made that day.
+	Healer: Peace, then? Peace. No tinctures for you, no soldiers for us. And should you ever need a crowd distracted, a wall climbed, or a very convincing funeral... the troupe remembers its patrons.
+	=> END
+- Buy nothing and keep walking
+	do GameState.set_var("mummers_reencountered", 1)
+	Healer: A tough crowd! We respect that. We PREFER that. See you at the next festival, chief.
+	=> END

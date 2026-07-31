@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://bdrtfwun57vb7"
+path="res://.godot/imported/bard_road.dialogue-aa34c59756a92de0ffb4adbd51674b93.tres"
+
+[deps]
+
+source_file="res://dialogue/year1_summer/bard_road.dialogue"
+dest_files=["res://.godot/imported/bard_road.dialogue-aa34c59756a92de0ffb4adbd51674b93.tres"]
+
+[params]
+
+defaults=true

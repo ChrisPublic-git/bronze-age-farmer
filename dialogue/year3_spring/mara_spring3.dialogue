@@ -1,0 +1,28 @@
+~ start
+if GameState.get_var("spring3_done") == 1
+	Elder Mara: The season is spent, chieftain. Summer will spend us next.
+	=> END
+if GameState.get_var("relocation_stance") == 1
+	do GameState.set_var("spring3_done", 1)
+	do GameState.set_var("scout_site_found", 1)
+	Elder Mara: The caravan crossed at thaw, and word came back by runner: good ground northeast, past the birch water. Deep soil, a high bank, a spring that does not freeze.
+	if GameState.get_var("caravan_load") == 1
+		Elder Mara: Your builders have already broken the first field there. Hungry, as promised — and singing anyway.
+	elif GameState.get_var("caravan_load") == 2
+		Elder Mara: Slow going, but every soul arrived fed. No graves on the road, chieftain. Remember that price when others count faster.
+	else
+		Elder Mara: The gift-bronze opened every door on the river. Three villages now speak our name kindly. Friendship is a field too.
+	Elder Mara: Now the true question ripens. When the harvest ends — who moves, and who stays?
+	=> END
+do GameState.set_var("spring3_done", 1)
+if GameState.get_var("ally_focus") == 2
+	do GameState.set_var("lake_pact", 1)
+	do GameState.adjust_var("affinity_lake", 1)
+	do InventoryManager.add_item("tin_ore", 1)
+	Elder Mara: The envoy came back from the pass with sworn terms — and with THIS. Tin, chieftain. The Smith wept, then swore it was the smoke.
+else
+	do GameState.set_var("fen_pact", 1)
+	do GameState.adjust_var("affinity_fen", 1)
+	Elder Mara: The fens swore the grain-for-fish pact at their own hearth. Senna sends word: the river remembers its friends.
+Elder Mara: Bound tighter, as you chose. The valley holds — this year.
+=> END

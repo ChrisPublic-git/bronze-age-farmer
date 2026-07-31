@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://7mn1xjics7rh"
+path="res://.godot/imported/smith_forge.dialogue-336fe1a1271368a8595242280f7f8d29.tres"
+
+[deps]
+
+source_file="res://dialogue/year1_summer/smith_forge.dialogue"
+dest_files=["res://.godot/imported/smith_forge.dialogue-336fe1a1271368a8595242280f7f8d29.tres"]
+
+[params]
+
+defaults=true

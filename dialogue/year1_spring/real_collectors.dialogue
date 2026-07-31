@@ -1,0 +1,22 @@
+~ start
+if GameState.get_var("fraud_revealed") == 1
+	Taxman: The ledger is amended. Next spring, chieftain, know a king's seal when you see one.
+	=> END
+Taxman: Chieftain. Tribute assessment, by seal of the king. Four measures of grain, as every spring.
+if GameState.get_var("false_tribute_paid") == 1
+	- "...We already paid. Men came at first thaw. They had a scale."
+		do GameState.set_var("fraud_revealed", 1)
+		do GameState.adjust_var("village_favor", -1)
+		do InventoryManager.remove_item("timber", 4)
+		Taxman: Men. With a scale. And no seal. (He does not laugh. Somehow that is worse.)
+		Taxman: You paid mummers, chieftain. Traveling players. They worked the whole river road this thaw — robes, scale, and all.
+		Taxman: The king's count still stands. We take it in timber this year, since your grain has run off to join the circus.
+		=> END
+else
+	- "Show the seal, and the count is yours."
+		do GameState.set_var("fraud_revealed", 1)
+		do GameState.adjust_var("village_favor", 1)
+		Taxman: (He shows it without a word. It is heavier than it looks.)
+		Taxman: Hm. The last three villages paid a wagon of mummers dressed as us. You counted twice. The king remembers such villages.
+		Taxman: Four measures. And chieftain — the mummers went upriver. If they cross your path again, the king pays well for word of them.
+		=> END

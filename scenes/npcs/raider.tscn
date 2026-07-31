@@ -1,0 +1,47 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scenes/npcs/raider.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/characters/placeholder/villager.png" id="2"]
+[ext_resource type="Script" path="res://scripts/components/hit_component.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/components/hurt_component.gd" id="4"]
+[ext_resource type="Script" path="res://scripts/components/damage_component.gd" id="5"]
+
+[sub_resource type="RectangleShape2D" id="body"]
+size = Vector2(12, 6)
+
+[sub_resource type="RectangleShape2D" id="swipe"]
+size = Vector2(12, 12)
+
+[node name="Raider" type="CharacterBody2D" groups=["raider"]]
+motion_mode = 1
+script = ExtResource("1")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+modulate = Color(0.85, 0.5, 0.45, 1)
+texture = ExtResource("2")
+centered = false
+offset = Vector2(-11, -30)
+
+[node name="BodyShape" type="CollisionShape2D" parent="."]
+position = Vector2(0, -3)
+shape = SubResource("body")
+
+[node name="SwipeHit" type="Area2D" parent="."]
+script = ExtResource("3")
+hit_damage = 1
+
+[node name="SwipeShape" type="CollisionShape2D" parent="SwipeHit"]
+shape = SubResource("swipe")
+disabled = true
+
+[node name="HurtComponent" type="Area2D" parent="."]
+script = ExtResource("4")
+tool = 1
+
+[node name="HurtShape" type="CollisionShape2D" parent="HurtComponent"]
+position = Vector2(0, -8)
+shape = SubResource("swipe")
+
+[node name="DamageComponent" type="Node" parent="."]
+script = ExtResource("5")
+max_damage = 2

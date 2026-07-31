@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://m2tqjlxouhws"
+path="res://.godot/imported/bard_return.dialogue-aeab96f40c2db6de84d18a38c2ecfc30.tres"
+
+[deps]
+
+source_file="res://dialogue/year2_winter/bard_return.dialogue"
+dest_files=["res://.godot/imported/bard_return.dialogue-aeab96f40c2db6de84d18a38c2ecfc30.tres"]
+
+[params]
+
+defaults=true

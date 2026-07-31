@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://dhm83srviled4"
+path="res://.godot/imported/deep_woods.dialogue-2a0eb1d4bf335a52eb465febb83b608f.tres"
+
+[deps]
+
+source_file="res://dialogue/year3_spring/deep_woods.dialogue"
+dest_files=["res://.godot/imported/deep_woods.dialogue-2a0eb1d4bf335a52eb465febb83b608f.tres"]
+
+[params]
+
+defaults=true

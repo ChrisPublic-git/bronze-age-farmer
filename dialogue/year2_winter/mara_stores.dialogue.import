@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://c0i5uuxmo1t13"
+path="res://.godot/imported/mara_stores.dialogue-bfc95a27f8b34431fa8b3b60c4797727.tres"
+
+[deps]
+
+source_file="res://dialogue/year2_winter/mara_stores.dialogue"
+dest_files=["res://.godot/imported/mara_stores.dialogue-bfc95a27f8b34431fa8b3b60c4797727.tres"]
+
+[params]
+
+defaults=true

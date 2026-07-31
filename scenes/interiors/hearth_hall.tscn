@@ -1,0 +1,42 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/objects/placeholder/black.png" id="1"]
+[ext_resource type="Texture2D" path="res://assets/objects/placeholder/interior_floor.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/objects/placeholder/flame.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/objects/placeholder/hanging_rack.png" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/world_objects/save_point.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/world_objects/door.tscn" id="6"]
+
+[node name="HearthHall" type="Node2D"]
+
+[node name="Backdrop" type="Sprite2D" parent="."]
+z_index = -3
+scale = Vector2(44, 32)
+texture = ExtResource("1")
+
+[node name="Floor" type="Sprite2D" parent="."]
+z_index = -2
+texture = ExtResource("2")
+
+[node name="HearthFlame" type="Sprite2D" parent="."]
+position = Vector2(0, -14)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("3")
+
+[node name="HallFire" parent="." instance=ExtResource("5")]
+position = Vector2(0, 2)
+
+[node name="RackWest" type="Sprite2D" parent="."]
+position = Vector2(-62, -38)
+texture = ExtResource("4")
+
+[node name="RackNorth" type="Sprite2D" parent="."]
+position = Vector2(0, -52)
+texture = ExtResource("4")
+
+[node name="RackEast" type="Sprite2D" parent="."]
+position = Vector2(62, -38)
+texture = ExtResource("4")
+
+[node name="ExitDoor" parent="." instance=ExtResource("6")]
+position = Vector2(0, 62)

@@ -1,0 +1,16 @@
+~ start
+if GameState.get_var("raid_won") == 1
+	Elder Mara: They broke on us like river ice, chieftain. The valley will tell this harvest for fifty years.
+	=> END
+if GameState.get_var("raid_started") == 1
+	Elder Mara: They are on the river road! The horn, chieftain — the village listens for YOU!
+	=> END
+Elder Mara: It has come, as the bard sang it. Raiders on the river road — displaced men, burnt-land men, driven ahead of the kingdom's spears and hunting a soft harvest.
+Elder Mara: The children know their call and are already behind the hearth-walls. The grown ones know theirs. The village waits on one thing only — its chieftain's breath.
+- "Sound the muster."
+	do GameState.set_var("raid_started", 1)
+	Elder Mara: HORNS AND HANDS! Little ones to the hearths — the rest of you, to your chieftain!
+	=> END
+- "Not yet. Let me walk the line first."
+	Elder Mara: Walk fast, chieftain. Fear walks faster.
+	=> END

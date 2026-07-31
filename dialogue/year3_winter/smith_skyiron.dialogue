@@ -1,0 +1,17 @@
+~ start
+if GameState.get_var("meteor_fallen") == 0
+	Smith: Quiet winter. Good. Quiet winters mean the forge and I grow old politely together.
+	=> END
+if GameState.get_var("sky_iron_pledged") == 1
+	Smith: When the snow breaks, chieftain. Sky-iron waits better than we do — it has had practice.
+	=> END
+Smith: You saw it. The whole valley saw it. That was no falling star, chieftain — that was METAL. Iron that fell already smelted, straight from the gods' own crucible.
+Smith: Bronze bends, bronze breaks, and bronze begs for tin we do not have. But sky-iron... a blade of that would name this valley for a thousand years.
+- "When the snow breaks, we go to the deep woods and take it."
+	do GameState.set_var("sky_iron_pledged", 1)
+	do GameState.adjust_var("affinity_smith", 1)
+	Smith: Then I build the sled and say nothing to the hunters. But mind the wood's owner, chieftain. Bears do not sell, and they do not haggle.
+	=> END
+- "It fell in Old Mr. Brown's wood. It can stay there."
+	Smith: Spoken like a man fond of his limbs. But think on it through the frost — the stone will not walk away. The bear might.
+	=> END

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://ufpwj6gdd5vr"
+path="res://.godot/imported/mara_council.dialogue-f36693a2d12ff67b1ea9147a06e2e316.tres"
+
+[deps]
+
+source_file="res://dialogue/year3_winter/mara_council.dialogue"
+dest_files=["res://.godot/imported/mara_council.dialogue-f36693a2d12ff67b1ea9147a06e2e316.tres"]
+
+[params]
+
+defaults=true

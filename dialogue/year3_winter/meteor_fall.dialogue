@@ -1,0 +1,7 @@
+~ start
+Deep in the third winter, the sky answers a question nobody asked.
+A light crosses out of the Sisters' empty corner of the heavens — white, then green, then gone behind the deep woods with a crack that rolls the snow from the roofs.
+The hunters will not go. That is Old Mr. Brown's wood, they say, and whatever fell is his now.
+do GameState.set_var("meteor_fallen", 1)
+By morning the village has decided three things: it was an omen, it was metal, and it is somebody else's problem. A chieftain knows better. When the snow breaks — so does the question.
+=> END

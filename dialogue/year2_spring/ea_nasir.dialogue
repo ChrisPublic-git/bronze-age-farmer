@@ -1,0 +1,17 @@
+~ start
+if GameState.get_var("bought_ea_nasir") == 1
+	Ea-Nasir: Complaints? No, no, no. All sales are FINAL, as the river is wet. But for YOU, friend-chief — a discount on the NEXT ingot!
+	=> END
+Ea-Nasir: Friend! Chieftain! What luck for you! Ea-Nasir, dealer in copper of the FINEST grade. Ask anyone. Ask anyone I have not yet met.
+if GameState.get_var("visited_fen") == 1
+	Ea-Nasir: The fen woman warned you about me? Slander. Professional jealousy! Her copper is wet. Mine has CHARACTER.
+- Buy two ingots of "finest" copper for two measures of grain [if InventoryManager.count("emmer") >= 2 /]
+	do InventoryManager.remove_item("emmer", 2)
+	do InventoryManager.add_item("ea_nasir_copper", 2)
+	do GameState.set_var("bought_ea_nasir", 1)
+	Ea-Nasir: A wise investment! Note the weight! The color! Do not note the smell. Farewell, friend — I have MANY appointments.
+	=> END
+- "The fens sell honest ore. Why would I buy yours?"
+	do GameState.set_var("refused_ea_nasir", 1)
+	Ea-Nasir: Honest! HONEST! Honesty does not build empires of commerce, chief. When you are ready for AMBITIOUS copper, Ea-Nasir will be... around.
+	=> END

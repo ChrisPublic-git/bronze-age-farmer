@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://bt4p2i6pm7kmg"
+path="res://.godot/imported/mara_aftermath.dialogue-c45628ebcd245f162168fae0c3ce1fc4.tres"
+
+[deps]
+
+source_file="res://dialogue/year3_fall/mara_aftermath.dialogue"
+dest_files=["res://.godot/imported/mara_aftermath.dialogue-c45628ebcd245f162168fae0c3ce1fc4.tres"]
+
+[params]
+
+defaults=true

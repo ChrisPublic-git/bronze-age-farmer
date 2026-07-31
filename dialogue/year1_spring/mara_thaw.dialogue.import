@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://fpo67sm5ex6a"
+path="res://.godot/imported/mara_thaw.dialogue-1eacaa09c71b6f40ac20261db14d37bd.tres"
+
+[deps]
+
+source_file="res://dialogue/year1_spring/mara_thaw.dialogue"
+dest_files=["res://.godot/imported/mara_thaw.dialogue-1eacaa09c71b6f40ac20261db14d37bd.tres"]
+
+[params]
+
+defaults=true

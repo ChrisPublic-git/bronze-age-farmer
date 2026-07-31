@@ -1,0 +1,16 @@
+~ start
+if GameState.get_var("ship_pledged") == 1
+	Ulu: High tide, midsummer, every strong back the valley can spare. My captain holds the ship until then — and holds her temper, which is harder.
+	=> END
+Ulu: You are the valley chieftain? Ulu. Navigator of the ship aground in your estuary — forty oars, out of the far coast, riding too deep with copper and tin when the wind died on us.
+Ulu: I have the charts, the tide-count, and a captain who trusts me. What I do not have is time. The kingdom's galleys "assist" becalmed traders, and their assistance is measured in confiscation.
+if GameState.get_var("kingdom_rumor") == 1
+	Ulu: You know their counting already, I hear. Then you know why I came upriver — looking for a village they have not yet bought.
+- "At high tide, midsummer, the valley will help refloat her."
+	do GameState.set_var("ship_pledged", 1)
+	do GameState.adjust_var("affinity_ulu", 1)
+	Ulu: Plainly said and quickly, like someone who means it. My captain will want to meet you. Bring rope, chieftain. Bring ALL the rope.
+	=> END
+- "The valley has fields to plant. I can promise nothing yet."
+	Ulu: Fields feed villages; cargo feeds kingdoms' envy. Plant, then decide. The tide-count gives me twenty days of patience — I will be here.
+	=> END

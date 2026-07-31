@@ -1,0 +1,27 @@
+~ start
+if GameState.get_var("festival_done") == 0
+	Elder Mara: Second harvest moon. The village watches you differently now, chieftain — bronze at your belt, fen-grain in the racks. Rites kept by a strong hand mean more, not less.
+	- "Begin the festival at the hearth." [if InventoryManager.count("emmer") >= 2 /]
+		do InventoryManager.remove_item("emmer", 2)
+		do GameState.set_var("festival_started", 1)
+		Elder Mara: Two measures to the fire, then. Show them the year's fear has an ending.
+		=> END
+	- "Not yet."
+		Elder Mara: Frost does not wait on ceremony. You know this verse already.
+		=> END
+Elder Mara: Rites kept. Now the count — and the harder question underneath it.
+if GameState.get_var("harvest_blessing") >= 2
+	Elder Mara: The fire leapt for you again. Folk sleep with both eyes shut. Some winters, that is worth more than the grain.
+else
+	Elder Mara: The fire sputtered, and folk counted the sparks. A chieftain's luck is village property, fair or not.
+Elder Mara: Here is the truth. The soil gave less than last year, and last year gave less than the year before. Two harvests more, chieftain. Perhaps three.
+- "Then in spring we scout ground beyond the wall for a new village."
+	do GameState.set_var("relocation_stance", 1)
+	do GameState.set_var("year2_reckoning", 1)
+	Elder Mara: Said plainly. Your father never could. I will start the elders on it — they will howl, and then they will pack.
+	=> END
+- "We stay. This is our fathers' ground, and we will make it feed us."
+	do GameState.set_var("relocation_stance", 2)
+	do GameState.set_var("year2_reckoning", 1)
+	Elder Mara: Roots are a fine thing to honor and a poor thing to eat. But it is YOUR call — that is what chieftain means. Then we will need the fens, the lake folk, and every rite kept perfectly.
+	=> END

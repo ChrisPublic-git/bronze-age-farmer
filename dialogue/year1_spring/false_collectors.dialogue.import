@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://dalflvkcakvn8"
+path="res://.godot/imported/false_collectors.dialogue-ec3dc2293f375551aa4e81a6204233bb.tres"
+
+[deps]
+
+source_file="res://dialogue/year1_spring/false_collectors.dialogue"
+dest_files=["res://.godot/imported/false_collectors.dialogue-ec3dc2293f375551aa4e81a6204233bb.tres"]
+
+[params]
+
+defaults=true

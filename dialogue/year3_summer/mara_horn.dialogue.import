@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://dr2n3dif4neti"
+path="res://.godot/imported/mara_horn.dialogue-b216de7b9982ed3ee7a8b8910849edd8.tres"
+
+[deps]
+
+source_file="res://dialogue/year3_summer/mara_horn.dialogue"
+dest_files=["res://.godot/imported/mara_horn.dialogue-b216de7b9982ed3ee7a8b8910849edd8.tres"]
+
+[params]
+
+defaults=true

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://chjqq8n8efhpb"
+path="res://.godot/imported/skystone.dialogue-1dc88b256087c974a7847807c37b901a.tres"
+
+[deps]
+
+source_file="res://dialogue/year3_spring/skystone.dialogue"
+dest_files=["res://.godot/imported/skystone.dialogue-1dc88b256087c974a7847807c37b901a.tres"]
+
+[params]
+
+defaults=true

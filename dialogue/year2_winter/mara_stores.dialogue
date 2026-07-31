@@ -1,0 +1,16 @@
+~ start
+if GameState.get_var("year2_stores_counted") == 1
+	Elder Mara: The count is the count, chieftain. Spring will tell the rest.
+	=> END
+Elder Mara: Second winter. Let us see what your first year actually fed.
+do GameState.set_var("year2_stores_counted", 1)
+if InventoryManager.count("dried_emmer") >= 3
+	do GameState.adjust_var("village_favor", 1)
+	Elder Mara: Dried grain in the racks, sealed and counted. The village eats thin, but it eats. Even the old ones have stopped muttering. Mostly.
+	Elder Mara: You did what the rites and the sickle allowed. The rest is the soil's fault, and the soil has no shame.
+else
+	do GameState.adjust_var("village_favor", -1)
+	do GameState.set_var("lean_winter", 1)
+	Elder Mara: Racks half-empty. We will be eating seed-hope and boiled bark by thaw, and folk will remember whose year it was.
+Elder Mara: And chieftain — the wall. The hunters say you have been looking at it. Your father looked at it the same way, his last winter.
+=> END

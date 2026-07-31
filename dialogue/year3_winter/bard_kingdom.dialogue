@@ -1,0 +1,10 @@
+~ start
+Bard: No song today, chieftain. Or... a colder one than usual.
+Bard: I sang in a market town downriver, and a man in clean boots bought me wine to talk. He asked after three villages. By NAME, chieftain. The vale, the fens, the lake.
+do GameState.set_var("kingdom_rumor", 1)
+if GameState.get_var("fen_contact") == 1
+	Bard: Senna's folk have heard the same. Clean boots on the fen paths, counting pile-houses.
+if GameState.get_var("lake_contact") == 1
+	Bard: And the lake watchers say the passes had visitors who paid the toll without haggling. Men who do not haggle are on someone's wages.
+Bard: The kingdom of the shining city is doing its counting, chieftain. Kingdoms count twice — once for wonder, and once for tribute.
+=> END

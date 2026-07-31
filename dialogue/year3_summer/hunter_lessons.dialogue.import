@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://cqkm4yjf340uu"
+path="res://.godot/imported/hunter_lessons.dialogue-76c3771a4df214a0feb0fe2486f0b246.tres"
+
+[deps]
+
+source_file="res://dialogue/year3_summer/hunter_lessons.dialogue"
+dest_files=["res://.godot/imported/hunter_lessons.dialogue-76c3771a4df214a0feb0fe2486f0b246.tres"]
+
+[params]
+
+defaults=true

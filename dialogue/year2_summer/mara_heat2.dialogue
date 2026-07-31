@@ -1,0 +1,7 @@
+~ start
+Elder Mara: High summer again, and the sun no kinder. Water the rows, chieftain — you know this dance by now.
+if GameState.get_var("forge_scare") == 1
+	Elder Mara: And the whole village smelled the forge smoke. Buy from a man with one name and no village, and you pay twice — must I embroider it on your cloak?
+if GameState.get_var("smelted_honest") == 1
+	Elder Mara: The smith shows that ingot to anyone who stands still long enough. Bronze in the valley again. Your father would not have believed it.
+=> END
