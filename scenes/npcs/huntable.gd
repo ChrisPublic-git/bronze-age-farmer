@@ -34,18 +34,15 @@ var _repath := 0.0
 var _dir := Vector2.ZERO
 var _timer := 0.0
 
-## Terrain layers (siblings of the animal's parent under the Game root),
-## for deep-water avoidance. Cached in _ready; null in a layerless test.
-const WATER_SRC_DEEP := 3
-var _water_layer
-var _grass_layer
-var _tilled_layer
+## Terrain layers for deep-water avoidance (shared logic in WaterTerrain).
+## Cached in _ready; empty in a layerless test.
+var _layers := {}
 
 const MEAT := preload("res://scenes/collectibles/collectible_meat.tscn")
 
 func _ready():
 	add_to_group("huntable")
-	_cache_terrain_layers()
+	_layers = WaterTerrain.find_layers(self)
 	_home = global_position
 	_wander_target = global_position
 	$HurtComponent.hurt.connect(_on_hurt)
@@ -132,45 +129,14 @@ func _nearest_player():
 	var players = get_tree().get_nodes_in_group("player")
 	return players[0] if players.size() > 0 else null
 
-## The tile layers live under the Game root; find them by walking up from
-## the parent (animals are add_child'd, so `owner` isn't set like the player).
-func _cache_terrain_layers():
-	_water_layer = _find_layer("Water")
-	_grass_layer = _find_layer("Grass")
-	_tilled_layer = _find_layer("TilledDirt")
-
-func _find_layer(layer_name):
-	var n = get_parent()
-	while n:
-		var found = n.get_node_or_null(layer_name)
-		if found:
-			return found
-		n = n.get_parent()
-	return null
-
 ## Deep water is impassable to land animals (they wade shallows fine, like
-## the player); waterfowl ignore it entirely.
+## the player); waterfowl (aquatic) ignore it entirely.
 func _is_deep_water(pos) -> bool:
-	if aquatic or _water_layer == null:
+	if aquatic:
 		return false
-	var cell = _water_layer.local_to_map(_water_layer.to_local(pos))
-	if _grass_layer and _grass_layer.get_cell_source_id(cell) != -1:
-		return false
-	if _tilled_layer and _tilled_layer.get_cell_source_id(cell) != -1:
-		return false
-	return _water_layer.get_cell_source_id(cell) == WATER_SRC_DEEP
+	return WaterTerrain.is_deep_water(_layers, pos)
 
-## Keeps a moving animal off deep water: if a short lookahead lands in the
-## channel, deflect the heading to slide along the shore; if boxed in on all
-## sides, hold. One choke point for GRAZE/FLEE/CHARGE alike.
 func _avoid_water(vel: Vector2) -> Vector2:
-	if aquatic or vel == Vector2.ZERO:
+	if aquatic:
 		return vel
-	var look = 12.0
-	if not _is_deep_water(global_position + vel.normalized() * look):
-		return vel
-	for ang in [PI / 4, -PI / 4, PI / 2, -PI / 2, 3 * PI / 4, -3 * PI / 4]:
-		var deflected = vel.rotated(ang)
-		if not _is_deep_water(global_position + deflected.normalized() * look):
-			return deflected
-	return Vector2.ZERO
+	return WaterTerrain.avoid(_layers, global_position, vel)

@@ -9,14 +9,20 @@ extends CharacterBody2D
 
 var facing = Vector2.DOWN
 
+## Deep-water avoidance layers (shared logic in WaterTerrain). The nav mesh
+## covers the whole map including water, so we steer the final velocity off
+## deep water here and reject water-bound wander targets in npc_wander.gd.
+var water_layers := {}
+
 @onready var nav_agent = $NavigationAgent2D
 @onready var sprite = $Sprite
 
 func _ready():
+	water_layers = WaterTerrain.find_layers(self)
 	nav_agent.velocity_computed.connect(_on_velocity_computed)
 
 func _on_velocity_computed(safe_velocity):
-	velocity = safe_velocity
+	velocity = WaterTerrain.avoid(water_layers, global_position, safe_velocity)
 	move_and_slide()
 	if velocity.length() > 1.0:
 		facing = velocity.normalized()

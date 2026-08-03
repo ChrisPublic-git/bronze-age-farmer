@@ -10,8 +10,10 @@ const SWIPE_RANGE = 22.0
 const SWIPE_COOLDOWN = 1.5
 
 var swipe_timer = 0.0
+var _layers := {}
 
 func _ready():
+	_layers = WaterTerrain.find_layers(self)
 	$HurtComponent.hurt.connect(_on_hurt)
 	$DamageComponent.max_damage_reached.connect(_on_broken)
 
@@ -25,6 +27,8 @@ func _physics_process(delta):
 		velocity = Vector2.ZERO if offset.length() <= SWIPE_RANGE - 6.0 else offset.normalized() * SPEED
 		if swipe_timer <= 0.0 and offset.length() <= SWIPE_RANGE:
 			_swipe(target.global_position)
+	# won't wade a defender across deep water (esp. now the player can swim off)
+	velocity = WaterTerrain.avoid(_layers, global_position, velocity)
 	move_and_slide()
 
 func _nearest_defender():

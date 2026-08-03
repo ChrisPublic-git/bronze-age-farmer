@@ -131,6 +131,23 @@ func _ready():
 	boar.global_position = deep_pos
 	check(boar._is_deep_water(deep_pos), "deep water is impassable to the boar")
 
+	# --- goats / NPCs steer off deep water too (shared WaterTerrain) ---
+	var layers = WaterTerrain.find_layers(nature)
+	check(WaterTerrain.is_deep_water(layers, water.map_to_local(deep_cell)),
+		"WaterTerrain reads the channel as deep")
+	var goat = load("res://scenes/npcs/goat.tscn").instantiate()
+	nature.add_child(goat)
+	goat.global_position = start
+	await get_tree().physics_frame
+	var goat_wet = false
+	for i in 45:
+		# feed the nav pipeline a heading straight at the channel
+		goat._on_velocity_computed(into_water * goat.speed)
+		await get_tree().physics_frame
+		if WaterTerrain.is_deep_water(layers, goat.global_position):
+			goat_wet = true
+	check(not goat_wet, "a goat driven at the channel steers along the bank instead")
+
 	# a seeded spawn strands no land animal in the channel
 	for a in get_tree().get_nodes_in_group("huntable"):
 		a.free()

@@ -13,7 +13,14 @@ func _on_enter():
 		# Idle re-enters us after its pause.
 		npc.nav_agent.target_position = npc.global_position
 		return
-	npc.nav_agent.target_position = NavigationServer2D.map_get_random_point(map, 1, true)
+	# the nav mesh spans water too; keep grazing points on land so the NPC
+	# never presses uselessly against a bank it can't cross (see npc.gd)
+	var point = NavigationServer2D.map_get_random_point(map, 1, true)
+	for attempt in 6:
+		if not WaterTerrain.is_deep_water(npc.water_layers, point):
+			break
+		point = NavigationServer2D.map_get_random_point(map, 1, true)
+	npc.nav_agent.target_position = point
 
 func _on_physics_process(_delta):
 	if npc.nav_agent.is_navigation_finished():

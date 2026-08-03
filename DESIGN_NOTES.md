@@ -594,9 +594,33 @@ concrete systems. Newest entries at the bottom of each section.
   duck heading undeflected + reads deep as passable; seeded populate strands
   no land animal). Visual: `tools/water_map.tscn` now also plots animals —
   red land game on land/shallow, yellow ducks on fen water. phase10/11 green.
-- **Follow-ups:** NPCs/goats still ignore water (only huntable wildlife steers);
-  no drinking-at-shore behaviour; avoidance is per-frame greedy (no true
-  pathfinding), fine for the open shorelines here.
+- **Follow-ups:** no drinking-at-shore behaviour; avoidance is per-frame greedy
+  (no true pathfinding), fine for the open shorelines here.
+
+## Water avoidance extended to goats & combat NPCs (2026-08-03)
+
+- Extracted the deep-water logic into `scripts/water_terrain.gd`
+  (`class_name WaterTerrain`, all static): `find_layers(node)` (walks up to the
+  Game root's tile layers), `is_deep_water(layers, pos)`, and
+  `avoid(layers, pos, vel, lookahead)` — the ±45/90/135° shore-deflect. Now the
+  single source of truth; `huntable.gd` delegates to it (its `_is_deep_water` /
+  `_avoid_water` kept as thin aquatic-aware wrappers so tests are unchanged).
+- **Goats & the bear** (`npc.gd`, NavigationAgent2D movers): gate the final
+  velocity in `_on_velocity_computed` AND — because the nav mesh is one big rect
+  covering water too — reject deep-water random wander targets in
+  `npc_wander.gd` (6 resamples). Without the target rejection an NPC pathing to
+  an in-water point would press against the bank forever (never "arrives", so
+  never re-picks). Chase self-corrects (retargets every 0.2s), so only Wander
+  needed the target guard.
+- **Raiders & militia** (`raider.gd`, `militia.gd`, own `move_and_slide`): gate
+  velocity before the slide. Matters more now the player can swim — a militia
+  rallying to a swimming chieftain, or a raider chasing one, holds at the bank
+  instead of walking on water. (The Y3 raid arena is landlocked, so no behaviour
+  change there; this is future-proofing + the swim interaction.)
+- **Villagers** are `StaticBody2D` (stationary) — nothing to do.
+- Verified: `tests/water_smoke.gd` adds a goat driven straight at the channel
+  that steers along the bank instead. Full suite unchanged (24 green; the same
+  pre-existing phase4/5/6 still red). No regression in the raid (year3_fall).
 
 ## Open questions
 
