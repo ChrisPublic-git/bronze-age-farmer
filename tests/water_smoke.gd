@@ -88,4 +88,61 @@ func _ready():
 	check(sm.current_node_state_name in ["idle", "walk"], "reaching land ends the swim")
 	ToolManager.select_tool(DataTypes.Tools.NONE)
 
+	# --- wildlife respects deep water (ducks excepted) ---
+	var nature = game.get_node("Nature")
+	# a shallow shore cell bordering deep water, and the heading into it
+	var shore = Vector2i(-999, -999)
+	var into_water = Vector2.ZERO
+	for c in shallow:
+		for d in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+			var nb = c + d
+			if grass.get_cell_source_id(nb) == -1 and tilled.get_cell_source_id(nb) == -1 \
+					and water.get_cell_source_id(nb) == game.SRC_WATER:
+				shore = c
+				into_water = Vector2(d)
+				break
+		if shore.x != -999:
+			break
+	check(shore.x != -999, "found a shallow shore bordering deep water")
+	var start = water.map_to_local(shore) + into_water * 10.0  # near the boundary
+
+	# a boar fleeing toward the channel steers along the shore, never onto it
+	var boar = Wildlife.make_animal("boar", start)
+	nature.add_child(boar)
+	await get_tree().physics_frame
+	check(boar._is_deep_water(water.map_to_local(shore) + into_water * 22.0),
+		"the boar's flight heads at genuine deep water")
+	boar.alert(start - into_water * 50.0)  # shove from the land side => flees at the water
+	var boar_wet = false
+	for i in 45:
+		await get_tree().physics_frame
+		if boar._is_deep_water(boar.global_position):
+			boar_wet = true
+	check(not boar_wet, "a fleeing boar will not bolt into deep water")
+
+	# a duck is waterfowl — the same water never deflects its heading, and it
+	# reads open water as passable where the boar reads it blocked
+	var deep_pos = water.map_to_local(deep_cell)
+	var duck = Wildlife.make_animal("duck", deep_pos)
+	nature.add_child(duck)
+	await get_tree().physics_frame
+	check(duck._avoid_water(into_water * 100.0) == into_water * 100.0, "a duck swims where it likes")
+	check(not duck._is_deep_water(deep_pos), "deep water is passable to a duck")
+	boar.global_position = deep_pos
+	check(boar._is_deep_water(deep_pos), "deep water is impassable to the boar")
+
+	# a seeded spawn strands no land animal in the channel
+	for a in get_tree().get_nodes_in_group("huntable"):
+		a.free()
+	await get_tree().physics_frame
+	var seeded = RandomNumberGenerator.new()
+	seeded.seed = 4242
+	Wildlife.populate(nature, seeded)
+	await get_tree().physics_frame
+	var stranded = 0
+	for a in get_tree().get_nodes_in_group("huntable"):
+		if not a.aquatic and a._is_deep_water(a.global_position):
+			stranded += 1
+	check(stranded == 0, "no land animal spawns stranded in deep water")
+
 	_finish()

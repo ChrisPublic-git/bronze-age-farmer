@@ -568,7 +568,35 @@ concrete systems. Newest entries at the bottom of each section.
   stale node names / assertions from earlier refactors.**
 - **Follow-ups:** dedicated swim sprite frames; deep water has no current/drift
   (user chose safe traversal); no reeds-slow or swimming-tires layer; large
-  game can't be hunted from water; NPCs/wildlife ignore water (walk on it).
+  game can't be hunted from water.
+
+## Wildlife respects water (2026-08-03)
+
+- Land animals no longer walk on rivers/fen. `huntable.gd` gained a terrain
+  query (`_is_deep_water`, reusing the same tile-layer read as the player —
+  layers found by walking up from the parent, since animals are `add_child`'d
+  and have no `owner`). Deep water (source 3) is impassable; **shallows are
+  fine** (they wade, like the player).
+- Steering is one choke point: `_avoid_water(velocity)` runs right before
+  `move_and_slide()` in ALL modes (GRAZE/FLEE/CHARGE). A ~12px lookahead into
+  the heading; if it hits deep water, deflect ±45/90/135° to slide along the
+  shore; if boxed in, hold. Re-evaluated every frame, so a fleeing deer turns
+  at the bank instead of crossing. GRAZE also rejects water-bound wander
+  targets (`_pick_wander_target`, 6 tries).
+- **Ducks are the exception:** new per-species `aquatic` flag (duck = true) —
+  they ignore the block entirely and stay in the fen water. Set in
+  `wildlife.gd` SPECIES + `make_animal`.
+- **Spawn guard:** `Wildlife.populate` nudges land-animal spawns off deep water
+  (habitat rects are coarse and clip a little channel/fen water at the edges) —
+  8 resamples within the habitat rect. Without this a land animal could spawn
+  mid-channel and, once there, be boxed in by avoidance and never leave.
+- Verified: `tests/water_smoke.gd` (fleeing boar never bolts into deep water;
+  duck heading undeflected + reads deep as passable; seeded populate strands
+  no land animal). Visual: `tools/water_map.tscn` now also plots animals —
+  red land game on land/shallow, yellow ducks on fen water. phase10/11 green.
+- **Follow-ups:** NPCs/goats still ignore water (only huntable wildlife steers);
+  no drinking-at-shore behaviour; avoidance is per-frame greedy (no true
+  pathfinding), fine for the open shorelines here.
 
 ## Open questions
 
