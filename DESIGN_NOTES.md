@@ -711,3 +711,35 @@ layer so it follows the barrier ring / full map extent.
   under the hand slot names the tool in hand ("Axe"; blank for bare hands).
   Shared `_board_text()` helper keeps the inked-cream styling (e8dcc0). Verified
   headless: labels build with the expected text; full game loads clean.
+
+## Seasons — step 1: seasonal trees (real art from TreesPack/trees.png)
+
+User is developing a seasons system. The temporal backbone already existed:
+`DayNightCycle` cycles SEASONS ["winter","spring","summer","fall"] (7 days each,
+opens in winter) and emits `season_changed(season)`. Missing piece = seasonal
+*expression*; trees are step 1 (ordered plan: 1 trees → 2 ground/light snow →
+3 seasonal crop/scarcity gameplay → 4 ambient leaves/snow).
+
+- Asset: `assets/TreesPack/trees.png` — a 32×32, 8-col sheet of trees (autumn
+  top rows, greens middle, snow/winter bottom). The four big `IMG_0071-74`
+  (2560²) are reference renders, not sprites — inspiration only.
+- `scenes/world_objects/tree.gd` extends `destructible.gd`; on _ready it reads
+  `/root/DayNightCycle` (guarded — null in isolated tests) and sets the Visual
+  sprite's atlas `region_rect` to the season's cell, reconnecting on
+  `season_changed`. Cells (col,row): winter (3,7) snow, spring (4,3), summer
+  (3,4), fall (3,0) — one broadleaf oak silhouette dressed per season.
+- `tree.tscn` collapsed the old split trunk+canopy into ONE `Visual` Sprite2D
+  (region into trees.png, `texture_filter=1` nearest, `offset (-16,-27)` so the
+  trunk base sits at the node origin for Y-sort). Winter region (96,224) is
+  baked as the default, so trees read winter at spawn (the game opens in winter)
+  and in the editor. Chop-to-timber + hit-shake inherited from destructible,
+  unchanged. Trees are placed via the Nature scene-tile (tileset source 4 →
+  tree.tscn), so this propagates to every painted tree with no tileset rebuild.
+- TRADE-OFF: dropped the canopy_reveal shader (it needed a separate canopy
+  sprite). The player can now be occluded by a tree crown. Acceptable at 32px;
+  re-adding a canopy-only reveal (split sprite or a top-fade shader) is a
+  follow-up. `tree_canopy.png`/`tree_trunk.png` + their generators are now
+  orphaned (harmless; left in place).
+- Verified: default region = winter, `season_changed` swaps the region, texture
+  is trees.png; full game loads; full smoke suite green except the pre-existing
+  phase4/5/6 reds. Four-season composite rendered for sign-off.

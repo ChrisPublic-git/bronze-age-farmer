@@ -13,3 +13,5 @@ build/
 # Staging dump of downloaded third-party asset packs (licenses unconfirmed;
 # only vetted art is copied into assets/). See CREDITS.md.
 BronzeAgeFarmer_raw_assets/
+assets/TreesPack/IMG_*.PNG
+.DS_Store
