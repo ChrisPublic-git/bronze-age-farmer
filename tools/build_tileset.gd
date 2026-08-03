@@ -6,7 +6,8 @@ extends SceneTree
 ##   Godot --headless --path . -s tools/build_tileset.gd
 ##
 ## Source ids: 0 = Cainos grass, 1 = Cainos stone ground, 2 = tilled dirt
-## placeholder (terrain set 0), 3 = animated water placeholder.
+## placeholder (terrain set 0), 3 = animated water placeholder,
+## 5 = animated shallow-water placeholder (the wadeable margin).
 
 const TILE = 32
 
@@ -25,6 +26,7 @@ func _init():
 	tile_set.add_source(_tilled_source(), 2)
 	tile_set.add_source(_water_source(), 3)
 	tile_set.add_source(_scenes_source(), 4)
+	tile_set.add_source(_shallow_source(), 5)
 
 	var err = ResourceSaver.save(tile_set, "res://assets/tilesets/bronze_ground.tres")
 	if err == OK:
@@ -88,6 +90,19 @@ func _scenes_source():
 func _water_source():
 	var source = TileSetAtlasSource.new()
 	source.texture = load("res://assets/tilesets/placeholder/water_atlas.png")
+	source.texture_region_size = Vector2i(TILE, TILE)
+	source.create_tile(Vector2i(0, 0))
+	source.set_tile_animation_frames_count(Vector2i(0, 0), 4)
+	for f in 4:
+		source.set_tile_animation_frame_duration(Vector2i(0, 0), f, 0.2)
+	return source
+
+## Shallow-water margin — same one-tile, 4-frame animation grammar as deep
+## water, distinct source id (5) so the bake and the player can tell wade
+## from swim by source alone.
+func _shallow_source():
+	var source = TileSetAtlasSource.new()
+	source.texture = load("res://assets/tilesets/placeholder/shallow_atlas.png")
 	source.texture_region_size = Vector2i(TILE, TILE)
 	source.create_tile(Vector2i(0, 0))
 	source.set_tile_animation_frames_count(Vector2i(0, 0), 4)

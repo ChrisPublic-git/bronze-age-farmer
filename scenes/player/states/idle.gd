@@ -11,6 +11,10 @@ func _on_physics_process(_delta):
 	player.move_and_slide()
 
 func _on_next_transitions():
+	# shoved or spawned into deep water while standing still = start swimming
+	if player.terrain_at_feet() == player.Terrain.DEEP:
+		transition.emit("Swim")
+		return
 	GameInputEvents.movement_input()
 	if GameInputEvents.is_movement_input():
 		transition.emit("Walk")

@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3]
+[gd_scene load_steps=16 format=3]
 
 [ext_resource type="Script" path="res://scenes/player/player.gd" id="1"]
 [ext_resource type="Script" path="res://scenes/player/dialogue_camera.gd" id="12"]
@@ -12,6 +12,7 @@
 [ext_resource type="Script" path="res://scripts/components/damage_component.gd" id="9"]
 [ext_resource type="Script" path="res://scenes/player/states/block.gd" id="10"]
 [ext_resource type="Script" path="res://scenes/player/states/aim.gd" id="11"]
+[ext_resource type="Script" path="res://scenes/player/states/swim.gd" id="13"]
 
 [sub_resource type="RectangleShape2D" id="body"]
 size = Vector2(12, 8)
@@ -92,3 +93,6 @@ script = ExtResource("10")
 
 [node name="Aim" type="Node" parent="StateMachine"]
 script = ExtResource("11")
+
+[node name="Swim" type="Node" parent="StateMachine"]
+script = ExtResource("13")

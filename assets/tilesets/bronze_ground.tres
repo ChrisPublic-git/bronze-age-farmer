@@ -1,14 +1,15 @@
-[gd_resource type="TileSet" load_steps=12 format=3]
+[gd_resource type="TileSet" format=3]
 
-[ext_resource type="Texture2D" path="res://assets/tilesets/cainos/TX Tileset Grass.png" id="1_ubhoo"]
-[ext_resource type="Texture2D" path="res://assets/tilesets/cainos/TX Tileset Stone Ground.png" id="2_5h0kr"]
-[ext_resource type="Texture2D" path="res://assets/tilesets/placeholder/tilled_dirt_atlas.png" id="3_3ufwx"]
-[ext_resource type="Texture2D" path="res://assets/tilesets/placeholder/water_atlas.png" id="4_2kcrn"]
-[ext_resource type="PackedScene" path="res://scenes/world_objects/tree.tscn" id="5_ubp40"]
-[ext_resource type="PackedScene" path="res://scenes/world_objects/hut.tscn" id="6_0wb7m"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/cainos/TX Tileset Grass.png" id="1_5h0kr"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/cainos/TX Tileset Stone Ground.png" id="2_3ufwx"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/placeholder/tilled_dirt_atlas.png" id="3_2kcrn"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/placeholder/water_atlas.png" id="4_ubp40"]
+[ext_resource type="PackedScene" path="res://scenes/world_objects/tree.tscn" id="5_0wb7m"]
+[ext_resource type="PackedScene" path="res://scenes/world_objects/hut.tscn" id="6_n1sii"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/placeholder/shallow_atlas.png" id="7_mnexg"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_n1sii"]
-texture = ExtResource("1_ubhoo")
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4f0ex"]
+texture = ExtResource("1_5h0kr")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
 1:0/0 = 0
@@ -75,8 +76,8 @@ texture_region_size = Vector2i(32, 32)
 6:7/0 = 0
 7:7/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mnexg"]
-texture = ExtResource("2_5h0kr")
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_g26sk"]
+texture = ExtResource("2_3ufwx")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
 1:0/0 = 0
@@ -129,8 +130,8 @@ texture_region_size = Vector2i(32, 32)
 6:7/0 = 0
 7:7/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4f0ex"]
-texture = ExtResource("3_3ufwx")
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mrht6"]
+texture = ExtResource("3_2kcrn")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
 0:0/0/terrain_set = 0
@@ -213,8 +214,8 @@ texture_region_size = Vector2i(32, 32)
 3:3/0/terrains_peering_bit/left_side = 0
 3:3/0/terrains_peering_bit/top_side = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_g26sk"]
-texture = ExtResource("4_2kcrn")
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8vprn"]
+texture = ExtResource("4_ubp40")
 texture_region_size = Vector2i(32, 32)
 0:0/animation_frame_0/duration = 0.2
 0:0/animation_frame_1/duration = 0.2
@@ -222,17 +223,27 @@ texture_region_size = Vector2i(32, 32)
 0:0/animation_frame_3/duration = 0.2
 0:0/0 = 0
 
-[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_mrht6"]
-scenes/1/scene = ExtResource("5_ubp40")
-scenes/2/scene = ExtResource("6_0wb7m")
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_rhb06"]
+scenes/1/scene = ExtResource("5_0wb7m")
+scenes/2/scene = ExtResource("6_n1sii")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_q68fg"]
+texture = ExtResource("7_mnexg")
+texture_region_size = Vector2i(32, 32)
+0:0/animation_frame_0/duration = 0.2
+0:0/animation_frame_1/duration = 0.2
+0:0/animation_frame_2/duration = 0.2
+0:0/animation_frame_3/duration = 0.2
+0:0/0 = 0
 
 [resource]
 tile_size = Vector2i(32, 32)
 terrain_set_0/mode = 2
 terrain_set_0/terrain_0/name = "TilledDirt"
 terrain_set_0/terrain_0/color = Color(0.41960785, 0.30980393, 0.20784314, 1)
-sources/0 = SubResource("TileSetAtlasSource_n1sii")
-sources/1 = SubResource("TileSetAtlasSource_mnexg")
-sources/2 = SubResource("TileSetAtlasSource_4f0ex")
-sources/3 = SubResource("TileSetAtlasSource_g26sk")
-sources/4 = SubResource("TileSetScenesCollectionSource_mrht6")
+sources/0 = SubResource("TileSetAtlasSource_4f0ex")
+sources/1 = SubResource("TileSetAtlasSource_g26sk")
+sources/2 = SubResource("TileSetAtlasSource_mrht6")
+sources/3 = SubResource("TileSetAtlasSource_8vprn")
+sources/4 = SubResource("TileSetScenesCollectionSource_rhb06")
+sources/5 = SubResource("TileSetAtlasSource_q68fg")

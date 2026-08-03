@@ -530,6 +530,46 @@ concrete systems. Newest entries at the bottom of each section.
   works fine (templates present). 20 smoke tests green (phase8 interact
   test is mildly input-timing flaky under sequential load; passes solo).
 
+## Water traversal — wade + swim (2026-08-03)
+
+- **The problem:** the `$Water` layer was decorative — a full under-everything
+  plane of animated tiles with NO physics — so the player walked on rivers and
+  fens. User's call (over block/pure-swim): **wade shallow, swim deep, no
+  drowning** (safe traversal, per the save-points-not-death pillar).
+- **Shallow is DERIVED, not baked.** `game.gd._paint_shallow_margin()` runs at
+  load: every deep-water cell (source 3) touching land (8-neighbour grass/
+  tilled) is repainted shallow (source 5). So repainting land in the editor
+  keeps the margin correct with NO re-bake. A one-time ~W*H scan.
+  - Why not bake it into game.tscn: re-running `bake_world_map.gd` re-serializes
+    the whole editor-authored scene (ext_resource reorder, `unique_id` on every
+    node, tile-data reformat) — a huge noisy diff. **Do NOT re-bake to add
+    derived terrain; compute it at load.** (Bake tool left pristine.)
+- **New tile source 5** = animated shallow placeholder (`shallow_atlas.png`,
+  lighter + sandy bed showing through). Added in `build_tileset.gd` +
+  `gen_placeholder_art.gd`. Ripple splash art also generated (`ripple.png`).
+- **Player:** `terrain_at_feet()` → LAND / SHALLOW / DEEP (enum), reads the
+  sibling tile layers via `owner` (the Game root the instanced player carries;
+  guarded so a standalone-player test reads LAND). Land painted over water wins.
+- **States:** `walk.gd` slows to `WADE_FACTOR` (0.55) + spawns ripples in
+  shallow, and transitions to the new **`Swim`** state on DEEP. `idle.gd` also
+  → Swim if shoved into deep water. `swim.gd` (state node "Swim" in player.tscn
+  — note "Water" was already taken by the watering-can tool state): 0.5 speed,
+  ripples, cool translucent tint, and it **never** transitions into a tool/
+  block/aim state, so **tools are locked** while swimming with no extra guard.
+  Exits to Walk/Idle on reaching shallow/land. No damage, no item loss.
+- **Placeholder caveat:** swim reuses the walk/idle frames tinted — dedicated
+  swim frames are a later art pass. Splash is generated ripple sprites.
+- Verified headless: `tests/water_smoke.gd` (margin derived, river banks
+  shallow, terrain query at deep/shallow/land, deep→Swim, tools-locked mid-
+  swim, swim ends on land). Visual proof: `tools/water_map.tscn` renders a
+  top-down land/shallow/deep PNG (the sanctioned CPU-image check). Movement
+  regression-checked: phase7/8/9/10/11 still green. **Pre-existing (NOT mine):
+  phase4 (3 fails), phase5 ("Hut"), phase6 ("Bear") fail on clean HEAD too —
+  stale node names / assertions from earlier refactors.**
+- **Follow-ups:** dedicated swim sprite frames; deep water has no current/drift
+  (user chose safe traversal); no reeds-slow or swimming-tires layer; large
+  game can't be hunted from water; NPCs/wildlife ignore water (walk on it).
+
 ## Open questions
 
 - User approval pending: "Elder Mara" as the lead regent's name.

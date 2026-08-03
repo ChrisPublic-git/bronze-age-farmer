@@ -9,6 +9,11 @@ extends Node2D
 
 var day_gradient = preload("res://resources/day_night_gradient.tres")
 
+## Water-tile source ids on the $Water layer (see tools/build_tileset.gd):
+## 3 = deep water (swim), 5 = shallow / wadeable margin.
+const SRC_WATER = 3
+const SRC_SHALLOW = 5
+
 ## Where the hearth-hall interior physically lives (far fen corner, hidden
 ## behind its own backdrop — same world, so clocks and state keep running).
 const INTERIOR_POS = Vector2(2560, 1700)
@@ -17,9 +22,44 @@ func _ready():
 	randomize()
 	DayNightCycle.time_tick.connect(_on_time_tick)
 	_on_time_tick(DayNightCycle.day, 0, 0)
+	_paint_shallow_margin()
 	_setup_camera()
 	_spawn_world_objects()
 	_spawn_wilds()
+
+## The wadeable margin is DERIVED from the shoreline, not baked into the map:
+## every deep-water cell touching land (8-neighbour) becomes shallow, so the
+## player wades one tile before swimming. Recomputed on load, so repainting
+## land in the editor keeps the margin correct with no re-bake. Cheap
+## (~one W*H scan of the water plane).
+func _paint_shallow_margin():
+	var water = $Water
+	var rect = water.get_used_rect()
+	var margin = []
+	for y in range(rect.position.y, rect.end.y):
+		for x in range(rect.position.x, rect.end.x):
+			var cell = Vector2i(x, y)
+			if water.get_cell_source_id(cell) != SRC_WATER:
+				continue  # only open water becomes shallow
+			if _is_land(cell):
+				continue  # land painted on top — water here is hidden anyway
+			if _touches_land(cell):
+				margin.append(cell)
+	for cell in margin:
+		water.set_cell(cell, SRC_SHALLOW, Vector2i(0, 0))
+
+## A cell is land where grass or tilled dirt is painted over the water plane.
+func _is_land(cell):
+	return $Grass.get_cell_source_id(cell) != -1 or $TilledDirt.get_cell_source_id(cell) != -1
+
+func _touches_land(cell):
+	for dy in [-1, 0, 1]:
+		for dx in [-1, 0, 1]:
+			if dx == 0 and dy == 0:
+				continue
+			if _is_land(cell + Vector2i(dx, dy)):
+				return true
+	return false
 
 ## Camera limits come from the painted water layer, so repainting or
 ## growing the map in the editor moves the bounds automatically.

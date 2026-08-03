@@ -20,6 +20,16 @@ const WEAPONS = {
 ## Last non-zero movement direction; drives idle facing and hit-box aim.
 var player_direction = Vector2.DOWN
 
+## What the feet are standing over, for wade/swim (see states/walk.gd,
+## states/swim.gd). Tile source ids mirror game.gd / build_tileset.gd.
+enum Terrain { LAND, SHALLOW, DEEP }
+const WATER_SRC_DEEP = 3
+const WATER_SRC_SHALLOW = 5
+var _water_layer
+var _grass_layer
+var _tilled_layer
+var _terrain_cached = false
+
 ## Defensive state, managed by the Block state (see states/block.gd).
 var blocking = false
 var parry_active = false
@@ -66,6 +76,37 @@ func _process(_delta):
 	# One global write per frame; every canopy_reveal shader instance reads
 	# this — never set per-tree shader params (see DESIGN_NOTES).
 	RenderingServer.global_shader_parameter_set("player_world_position", global_position)
+
+## The terrain layers are siblings of the player under the Game root; the
+## instanced player carries the Game root as its `owner`. Cached once, guarded
+## so a standalone player (some tests) simply reads as dry land.
+func _cache_terrain_layers():
+	_terrain_cached = true
+	var root = owner
+	if root == null:
+		return
+	_water_layer = root.get_node_or_null("Water")
+	_grass_layer = root.get_node_or_null("Grass")
+	_tilled_layer = root.get_node_or_null("TilledDirt")
+
+## LAND / SHALLOW / DEEP under the feet. Land painted over the water plane
+## wins; otherwise the water tile's source id decides wade vs swim.
+func terrain_at_feet():
+	if not _terrain_cached:
+		_cache_terrain_layers()
+	if _water_layer == null:
+		return Terrain.LAND
+	var cell = _water_layer.local_to_map(_water_layer.to_local(global_position))
+	if _grass_layer and _grass_layer.get_cell_source_id(cell) != -1:
+		return Terrain.LAND
+	if _tilled_layer and _tilled_layer.get_cell_source_id(cell) != -1:
+		return Terrain.LAND
+	match _water_layer.get_cell_source_id(cell):
+		WATER_SRC_SHALLOW:
+			return Terrain.SHALLOW
+		WATER_SRC_DEEP:
+			return Terrain.DEEP
+	return Terrain.LAND  # off the water plane entirely = dry ground
 
 ## Maps the selected tool to the state that handles it ("" = none).
 func tool_state_name():
@@ -137,6 +178,32 @@ func aim_hit_box():
 
 func set_hit_active(active):
 	hit_shape.set_deferred("disabled", not active)
+
+## Splash cue for wading/swimming: a pale ring at the feet that tweens
+## outward and fades. Throttled so it reads as footfalls in water, not a
+## solid trail. Ripples y-sort under the world beside the player.
+const RIPPLE_TEX = preload("res://assets/objects/placeholder/ripple.png")
+var _ripple_cooldown = 0.0
+
+func maybe_ripple(delta, moving):
+	if not moving:
+		_ripple_cooldown = 0.0
+		return
+	_ripple_cooldown -= delta
+	if _ripple_cooldown > 0.0:
+		return
+	_ripple_cooldown = 0.35
+	var r = Sprite2D.new()
+	r.texture = RIPPLE_TEX
+	r.global_position = global_position
+	r.z_index = -1
+	get_parent().add_child(r)
+	r.scale = Vector2(0.5, 0.5)
+	var tween = r.create_tween()
+	tween.set_parallel(true)
+	tween.tween_property(r, "scale", Vector2(1.5, 1.5), 0.5)
+	tween.tween_property(r, "modulate:a", 0.0, 0.5)
+	tween.chain().tween_callback(r.queue_free)
 
 func play_swing_sfx():
 	var sfx = get_node_or_null("SwingSfx")
