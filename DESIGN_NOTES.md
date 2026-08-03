@@ -692,3 +692,22 @@ terrain comes later, via a generator tool).
 Next step (deferred): generator tool `tools/gen_*.gd` to paint the four barrier
 types into the Barrier layer, then decouple the camera clamp from the water
 layer so it follows the barrier ring / full map extent.
+
+## Tree canopy consistency + token board text
+
+- **Canopy inconsistency root cause:** two generators wrote the SAME file
+  `tree_canopy.png` with DIFFERENT art — `gen_placeholder_props._tree_canopy`
+  (3 flat same-tone blobs = a flat disc) and `gen_mustfarm_art._tree_canopy`
+  (5 blobs + glints). Every tree shares the one texture, so "bushy" clumps were
+  just overlapping trees and the "rings" were the canopy_reveal shader fading a
+  flat disc's centre. Fixed: both `_tree_canopy` now paint the identical layered
+  crown (dark bumpy rim / mid body / top-left highlight clumps / glints), kept
+  in sync (comment on both). Regenerated via gen_placeholder_props + --import.
+  Now every tree reads the same and the reveal shader parts foliage, not a hole.
+  Verified with a CPU composite (trunk+canopy over grass) — reads as a tree.
+- **Token board text** (`inventory_panel.gd`): the diegetic token board showed
+  icon + bare tally only. Added text: each token now reads "Name  N"
+  (e.g. "Timber  3", item name via String.capitalize()), and a small cream label
+  under the hand slot names the tool in hand ("Axe"; blank for bare hands).
+  Shared `_board_text()` helper keeps the inked-cream styling (e8dcc0). Verified
+  headless: labels build with the expected text; full game loads clean.

@@ -34,13 +34,39 @@ func _tree_trunk():
 	img.fill_rect(Rect2i(3, 26, 14, 2), trunk_dark)
 	img.save_png("res://assets/objects/placeholder/tree_trunk.png")
 
-## 56x44 irregular leaf blob, drawn as stacked ellipses.
+## 56x44 layered leaf cluster. Kept in sync with gen_mustfarm_art._tree_canopy
+## (same body) so whichever regenerates the file, every tree reads identically:
+## a bumpy dark rim, a mid-tone body, and top-left highlight clumps (light from
+## above-left). The reveal shader then parts *foliage* around the player rather
+## than punching a hole in a flat disc.
 func _tree_canopy():
-	var img = Image.create(56, 44, false, Image.FORMAT_RGBA8)
-	_blob(img, Vector2(28, 22), Vector2(26, 18), leaf_dark)
-	_blob(img, Vector2(22, 18), Vector2(16, 12), leaf)
-	_blob(img, Vector2(36, 20), Vector2(14, 11), leaf)
-	img.save_png("res://assets/objects/placeholder/tree_canopy.png")
+	_paint_canopy(Image.create(56, 44, false, Image.FORMAT_RGBA8)) \
+		.save_png("res://assets/objects/placeholder/tree_canopy.png")
+
+func _paint_canopy(img: Image) -> Image:
+	var rim = Color("566026")    # darkest, the shaded underside/edge
+	var dark = leaf_dark         # 6a7230
+	var mid = leaf               # 7c8434
+	var light = Color("8f9848")
+	var glint = Color("a8b25a")
+	# bumpy silhouette — overlapping lobes give a leafy edge, not an oval
+	_blob(img, Vector2(28, 24), Vector2(25, 16), rim)
+	_blob(img, Vector2(15, 22), Vector2(11, 9), rim)
+	_blob(img, Vector2(41, 22), Vector2(11, 9), rim)
+	_blob(img, Vector2(28, 14), Vector2(14, 10), rim)
+	# mid-dark fill inset from the rim so the rim reads as an outline
+	_blob(img, Vector2(28, 24), Vector2(22, 13), dark)
+	_blob(img, Vector2(16, 21), Vector2(9, 7), dark)
+	_blob(img, Vector2(40, 21), Vector2(9, 7), dark)
+	_blob(img, Vector2(28, 15), Vector2(12, 8), dark)
+	_blob(img, Vector2(27, 23), Vector2(18, 10), mid)
+	# highlight clumps toward the top-left
+	_blob(img, Vector2(21, 15), Vector2(8, 5), light)
+	_blob(img, Vector2(33, 14), Vector2(6, 4), light)
+	_blob(img, Vector2(24, 20), Vector2(5, 3), light)
+	for p in [Vector2i(20, 13), Vector2i(31, 12), Vector2i(25, 18), Vector2i(36, 16)]:
+		img.set_pixelv(p, glint)
+	return img
 
 func _blob(img, center, radii, color):
 	for y in img.get_height():

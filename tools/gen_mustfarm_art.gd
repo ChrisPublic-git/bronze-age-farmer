@@ -140,22 +140,29 @@ func _tree_trunk():
 	img.save_png("res://assets/objects/placeholder/tree_trunk.png")
 
 ## Same 56x44 canvas, three tones + highlight dabs.
+## Kept identical to gen_placeholder_props._tree_canopy so the deployed canopy
+## is the same whichever generator runs (every tree reads consistently).
 func _tree_canopy():
 	var img = Image.create(56, 44, false, Image.FORMAT_RGBA8)
-	var leaf_dark = Color("5c6428")
-	var leaf = Color("6a7230")
-	var leaf_light = Color("7c8434")
-	var glint = Color("8f9848")
-	_blob(img, Vector2(28, 23), Vector2(26, 18), leaf_dark)
-	_blob(img, Vector2(21, 18), Vector2(16, 12), leaf)
-	_blob(img, Vector2(37, 20), Vector2(14, 11), leaf)
-	_blob(img, Vector2(18, 14), Vector2(9, 7), leaf_light)
-	_blob(img, Vector2(34, 13), Vector2(8, 6), leaf_light)
-	for i in 14:
-		var x = 8 + (i * 37) % 40
-		var y = 8 + (i * 23) % 26
-		if img.get_pixel(x, y).a > 0.5:
-			img.set_pixel(x, y, glint)
+	var rim = Color("566026")
+	var dark = Color("6a7230")
+	var mid = Color("7c8434")
+	var light = Color("8f9848")
+	var glint = Color("a8b25a")
+	_blob(img, Vector2(28, 24), Vector2(25, 16), rim)
+	_blob(img, Vector2(15, 22), Vector2(11, 9), rim)
+	_blob(img, Vector2(41, 22), Vector2(11, 9), rim)
+	_blob(img, Vector2(28, 14), Vector2(14, 10), rim)
+	_blob(img, Vector2(28, 24), Vector2(22, 13), dark)
+	_blob(img, Vector2(16, 21), Vector2(9, 7), dark)
+	_blob(img, Vector2(40, 21), Vector2(9, 7), dark)
+	_blob(img, Vector2(28, 15), Vector2(12, 8), dark)
+	_blob(img, Vector2(27, 23), Vector2(18, 10), mid)
+	_blob(img, Vector2(21, 15), Vector2(8, 5), light)
+	_blob(img, Vector2(33, 14), Vector2(6, 4), light)
+	_blob(img, Vector2(24, 20), Vector2(5, 3), light)
+	for p in [Vector2i(20, 13), Vector2i(31, 12), Vector2i(25, 18), Vector2i(36, 16)]:
+		img.set_pixelv(p, glint)
 	img.save_png("res://assets/objects/placeholder/tree_canopy.png")
 
 func _blob(img, center, radii, color):
