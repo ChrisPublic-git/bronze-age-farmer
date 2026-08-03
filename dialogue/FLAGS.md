@@ -16,8 +16,8 @@ Every hidden `GameState` flag the game reads or sets, and where. Regenerate afte
 | `blessing_yield` | game/chapters/year2_fall.gd:26, scenes/minigames/festival_offering.gd:54 | scenes/crops/crop.gd:44 |
 | `bought_ea_nasir` | dialogue/year2_spring/ea_nasir.dialogue:11 | dialogue/year2_spring/ea_nasir.dialogue:2 |
 | `caravan_load` | dialogue/year3_winter/mara_council.dialogue:9, dialogue/year3_winter/mara_council.dialogue:14, dialogue/year3_winter/mara_council.dialogue:19 | dialogue/year3_spring/mara_spring3.dialogue:9, dialogue/year3_spring/mara_spring3.dialogue:11 |
-| `chapter` | game/chapters/year1_fall.gd:19, game/chapters/year1_spring.gd:17, game/chapters/year1_summer.gd:16 _(+9 more)_ | game/game.gd:43, game/game.gd:79, game/game.gd:95 |
-| `chieftain` | dialogue/year1_winter/father_passing.dialogue:7 | dialogue/ambient/villager_small_talk.dialogue:8 |
+| `chapter` | game/chapters/year1_fall.gd:19, game/chapters/year1_spring.gd:17, game/chapters/year1_summer.gd:16 _(+9 more)_ | game/game.gd:83, game/game.gd:119, game/game.gd:135 |
+| `chieftain` | dialogue/year1_winter/father_passing.dialogue:7 | dialogue/ambient/villager_small_talk.dialogue:12 |
 | `children_trained` | scenes/minigames/war_games.gd:57 | scenes/ui/epilogue.gd:30 |
 | `dried_any` | scenes/world_objects/drying_rack.gd:33 | — |
 | `elder_blessing` | dialogue/year1_winter/elder_mara.dialogue:11, dialogue/year1_winter/elder_mara.dialogue:16 | dialogue/year1_winter/elder_mara.dialogue:6 |
@@ -30,22 +30,22 @@ Every hidden `GameState` flag the game reads or sets, and where. Regenerate afte
 | `fen_contact` | dialogue/year2_winter/bard_return.dialogue:11, dialogue/year2_winter/bard_return.dialogue:16 | dialogue/year2_spring/fen_journey.dialogue:7, dialogue/year2_winter/bard_return.dialogue:2, dialogue/year3_winter/bard_kingdom.dialogue:5 |
 | `fen_pact` | dialogue/year3_spring/mara_spring3.dialogue:24 | dialogue/year3_fall/herald_ultimatum.dialogue:8 |
 | `fen_rumor` | dialogue/year1_summer/bard_road.dialogue:7 | — |
-| `festival_done` | game/chapters/year2_fall.gd:23, scenes/minigames/festival_offering.gd:55 | dialogue/ambient/hearth_home.dialogue:3, dialogue/year1_fall/mara_reckoning.dialogue:2, dialogue/year2_fall/mara_reckoning2.dialogue:2 |
+| `festival_done` | game/chapters/year2_fall.gd:23, scenes/minigames/festival_offering.gd:55 | dialogue/ambient/hearth_home.dialogue:5, dialogue/year1_fall/mara_reckoning.dialogue:2, dialogue/year2_fall/mara_reckoning2.dialogue:2 |
 | `festival_started` | dialogue/year1_fall/mara_reckoning.dialogue:6, dialogue/year2_fall/mara_reckoning2.dialogue:6, game/chapters/year2_fall.gd:24 _(+1 more)_ | game/chapters/year1_fall.gd:23, game/chapters/year2_fall.gd:30 |
 | `forge_lit` | scenes/minigames/bellows_minigame.gd:43 | dialogue/year1_summer/smith_forge.dialogue:2, dialogue/year2_summer/smith_smelt.dialogue:2 |
 | `forge_scare` | dialogue/year2_summer/smith_smelt.dialogue:21 | dialogue/year2_summer/mara_heat2.dialogue:3 |
-| `fraud_revealed` | dialogue/year1_spring/real_collectors.dialogue:8, dialogue/year1_spring/real_collectors.dialogue:17 | dialogue/ambient/villager_small_talk.dialogue:5, dialogue/year1_spring/real_collectors.dialogue:2, dialogue/year1_summer/bard_road.dialogue:3 _(+3 more)_ |
+| `fraud_revealed` | dialogue/year1_spring/real_collectors.dialogue:8, dialogue/year1_spring/real_collectors.dialogue:17 | dialogue/ambient/villager_small_talk.dialogue:7, dialogue/year1_spring/real_collectors.dialogue:2, dialogue/year1_summer/bard_road.dialogue:3 _(+3 more)_ |
 | `game_complete` | scenes/ui/epilogue.gd:47 | — |
 | `harvest_blessing` | game/chapters/year2_fall.gd:25, scenes/minigames/festival_offering.gd:52 | dialogue/year1_fall/mara_reckoning.dialogue:13, dialogue/year2_fall/mara_reckoning2.dialogue:13 |
 | `herald_seeded` | dialogue/year3_fall/mara_aftermath.dialogue:7 | dialogue/year3_fall/mara_aftermath.dialogue:2, game/chapters/year3_fall.gd:33 |
-| `horn_received` | dialogue/year3_summer/mara_horn.dialogue:8 | dialogue/ambient/child_play.dialogue:5, dialogue/year3_summer/hunter_lessons.dialogue:5, dialogue/year3_summer/mara_horn.dialogue:2 |
+| `horn_received` | dialogue/year3_summer/mara_horn.dialogue:8 | dialogue/ambient/child_play.dialogue:7, dialogue/year3_summer/hunter_lessons.dialogue:5, dialogue/year3_summer/mara_horn.dialogue:2 |
 | `horn_signals_learned` | scenes/minigames/war_games.gd:54 | — |
 | `kingdom_rumor` | dialogue/year3_winter/bard_kingdom.dialogue:4 | dialogue/year3_spring/ulu_navigator.dialogue:9 |
 | `lake_contact` | dialogue/year2_fall/lake_envoy.dialogue:9 | dialogue/year2_fall/lake_envoy.dialogue:2, dialogue/year3_winter/bard_kingdom.dialogue:7 |
 | `lake_pact` | dialogue/year3_spring/mara_spring3.dialogue:19 | dialogue/year3_fall/herald_ultimatum.dialogue:8 |
 | `last_saved_day` | scenes/world_objects/save_point.gd:27 | — |
 | `lean_winter` | dialogue/year2_winter/mara_stores.dialogue:13 | — |
-| `load_on_start` | game/game.gd:41, scenes/ui/title_screen.gd:18 | game/game.gd:40 |
+| `load_on_start` | game/game.gd:81, scenes/ui/title_screen.gd:18 | game/game.gd:80 |
 | `meteor_fallen` | dialogue/year3_winter/meteor_fall.dialogue:5 | dialogue/year3_winter/smith_skyiron.dialogue:2, game/chapters/year3_winter.gd:20 |
 | `mummers_reencountered` | dialogue/year2_spring/mummers.dialogue:9, dialogue/year2_spring/mummers.dialogue:15 | dialogue/year2_spring/mummers.dialogue:2 |
 | `nature_favor` | dialogue/year3_spring/skystone.dialogue:12, scenes/minigames/festival_offering.gd:53 | scenes/ui/epilogue.gd:32 |
@@ -66,11 +66,11 @@ Every hidden `GameState` flag the game reads or sets, and where. Regenerate afte
 | `smelted_honest` | dialogue/year2_summer/smith_smelt.dialogue:11 | dialogue/year2_summer/mara_heat2.dialogue:5 |
 | `smith_quest_done` | dialogue/year1_winter/smith_intro.dialogue:11 | dialogue/year1_summer/smith_forge.dialogue:5, dialogue/year1_winter/smith_intro.dialogue:2 |
 | `spring3_done` | dialogue/year3_spring/mara_spring3.dialogue:6, dialogue/year3_spring/mara_spring3.dialogue:17 | dialogue/year3_spring/mara_spring3.dialogue:2 |
-| `sword_forged` | dialogue/year3_fall/smith_sword.dialogue:17 | dialogue/year3_fall/mara_aftermath.dialogue:8, dialogue/year3_fall/smith_sword.dialogue:2, scenes/npcs/militia.gd:30 _(+1 more)_ |
+| `sword_forged` | dialogue/year3_fall/smith_sword.dialogue:17 | dialogue/year3_fall/mara_aftermath.dialogue:8, dialogue/year3_fall/smith_sword.dialogue:2, scenes/npcs/militia.gd:32 _(+1 more)_ |
 | `tin_promise` | dialogue/year2_fall/lake_envoy.dialogue:14 | — |
 | `tin_rumor` | dialogue/year2_summer/smith_smelt.dialogue:14 | dialogue/year2_fall/lake_envoy.dialogue:10 |
 | `valley_answered` | dialogue/year3_fall/herald_ultimatum.dialogue:10, dialogue/year3_fall/herald_ultimatum.dialogue:16, dialogue/year3_fall/herald_ultimatum.dialogue:21 | dialogue/year3_fall/herald_ultimatum.dialogue:2, game/chapters/year3_fall.gd:65 |
-| `village_favor` | dialogue/year1_spring/mara_thaw.dialogue:11, dialogue/year1_spring/real_collectors.dialogue:9, dialogue/year1_spring/real_collectors.dialogue:18 _(+6 more)_ | dialogue/year1_winter/smith_intro.dialogue:6, scenes/minigames/festival_offering.gd:50, scenes/npcs/militia.gd:28 |
+| `village_favor` | dialogue/year1_spring/mara_thaw.dialogue:11, dialogue/year1_spring/real_collectors.dialogue:9, dialogue/year1_spring/real_collectors.dialogue:18 _(+6 more)_ | dialogue/year1_winter/smith_intro.dialogue:6, scenes/minigames/festival_offering.gd:50, scenes/npcs/militia.gd:30 |
 | `visited_fen` | dialogue/year2_spring/fen_journey.dialogue:16, dialogue/year2_spring/fen_journey.dialogue:22 | dialogue/year2_spring/ea_nasir.dialogue:6, dialogue/year2_spring/fen_journey.dialogue:2, dialogue/year2_spring/mara_sowing2.dialogue:8 |
 | `war_games_done` | scenes/minigames/war_games.gd:53 | dialogue/ambient/child_play.dialogue:2, dialogue/year3_summer/hunter_lessons.dialogue:2 |
 | `war_games_started` | dialogue/year3_summer/hunter_lessons.dialogue:11, scenes/minigames/war_games.gd:55 | game/chapters/year3_summer.gd:22 |

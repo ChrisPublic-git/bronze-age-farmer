@@ -633,3 +633,19 @@ concrete systems. Newest entries at the bottom of each section.
 - User approval pending: "Tekem" as the old hunter's name.
 - Phase 9 slice awaiting USER PLAYTEST confirmation (per brief) before
   further content expansion.
+
+## Ambient dialogue variety (repeat-talk cycling)
+
+- The three ambient encounters (`dialogue/ambient/villager_small_talk`,
+  `child_play`, `hearth_home`) resolved each branch of their `if`-tree to a
+  single fixed line, so talking to the same villager twice gave the identical
+  reply. Now each branch is a Dialogue Manager `%` random-line group (2-3
+  variants per branch, DM 3.10.1 weighted-sibling random), so re-interacting
+  cycles through a small variety. State branches (raid_won / fraud_revealed /
+  chieftain / war_games_done / horn_received / festival_done) unchanged in
+  meaning — each just gained alternates.
+- Approach-gating already correct: `villager.gd` only opens dialogue on
+  `interact` inside the `InteractableComponent` range (24px), never at a
+  distance or automatically. No code change needed there.
+- Verified headless: `create_resource_from_text` + repeated `get_next_dialogue_line`
+  on "start" returns 3 distinct lines per file; lint clean (0 errors).

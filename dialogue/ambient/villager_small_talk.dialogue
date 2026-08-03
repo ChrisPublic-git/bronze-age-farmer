@@ -1,12 +1,20 @@
 ~ start
 if GameState.get_var("raid_won") == 1
-	Villager: Chieftain. I was on the line, you know. Well — near the line. Adjacent to it. My war-song was VERY loud.
+	% Villager: Chieftain. I was on the line, you know. Well — near the line. Adjacent to it. My war-song was VERY loud.
+	% Villager: We held, chieftain. I personally frightened at least one raider. Possibly with my face.
+	% Villager: They ran off in the end. I like to think my shouting helped point them the right way — away.
 	=> END
 if GameState.get_var("fraud_revealed") == 1
-	Villager: Morning, chieftain. No collectors today? A joke. A SMALL joke. Please do not raise the count.
+	% Villager: Morning, chieftain. No collectors today? A joke. A SMALL joke. Please do not raise the count.
+	% Villager: I paid my share, chieftain. Most of it. The honest portion of most of it.
+	% Villager: Whatever the tally-men told you, I am certain it was a misunderstanding. On their part.
 	=> END
 if GameState.get_var("chieftain") == 1
-	Villager: Chieftain. The soil is thin, but the pot still boils. That is more than some years gave your father.
+	% Villager: Chieftain. The soil is thin, but the pot still boils. That is more than some years gave your father.
+	% Villager: We manage, chieftain. Lean, but managing. Ask again tomorrow and I may say otherwise.
+	% Villager: Your father walked this same path at your age. Wore the same worried look, too.
 	=> END
-Villager: Cold enough to crack a quern-stone. Keep the fire fed, young master.
+% Villager: Cold enough to crack a quern-stone. Keep the fire fed, young master.
+% Villager: Wind's got teeth today. Best not linger out here, young master.
+% Villager: Frost on the thatch again. Winter's not done teasing us.
 => END

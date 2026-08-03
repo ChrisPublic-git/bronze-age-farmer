@@ -1,9 +1,15 @@
 ~ start
 if GameState.get_var("war_games_done") == 1
-	Child: LONG is gather, three short is charge, short-short-long is home! Ask me again. ASK ME AGAIN.
+	% Child: LONG is gather, three short is charge, short-short-long is home! Ask me again. ASK ME AGAIN.
+	% Child: I know ALL the horn-calls now. Test me. No — don't. Yes! Test me.
+	% Child: If the raiders come I will blow the charge myself. Tekem says I will not. I say I will.
 	=> END
 if GameState.get_var("horn_received") == 1
-	Child: Is that the old chief's horn? Blow it! Blow the— wait. Tekem says I am not allowed to say that anymore.
+	% Child: Is that the old chief's horn? Blow it! Blow the— wait. Tekem says I am not allowed to say that anymore.
+	% Child: Everyone heard the horn. EVERYONE. Even the goats looked up.
+	% Child: A real chief's horn! Does it taste like the old chief? I am only asking.
 	=> END
-Child: We are playing raiders. I am the raider. It is the best part, because you get to fall down LOUDLY.
+% Child: We are playing raiders. I am the raider. It is the best part, because you get to fall down LOUDLY.
+% Child: Tag me! No — I tag YOU. That is the rule. I made the rule.
+% Child: I found a beetle. It is my beetle now. His name is also Beetle.
 => END
