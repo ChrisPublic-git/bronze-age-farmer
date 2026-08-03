@@ -71,6 +71,7 @@ func _ready():
 	for i in 6:
 		await get_tree().physics_frame
 	check(sm.current_node_state_name == "swim", "deep water starts the Swim state")
+	check(player.sprite.animation.begins_with("swim"), "the swim animation plays (body submerged)")
 	# a tool press must NOT pull us out of swimming into a strike
 	Input.action_press("use_tool")
 	for i in 3:

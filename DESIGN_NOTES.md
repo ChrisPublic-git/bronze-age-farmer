@@ -557,8 +557,13 @@ concrete systems. Newest entries at the bottom of each section.
   ripples, cool translucent tint, and it **never** transitions into a tool/
   block/aim state, so **tools are locked** while swimming with no extra guard.
   Exits to Walk/Idle on reaching shallow/land. No damage, no item loss.
-- **Placeholder caveat:** swim reuses the walk/idle frames tinted — dedicated
-  swim frames are a later art pass. Splash is generated ripple sprites.
+- **Swim animation** (added 2026-08-03): dedicated `swim_down/up/side` frames
+  now exist — the body submerged to the chest (no legs; lower torso a faint
+  shape through the water), head + shoulders above a rippling waterline, arms
+  stroking. Two-frame treading-water loop (sheet cols 6-7; `gen_placeholder_-
+  player.gd` `_draw_swim` + `build_player_frames.gd`, sheet is now 8×3 cells).
+  `swim.gd` plays it in all cases (drifting or holding) and the old blue tint
+  is gone — the art carries the read. Splash is still the generated ripple.
 - Verified headless: `tests/water_smoke.gd` (margin derived, river banks
   shallow, terrain query at deep/shallow/land, deep→Swim, tools-locked mid-
   swim, swim ends on land). Visual proof: `tools/water_map.tscn` renders a
@@ -566,9 +571,8 @@ concrete systems. Newest entries at the bottom of each section.
   regression-checked: phase7/8/9/10/11 still green. **Pre-existing (NOT mine):
   phase4 (3 fails), phase5 ("Hut"), phase6 ("Bear") fail on clean HEAD too —
   stale node names / assertions from earlier refactors.**
-- **Follow-ups:** dedicated swim sprite frames; deep water has no current/drift
-  (user chose safe traversal); no reeds-slow or swimming-tires layer; large
-  game can't be hunted from water.
+- **Follow-ups:** deep water has no current/drift (user chose safe traversal);
+  no reeds-slow or swimming-tires layer; large game can't be hunted from water.
 
 ## Wildlife respects water (2026-08-03)
 

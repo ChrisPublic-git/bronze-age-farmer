@@ -1,7 +1,7 @@
 extends SceneTree
 
 ## Builds the player SpriteFrames resource from the placeholder sheet.
-## Animations: idle_/walk_/action_ x down/up/side. Side faces right.
+## Animations: idle_/walk_/action_/swim_ x down/up/side. Side faces right.
 ## Run AFTER gen_placeholder_player.gd + --import:
 ##   Godot --headless --path . -s tools/build_player_frames.gd
 
@@ -18,6 +18,7 @@ func _init():
 		_add_anim(frames, sheet, "idle_" + dir_name, row, [0], 5.0, true)
 		_add_anim(frames, sheet, "walk_" + dir_name, row, [1, 0, 2, 0], 6.0, true)
 		_add_anim(frames, sheet, "action_" + dir_name, row, [3, 4, 5], 8.0, false)
+		_add_anim(frames, sheet, "swim_" + dir_name, row, [6, 7], 3.5, true)
 	var err = ResourceSaver.save(frames, "res://scenes/player/player_frames.tres")
 	if err == OK:
 		print("PLAYER FRAMES: DONE")
