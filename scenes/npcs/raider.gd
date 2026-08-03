@@ -14,6 +14,7 @@ var _layers := {}
 
 func _ready():
 	_layers = WaterTerrain.find_layers(self)
+	_layers.merge(BarrierTerrain.find_layers(self))
 	$HurtComponent.hurt.connect(_on_hurt)
 	$DamageComponent.max_damage_reached.connect(_on_broken)
 
@@ -29,6 +30,7 @@ func _physics_process(delta):
 			_swipe(target.global_position)
 	# won't wade a defender across deep water (esp. now the player can swim off)
 	velocity = WaterTerrain.avoid(_layers, global_position, velocity)
+	velocity = BarrierTerrain.block(_layers, global_position, velocity)
 	move_and_slide()
 
 func _nearest_defender():

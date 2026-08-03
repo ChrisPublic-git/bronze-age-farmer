@@ -23,6 +23,7 @@ var _layers := {}
 func _ready():
 	home = global_position
 	_layers = WaterTerrain.find_layers(self)
+	_layers.merge(BarrierTerrain.find_layers(self))
 	$HurtComponent.hurt.connect(_on_hurt)
 	# hidden morale: three years of kept rites and a mythic blade decide
 	# who stands with you
@@ -68,6 +69,7 @@ func _physics_process(delta):
 			velocity = Vector2.ZERO
 	# holds at the bank rather than wading after a target across deep water
 	velocity = WaterTerrain.avoid(_layers, global_position, velocity)
+	velocity = BarrierTerrain.block(_layers, global_position, velocity)
 	move_and_slide()
 
 func _seek(target, stop_distance):

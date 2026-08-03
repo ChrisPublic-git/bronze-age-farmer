@@ -18,7 +18,7 @@ func _on_physics_process(delta):
 	if direction != Vector2.ZERO:
 		player.player_direction = direction
 	player.velocity = direction * player.SPEED * SWIM_FACTOR
-	player.move_and_slide()
+	player.move_gated()
 	player.maybe_ripple(delta, direction != Vector2.ZERO)
 	# a treading-water stroke whether drifting or holding position
 	player.play_anim("swim")

@@ -30,6 +30,10 @@ var _grass_layer
 var _tilled_layer
 var _terrain_cached = false
 
+## Hard natural barriers (mountain/ocean/desert/river). Unlike deep water,
+## these stop the chieftain too — see BarrierTerrain / move_gated().
+var _barrier_layers := {}
+
 ## Defensive state, managed by the Block state (see states/block.gd).
 var blocking = false
 var parry_active = false
@@ -42,6 +46,14 @@ var invulnerable = false
 func _ready():
 	$HurtComponent.hurt.connect(_on_hurt)
 	$DamageComponent.max_damage_reached.connect(_on_downed)
+	_barrier_layers = BarrierTerrain.find_layers(self)
+
+## Move states call this instead of move_and_slide() so a natural barrier
+## deflects the heading (slide along a cliff/coast) or holds it before the
+## slide. Empty barrier layer = a plain move, so this is safe everywhere.
+func move_gated():
+	velocity = BarrierTerrain.block(_barrier_layers, global_position, velocity)
+	move_and_slide()
 
 func _on_hurt(hit_damage):
 	if invulnerable:

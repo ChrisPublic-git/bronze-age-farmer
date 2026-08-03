@@ -30,6 +30,9 @@ tile_set = ExtResource("2")
 tile_map_data = PackedByteArray("AAAKAAYAAgABAAIAAAAJAAYAAgADAAIAAAAIAAYAAgADAAIAAAAHAAYAAgADAAIAAAAGAAYAAgADAAAAAAAKAAUAAgABAAMAAAAJAAUAAgADAAMAAAAIAAUAAgADAAMAAAAHAAUAAgADAAMAAAAGAAUAAgADAAEAAAAKAAQAAgAAAAMAAAAJAAQAAgACAAMAAAAIAAQAAgACAAMAAAAHAAQAAgACAAMAAAAGAAQAAgACAAEAAAA=")
 tile_set = ExtResource("2")
 
+[node name="Barrier" type="TileMapLayer" parent="."]
+tile_set = ExtResource("2")
+
 [node name="Nature" type="TileMapLayer" parent="."]
 y_sort_enabled = true
 tile_set = ExtResource("2")

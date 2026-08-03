@@ -17,7 +17,7 @@ func _on_physics_process(delta):
 		factor *= WADE_FACTOR
 		player.maybe_ripple(delta, direction != Vector2.ZERO)
 	player.velocity = direction * player.SPEED * factor
-	player.move_and_slide()
+	player.move_gated()
 	player.play_anim("walk")
 
 func _on_next_transitions():

@@ -649,3 +649,46 @@ concrete systems. Newest entries at the bottom of each section.
   distance or automatically. No code change needed there.
 - Verified headless: `create_resource_from_text` + repeated `get_next_dialogue_line`
   on "start" returns 3 distinct lines per file; lint clean (0 errors).
+
+## Open-world foundation: hard natural barriers (BarrierTerrain)
+
+Direction (user): the map is open world — you can walk in any direction — and
+will eventually be ringed by natural barriers (mountain range, fast river,
+desert, vast ocean). Chosen first step: the barrier *mechanism* (authoring the
+terrain comes later, via a generator tool).
+
+- The map already has ZERO tile collision and the player uses floating motion,
+  so free roam in all directions already worked. The only hard edge was the
+  camera clamp in `game.gd:_setup_camera` (locked to the painted Water rect) —
+  left unchanged this pass; decoupling it is the next step.
+- New `scripts/barrier_terrain.gd` (`class_name BarrierTerrain`) mirrors
+  `WaterTerrain`, but is a HARD barrier: it stops the player too (water is soft
+  — the chieftain swims it, ducks ignore it). Any painted cell on the new
+  `Barrier` TileMapLayer is impassable, whatever art source it uses, so one
+  generator can lay mountains/ocean/dune/rapids into the same layer. Same
+  script-gate philosophy as water (no physics collision on the plane).
+  - `is_barrier(layers, pos)` — cell painted on the Barrier layer.
+  - `block(layers, pos, vel, lookahead=10)` — deflect to slide along the face,
+    hold (zero) if boxed in; leaves an already-embedded mover free to walk out.
+- Wiring (mirrors the deep-water coverage exactly):
+  - Player: `player.gd` caches `_barrier_layers`, new `move_gated()` gates
+    velocity before `move_and_slide()`; `walk.gd` + `swim.gd` call it (the only
+    two states with non-zero velocity).
+  - NPCs: `npc.gd` (base wander), `huntable.gd` (wildlife), `raider.gd`,
+    `militia.gd` gate after the existing `WaterTerrain.avoid` line; `npc_wander`
+    and `huntable._pick_wander_target` also reject barrier points.
+  - Merged the barrier layer into each mover's existing `_layers` dict where it
+    had one (raider/militia/huntable) to avoid a second cached field.
+- Added an empty `Barrier` TileMapLayer to `game/game.tscn` (ground level, above
+  TilledDirt, below Nature) so the mechanism is live and the generator has a
+  target. Nothing blocks until terrain is painted.
+- Verified: new `tests/barrier_smoke` (player + a goat driven at a painted wall
+  are both held on the near side; detection + deflection asserted). NOTE a
+  single-cell barrier is correctly walked *around* — barriers must be large
+  contiguous regions (mountain range/coastline), which real authoring will be.
+  Regression: water_smoke green, year3_fall (raider+militia raid) green,
+  phase7 green; phase6 "Bear" red is pre-existing.
+
+Next step (deferred): generator tool `tools/gen_*.gd` to paint the four barrier
+types into the Barrier layer, then decouple the camera clamp from the water
+layer so it follows the barrier ring / full map extent.

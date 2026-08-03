@@ -43,6 +43,7 @@ const MEAT := preload("res://scenes/collectibles/collectible_meat.tscn")
 func _ready():
 	add_to_group("huntable")
 	_layers = WaterTerrain.find_layers(self)
+	_layers.merge(BarrierTerrain.find_layers(self))
 	_home = global_position
 	_wander_target = global_position
 	$HurtComponent.hurt.connect(_on_hurt)
@@ -93,6 +94,7 @@ func _physics_process(delta):
 				_wander_target = _pick_wander_target()
 			velocity = (_wander_target - global_position).normalized() * calm_speed
 	velocity = _avoid_water(velocity)
+	velocity = BarrierTerrain.block(_layers, global_position, velocity)
 	move_and_slide()
 
 ## A grazing spot within the wander radius that isn't out in deep water
@@ -103,7 +105,7 @@ func _pick_wander_target() -> Vector2:
 		var cand = _home + Vector2(
 			randf_range(-wander_radius, wander_radius),
 			randf_range(-wander_radius, wander_radius))
-		if not _is_deep_water(cand):
+		if not _is_deep_water(cand) and not BarrierTerrain.is_barrier(_layers, cand):
 			return cand
 	return global_position
 

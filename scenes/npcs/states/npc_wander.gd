@@ -17,7 +17,8 @@ func _on_enter():
 	# never presses uselessly against a bank it can't cross (see npc.gd)
 	var point = NavigationServer2D.map_get_random_point(map, 1, true)
 	for attempt in 6:
-		if not WaterTerrain.is_deep_water(npc.water_layers, point):
+		if not WaterTerrain.is_deep_water(npc.water_layers, point) \
+				and not BarrierTerrain.is_barrier(npc.barrier_layers, point):
 			break
 		point = NavigationServer2D.map_get_random_point(map, 1, true)
 	npc.nav_agent.target_position = point

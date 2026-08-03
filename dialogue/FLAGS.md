@@ -66,11 +66,11 @@ Every hidden `GameState` flag the game reads or sets, and where. Regenerate afte
 | `smelted_honest` | dialogue/year2_summer/smith_smelt.dialogue:11 | dialogue/year2_summer/mara_heat2.dialogue:5 |
 | `smith_quest_done` | dialogue/year1_winter/smith_intro.dialogue:11 | dialogue/year1_summer/smith_forge.dialogue:5, dialogue/year1_winter/smith_intro.dialogue:2 |
 | `spring3_done` | dialogue/year3_spring/mara_spring3.dialogue:6, dialogue/year3_spring/mara_spring3.dialogue:17 | dialogue/year3_spring/mara_spring3.dialogue:2 |
-| `sword_forged` | dialogue/year3_fall/smith_sword.dialogue:17 | dialogue/year3_fall/mara_aftermath.dialogue:8, dialogue/year3_fall/smith_sword.dialogue:2, scenes/npcs/militia.gd:32 _(+1 more)_ |
+| `sword_forged` | dialogue/year3_fall/smith_sword.dialogue:17 | dialogue/year3_fall/mara_aftermath.dialogue:8, dialogue/year3_fall/smith_sword.dialogue:2, scenes/npcs/militia.gd:33 _(+1 more)_ |
 | `tin_promise` | dialogue/year2_fall/lake_envoy.dialogue:14 | — |
 | `tin_rumor` | dialogue/year2_summer/smith_smelt.dialogue:14 | dialogue/year2_fall/lake_envoy.dialogue:10 |
 | `valley_answered` | dialogue/year3_fall/herald_ultimatum.dialogue:10, dialogue/year3_fall/herald_ultimatum.dialogue:16, dialogue/year3_fall/herald_ultimatum.dialogue:21 | dialogue/year3_fall/herald_ultimatum.dialogue:2, game/chapters/year3_fall.gd:65 |
-| `village_favor` | dialogue/year1_spring/mara_thaw.dialogue:11, dialogue/year1_spring/real_collectors.dialogue:9, dialogue/year1_spring/real_collectors.dialogue:18 _(+6 more)_ | dialogue/year1_winter/smith_intro.dialogue:6, scenes/minigames/festival_offering.gd:50, scenes/npcs/militia.gd:30 |
+| `village_favor` | dialogue/year1_spring/mara_thaw.dialogue:11, dialogue/year1_spring/real_collectors.dialogue:9, dialogue/year1_spring/real_collectors.dialogue:18 _(+6 more)_ | dialogue/year1_winter/smith_intro.dialogue:6, scenes/minigames/festival_offering.gd:50, scenes/npcs/militia.gd:31 |
 | `visited_fen` | dialogue/year2_spring/fen_journey.dialogue:16, dialogue/year2_spring/fen_journey.dialogue:22 | dialogue/year2_spring/ea_nasir.dialogue:6, dialogue/year2_spring/fen_journey.dialogue:2, dialogue/year2_spring/mara_sowing2.dialogue:8 |
 | `war_games_done` | scenes/minigames/war_games.gd:53 | dialogue/ambient/child_play.dialogue:2, dialogue/year3_summer/hunter_lessons.dialogue:2 |
 | `war_games_started` | dialogue/year3_summer/hunter_lessons.dialogue:11, scenes/minigames/war_games.gd:55 | game/chapters/year3_summer.gd:22 |

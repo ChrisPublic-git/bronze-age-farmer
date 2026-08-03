@@ -14,15 +14,21 @@ var facing = Vector2.DOWN
 ## deep water here and reject water-bound wander targets in npc_wander.gd.
 var water_layers := {}
 
+## Hard natural barriers (mountain/ocean/desert/river) — read by npc_wander to
+## keep grazing points off them, and gated below so a driven NPC never crosses.
+var barrier_layers := {}
+
 @onready var nav_agent = $NavigationAgent2D
 @onready var sprite = $Sprite
 
 func _ready():
 	water_layers = WaterTerrain.find_layers(self)
+	barrier_layers = BarrierTerrain.find_layers(self)
 	nav_agent.velocity_computed.connect(_on_velocity_computed)
 
 func _on_velocity_computed(safe_velocity):
 	velocity = WaterTerrain.avoid(water_layers, global_position, safe_velocity)
+	velocity = BarrierTerrain.block(barrier_layers, global_position, velocity)
 	move_and_slide()
 	if velocity.length() > 1.0:
 		facing = velocity.normalized()
