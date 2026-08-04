@@ -25,6 +25,7 @@ func _ready():
 	_paint_shallow_margin()
 	_setup_camera()
 	_spawn_world_objects()
+	_spawn_forests()
 	_spawn_wilds()
 
 ## The wadeable margin is DERIVED from the shoreline, not baked into the map:
@@ -292,29 +293,73 @@ func _spawn_npcs():
 	if InventoryManager.count("sling") == 0:
 		InventoryManager.add_item("sling", 1)
 
+## Vast forests: dense, deterministic tree cover across the wild grasslands.
+## A jittered grid over a few big regions, skipping the village ring, the
+## farmland, water, the hidden interior and (future) natural barriers. Each
+## tree picks a random species, so the winter woods read as a mixture of
+## snow-capped and bare trees (see tree.gd). Seeded, so the forest is identical
+## every load. Trees are choppable and change with the season like any other.
+const FOREST_REGIONS := [
+	Rect2(1000, 96, 1000, 1120),    # deep woods east of the village
+	Rect2(150, 1240, 1850, 720),    # southern woods
+	Rect2(2320, 300, 660, 1560),    # far-east fen woods
+]
+const VILLAGE_CENTER := Vector2(384, 236)
+const VILLAGE_RADII := Vector2(430, 280)  # a touch beyond the palisade ring
+
+func _spawn_forests():
+	var rng = RandomNumberGenerator.new()
+	rng.seed = 90210
+	var tree_scene = preload("res://scenes/world_objects/tree.tscn")
+	var species_count = preload("res://scenes/world_objects/tree.gd").SPECIES.size()
+	var barrier_layers = BarrierTerrain.find_layers(self)
+	var step = 64.0
+	for region in FOREST_REGIONS:
+		var y = region.position.y
+		while y < region.end.y:
+			var x = region.position.x
+			while x < region.end.x:
+				x += step
+				if rng.randf() > 0.75:
+					continue  # natural gaps in the canopy
+				var pos = Vector2(x, y) + Vector2(rng.randf_range(-18, 18), rng.randf_range(-18, 18))
+				if not _forest_ok(pos, barrier_layers):
+					continue
+				var tree = tree_scene.instantiate()
+				tree.species = rng.randi_range(0, species_count - 1)
+				tree.position = pos
+				$Nature.add_child(tree)
+			y += step
+
+## A forest cell is plantable on painted grass, clear of the village ring, the
+## farmland, the hidden interior, and any hard barrier.
+func _forest_ok(pos: Vector2, barrier_layers: Dictionary) -> bool:
+	if ((pos - VILLAGE_CENTER) / VILLAGE_RADII).length() < 1.0:
+		return false
+	if pos.distance_to(INTERIOR_POS) < 240.0:
+		return false
+	var cell = $Grass.local_to_map($Grass.to_local(pos))
+	if $Grass.get_cell_source_id(cell) == -1:
+		return false  # only where there is grass ground
+	if $TilledDirt.get_cell_source_id(cell) != -1:
+		return false  # never on the farm field
+	if BarrierTerrain.is_barrier(barrier_layers, pos):
+		return false
+	return true
+
 ## The wilds: deterministic scatter across the enormous world — deep woods
 ## east of the village, stony ground south, sparse trees in the fens —
 ## leaving the village, the field, and the river channel clear.
 func _spawn_wilds():
 	var rng = RandomNumberGenerator.new()
 	rng.seed = 3200
-	var tree_scene = preload("res://scenes/world_objects/tree.tscn")
 	var rock_scene = preload("res://scenes/world_objects/rock.tscn")
-	for i in 60:
-		var tree = tree_scene.instantiate()
-		tree.position = Vector2(rng.randf_range(960, 1980), rng.randf_range(120, 1000))
-		$Nature.add_child(tree)
+	# trees are now the forests (see _spawn_forests); the wilds keep the rocks
+	# strewn across the stony southern ground
 	for i in 24:
 		var rock = rock_scene.instantiate()
 		rock.position = Vector2(rng.randf_range(120, 1900), rng.randf_range(1250, 1900))
 		$Nature.add_child(rock)
-	for i in 16:
-		var fen_tree = tree_scene.instantiate()
-		fen_tree.position = Vector2(rng.randf_range(2320, 2940), rng.randf_range(720, 1880))
-		if fen_tree.position.distance_to(INTERIOR_POS) < 240.0:
-			fen_tree.free()
-			continue
-		$Nature.add_child(fen_tree)
 
 	# foliage density: tufts and flowers wherever grass grows, reeds along
 	# the river and through the fens (visual only, no collision)

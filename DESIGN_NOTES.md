@@ -743,3 +743,26 @@ opens in winter) and emits `season_changed(season)`. Missing piece = seasonal
 - Verified: default region = winter, `season_changed` swaps the region, texture
   is trees.png; full game loads; full smoke suite green except the pre-existing
   phase4/5/6 reds. Four-season composite rendered for sign-off.
+
+## Seasons — vast mixed forests + bare-tree art
+
+- `tools/gen_bare_trees.gd` -> `assets/objects/placeholder/bare_trees.png`: two
+  32x32 leafless winter trees (snow-dusted branch crown), trunk base at (16,27)
+  so they share tree.tscn's Sprite offset with the sheet trees. TreesPack has no
+  bare trees, so these fill the "snowy + bare" winter mix the user asked for.
+- `tree.gd` now carries a 6-entry SPECIES table (season -> [sheet, atlas cell]),
+  mixing snow-capped broadleaves (sheet), bare broadleaves (generated), and an
+  evergreen conifer. Broadleaves leaf green (spring/summer) and turn orange
+  (fall); winter dress is snowy or bare. `@export species` (spawner-set; -1 =
+  position-derived so painted trees stay stable). Adds itself to group "tree".
+- `game.gd._spawn_forests()`: deterministic (seed 90210) jittered 64px grid over
+  three big FOREST_REGIONS (deep woods east, southern woods, far-east fen),
+  ~628 trees, each a random species. `_forest_ok` skips the village ellipse
+  (center 384,236 radii 430,280), the farmland (TilledDirt), non-grass cells,
+  the hidden interior (2560,1700) and BarrierTerrain cells. Replaced the old
+  sparse 60+16 tree scatter in `_spawn_wilds` (rocks/tufts/reeds kept).
+- Verified `tests/forest_smoke`: 628 trees, even 6-species spread, 0 on water,
+  0 off-grass, bare trees well represented. barrier/water regressions green.
+  Overhead placement map confirmed woods fill the wilds, clear of the NW village.
+- Reference renders `assets/TreesPack/IMG_0071-74.PNG` (+ their .import) are
+  git-ignored (inspiration only, 2560² each).
