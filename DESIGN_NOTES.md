@@ -766,3 +766,28 @@ opens in winter) and emits `season_changed(season)`. Missing piece = seasonal
   Overhead placement map confirmed woods fill the wilds, clear of the NW village.
 - Reference renders `assets/TreesPack/IMG_0071-74.PNG` (+ their .import) are
   git-ignored (inspiration only, 2560² each).
+
+## Winter cold-open cinematic (intro) + synthesized wind
+
+First audio in the project, and it's procedural (no recorded assets).
+- `tools/gen_wind_sound.gd` -> `assets/audio/wind.res`: an 8s looping
+  AudioStreamWAV synthesized from filtered noise (the rush) + gust LFOs whose
+  periods divide the loop length (seamless envelope) + a wavering band-pass
+  "howl". Saved as a .res resource so loop_mode persists (no import step).
+- `scenes/ui/intro_prologue.tscn/.gd`: the Begin cold-open. Beats: black ->
+  wind rises + fade in -> narration ("The winter was long and cold; the harvest
+  had been poor. / The old chieftain is dying...") -> the hero (villager sprite,
+  dark low-alpha silhouette) presses upward through a CPUParticles2D snowstorm
+  (wind-driven, CPU-drawn flake texture) -> the wind fades to silence and the
+  snow thins -> fade to black into game.tscn (the village = gameplay). Any input
+  skips. All nodes built in code; cream text matches the title.
+- `title_screen.gd` Begin now routes to the intro; Continue still loads the save
+  straight into game.tscn (skips the cinematic). The existing year1_winter
+  opening (father_passing) plays after, so the beats chain: prologue -> arrive ->
+  the passing.
+- Verified headless: structure (wind playing, 340-flake storm emitting, fade
+  animating), a 6s boot and a full ~22s boot through the handoff into the game
+  both run error-free; title/forest/barrier smokes green. (Can't screenshot the
+  cinematic headless — hit Begin to see/hear it.)
+- Follow-ups: wind doesn't persist across the scene-change (fades to silence
+  first, so it's fine); could add a winter ambience bed in-game later.

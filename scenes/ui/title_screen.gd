@@ -12,7 +12,8 @@ func _ready():
 	$Menu/Quit.pressed.connect(_on_quit)
 
 func _on_begin():
-	get_tree().change_scene_to_file("res://game/game.tscn")
+	# a fresh game opens on the winter cold-open cinematic (Continue skips it)
+	get_tree().change_scene_to_file("res://scenes/ui/intro_prologue.tscn")
 
 func _on_continue():
 	GameState.set_var("load_on_start", 1)
