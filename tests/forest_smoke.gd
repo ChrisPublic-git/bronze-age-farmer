@@ -13,6 +13,9 @@ func check(c, m):
 		push_error("FAIL: " + m)
 
 func _ready():
+	get_tree().create_timer(60.0).timeout.connect(func():
+		print("FOREST SMOKE: WATCHDOG TIMEOUT")
+		get_tree().quit(1))
 	var game = load("res://game/game.tscn").instantiate()
 	add_child(game)
 	for i in 4:
@@ -24,7 +27,6 @@ func _ready():
 
 	var on_water = 0
 	var off_grass = 0
-	var species_seen := {}
 	for t in trees:
 		var cell = water.local_to_map(water.to_local(t.global_position))
 		var is_ground = grass.get_cell_source_id(cell) != -1 or tilled.get_cell_source_id(cell) != -1
@@ -33,16 +35,14 @@ func _ready():
 			on_water += 1
 		if grass.get_cell_source_id(cell) == -1:
 			off_grass += 1
-		species_seen[t.species] = species_seen.get(t.species, 0) + 1
 
 	check(trees.size() > 400, "the woods are vast (>400 trees, got %d)" % trees.size())
 	check(on_water == 0, "no tree stands in open water (%d did)" % on_water)
 	check(off_grass == 0, "every tree stands on grass ground (%d off-grass)" % off_grass)
-	check(species_seen.size() >= 4, "a real species mix (%d kinds)" % species_seen.size())
-	# the mix must include both snow-capped (sheet) and bare (generated) winter
-	# trees — species 3 and 4 are the bare ones in tree.gd
-	var bare = species_seen.get(3, 0) + species_seen.get(4, 0)
-	check(bare > 20, "bare trees are mixed into the winter woods (%d)" % bare)
+	# a winter tree shows its leafless canopy by default (the game opens in winter)
+	# a winter tree shows its leafless canopy by default (the game opens in winter)
+	var winter := load("res://assets/objects/placeholder/tree_canopy_winter.png")
+	check((trees[0] as Node).get_node("Canopy").texture == winter, "trees open in their winter (bare) canopy")
 
 	if failures == 0:
 		print("FOREST SMOKE: PASS")

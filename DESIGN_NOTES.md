@@ -791,3 +791,24 @@ First audio in the project, and it's procedural (no recorded assets).
   cinematic headless — hit Begin to see/hear it.)
 - Follow-ups: wind doesn't persist across the scene-change (fades to silence
   first, so it's fine); could add a winter ambience bed in-game later.
+
+## Trees reverted to the game's own style, kept multi-season
+
+User disliked the imported round-tree pack. Removed `assets/TreesPack/trees.png`
+and the generated `bare_trees.png` (+ `tools/gen_bare_trees.gd`); the 2560²
+`IMG_007x` references stay on disk, git-ignored. Trees are back to the split
+trunk + canopy with the canopy-reveal shader (the original design), now seasonal.
+- `tools/gen_season_trees.gd` -> `tree_trunk.png` + `tree_canopy_{winter,spring,
+  summer,fall}.png` in the layered-blob placeholder style: bumpy-rim leafy domes
+  (spring light green, summer deep green, fall orange/gold) and a leafless,
+  snow-dusted branch crown for winter.
+- `tree.gd` swaps the Canopy sprite's texture on `season_changed` (winter =
+  default, since the game opens in winter) and gives each tree a stable
+  position-seeded flip + 0.9–1.12 scale so a wood looks varied, not stamped.
+  Dropped the old multi-SPECIES atlas scheme; `game.gd._spawn_forests` no longer
+  sets a species (trees self-vary). Reveal shader restored via tree.tscn.
+- `tests/forest_smoke` updated: drops species asserts, checks trees open in the
+  winter canopy, and (fix) gained a 60s watchdog — a mis-placed helper had made
+  an earlier version never quit.
+- Verified: season swap (winter default -> fall on season_changed), forest_smoke
+  (628 trees, all on grass, none in water), barrier/water green.

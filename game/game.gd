@@ -311,7 +311,6 @@ func _spawn_forests():
 	var rng = RandomNumberGenerator.new()
 	rng.seed = 90210
 	var tree_scene = preload("res://scenes/world_objects/tree.tscn")
-	var species_count = preload("res://scenes/world_objects/tree.gd").SPECIES.size()
 	var barrier_layers = BarrierTerrain.find_layers(self)
 	var step = 64.0
 	for region in FOREST_REGIONS:
@@ -326,7 +325,6 @@ func _spawn_forests():
 				if not _forest_ok(pos, barrier_layers):
 					continue
 				var tree = tree_scene.instantiate()
-				tree.species = rng.randi_range(0, species_count - 1)
 				tree.position = pos
 				$Nature.add_child(tree)
 			y += step

@@ -1,0 +1,100 @@
+extends SceneTree
+
+## Multi-season tree art in the game's own placeholder style (layered CPU
+## blobs, not the imported round-tree pack). One shared trunk + a canopy per
+## season, swapped at runtime by tree.gd on the canopy-reveal Sprite:
+##   spring  - fresh light green
+##   summer  - full deep green
+##   fall    - orange/gold
+##   winter  - bare branches with a dusting of snow (leafless)
+## Run: Godot --headless --path . -s tools/gen_season_trees.gd
+
+const DIR := "res://assets/objects/placeholder/"
+const CW := 56
+const CH := 44
+
+func _init():
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(DIR))
+	_trunk()
+	_dome("summer", [Color("566026"), Color("6a7230"), Color("7c8434"), Color("8f9848"), Color("a8b25a")])
+	_dome("spring", [Color("5c6a2a"), Color("74863a"), Color("8aa048"), Color("a6c05e"), Color("c6dc86")])
+	_dome("fall",   [Color("6b3a1c"), Color("9c5a22"), Color("c0722a"), Color("d89540"), Color("ecc25c")])
+	_winter()
+	print("SEASON TREES: DONE")
+	quit(0)
+
+## 20x28 trunk with a root flare; base at bottom-middle (origin = feet).
+func _trunk():
+	var img := Image.create(20, 28, false, Image.FORMAT_RGBA8)
+	var c := Color("6e553a")
+	var d := Color("59452f")
+	img.fill_rect(Rect2i(7, 0, 6, 24), c)
+	img.fill_rect(Rect2i(9, 0, 2, 24), d)
+	img.fill_rect(Rect2i(5, 24, 10, 3), c)
+	img.fill_rect(Rect2i(3, 26, 14, 2), d)
+	img.save_png(DIR + "tree_trunk.png")
+
+## A layered leafy crown: bumpy dark rim, mid body, top-left highlights, glints.
+func _dome(season: String, pal: Array):
+	var img := Image.create(CW, CH, false, Image.FORMAT_RGBA8)
+	var rim: Color = pal[0]; var dark: Color = pal[1]; var mid: Color = pal[2]
+	var light: Color = pal[3]; var glint: Color = pal[4]
+	_blob(img, Vector2(28, 24), Vector2(25, 16), rim)
+	_blob(img, Vector2(15, 22), Vector2(11, 9), rim)
+	_blob(img, Vector2(41, 22), Vector2(11, 9), rim)
+	_blob(img, Vector2(28, 14), Vector2(14, 10), rim)
+	_blob(img, Vector2(28, 24), Vector2(22, 13), dark)
+	_blob(img, Vector2(16, 21), Vector2(9, 7), dark)
+	_blob(img, Vector2(40, 21), Vector2(9, 7), dark)
+	_blob(img, Vector2(28, 15), Vector2(12, 8), dark)
+	_blob(img, Vector2(27, 23), Vector2(18, 10), mid)
+	_blob(img, Vector2(21, 15), Vector2(8, 5), light)
+	_blob(img, Vector2(33, 14), Vector2(6, 4), light)
+	_blob(img, Vector2(24, 20), Vector2(5, 3), light)
+	for p in [Vector2i(20, 13), Vector2i(31, 12), Vector2i(25, 18), Vector2i(36, 16)]:
+		img.set_pixelv(p, glint)
+	img.save_png(DIR + "tree_canopy_%s.png" % season)
+
+## Leafless winter crown: bare branches fanning from the trunk top, snow-dusted.
+func _winter():
+	var img := Image.create(CW, CH, false, Image.FORMAT_RGBA8)
+	var bark := Color("6e553a")
+	var bark_d := Color("59452f")
+	var snow := Color("dfe7ea")
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 24
+	var crown := Vector2(28, 40)  # sits just above the trunk top
+	var boughs := 7
+	for i in boughs:
+		var t := float(i) / float(boughs - 1)
+		var ang: float = lerp(-2.5, -0.65, t) + rng.randf_range(-0.18, 0.18)
+		_branch(img, crown, Vector2(cos(ang), sin(ang)), rng.randi_range(12, 17), rng, bark, bark_d)
+	# snow settled on the upper sides of the branches
+	for y in range(2, CH - 6):
+		for x in range(2, CW - 2):
+			if img.get_pixel(x, y).a > 0.5 and img.get_pixel(x, y - 1).a < 0.5 and rng.randf() < 0.5:
+				img.set_pixel(x, y - 1, snow)
+	img.save_png(DIR + "tree_canopy_winter.png")
+
+func _branch(img: Image, from: Vector2, dir: Vector2, length: int, rng, bark: Color, bark_d: Color):
+	var p := from
+	for i in length:
+		p += dir
+		if p.x < 0 or p.y < 0 or p.x >= CW or p.y >= CH:
+			return
+		img.set_pixelv(Vector2i(round(p.x), round(p.y)), bark if i < length - 2 else bark_d)
+		if i == int(length / 2) and rng.randf() < 0.7:
+			var tw := dir.rotated(rng.randf_range(-1.1, 1.1))
+			var q := p
+			for j in rng.randi_range(3, 6):
+				q += tw
+				if q.x < 0 or q.y < 0 or q.x >= CW or q.y >= CH:
+					break
+				img.set_pixelv(Vector2i(round(q.x), round(q.y)), bark_d)
+
+func _blob(img: Image, center: Vector2, radii: Vector2, color: Color):
+	for y in img.get_height():
+		for x in img.get_width():
+			var dd := Vector2((x - center.x) / radii.x, (y - center.y) / radii.y)
+			if dd.length() <= 1.0:
+				img.set_pixel(x, y, color)
