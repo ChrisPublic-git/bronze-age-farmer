@@ -28,7 +28,7 @@ func _ready() -> void:
 	rng.seed = hash(Vector2i(roundi(global_position.x), roundi(global_position.y)))
 	var flip := rng.randf() < 0.5
 	var s := rng.randf_range(0.9, 1.12)
-	_winter_snowy = rng.randf() < 0.5  # bare vs snow-laden, this tree's whole life
+	_winter_snowy = rng.randf() < 0.6  # ~60% snow-laden, ~40% bare, for this tree's life
 	visual.flip_h = flip
 	visual.scale = Vector2(s, s)
 	canopy.flip_h = flip
