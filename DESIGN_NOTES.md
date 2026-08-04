@@ -812,3 +812,12 @@ trunk + canopy with the canopy-reveal shader (the original design), now seasonal
   an earlier version never quit.
 - Verified: season swap (winter default -> fall on season_changed), forest_smoke
   (628 trees, all on grass, none in water), barrier/water green.
+
+## Winter trees: snow-laden variant added
+
+Per feedback, winter woods now mix two crowns: the leafless bare tree and a new
+snow-laden dome. `gen_season_trees._snowy()` paints a cold-green dome
+(tree_canopy_winter_snow.png) then blankets snow along its top contour.
+`tree.gd` picks bare vs snowy per tree from the same position seed (stable
+across reloads), via WINTER_BARE / WINTER_SNOW in `_show_season`. `forest_smoke`
+now asserts both winter variants actually appear. Verified green.

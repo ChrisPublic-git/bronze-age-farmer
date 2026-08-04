@@ -40,9 +40,20 @@ func _ready():
 	check(on_water == 0, "no tree stands in open water (%d did)" % on_water)
 	check(off_grass == 0, "every tree stands on grass ground (%d off-grass)" % off_grass)
 	# a winter tree shows its leafless canopy by default (the game opens in winter)
-	# a winter tree shows its leafless canopy by default (the game opens in winter)
-	var winter := load("res://assets/objects/placeholder/tree_canopy_winter.png")
-	check((trees[0] as Node).get_node("Canopy").texture == winter, "trees open in their winter (bare) canopy")
+	# the game opens in winter, so every tree wears a winter canopy — either the
+	# bare or the snow-laden variant — and both variants must actually appear
+	var bare := load("res://assets/objects/placeholder/tree_canopy_winter.png")
+	var snow := load("res://assets/objects/placeholder/tree_canopy_winter_snow.png")
+	var seen := {}
+	var non_winter = 0
+	for t in trees:
+		var tex = (t as Node).get_node("Canopy").texture
+		if tex == bare or tex == snow:
+			seen[tex] = true
+		else:
+			non_winter += 1
+	check(non_winter == 0, "every tree opens in a winter canopy (%d were not)" % non_winter)
+	check(seen.size() == 2, "the winter woods mix bare AND snowy trees (%d variants)" % seen.size())
 
 	if failures == 0:
 		print("FOREST SMOKE: PASS")

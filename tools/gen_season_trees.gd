@@ -20,6 +20,7 @@ func _init():
 	_dome("spring", [Color("5c6a2a"), Color("74863a"), Color("8aa048"), Color("a6c05e"), Color("c6dc86")])
 	_dome("fall",   [Color("6b3a1c"), Color("9c5a22"), Color("c0722a"), Color("d89540"), Color("ecc25c")])
 	_winter()
+	_snowy()
 	print("SEASON TREES: DONE")
 	quit(0)
 
@@ -37,6 +38,32 @@ func _trunk():
 ## A layered leafy crown: bumpy dark rim, mid body, top-left highlights, glints.
 func _dome(season: String, pal: Array):
 	var img := Image.create(CW, CH, false, Image.FORMAT_RGBA8)
+	_paint_dome(img, pal)
+	img.save_png(DIR + "tree_canopy_%s.png" % season)
+
+## A snow-laden crown: a cold-green dome with snow blanketing the top contour.
+## Mixed in with the bare winter tree (tree.gd) for a varied winter wood.
+func _snowy():
+	var img := Image.create(CW, CH, false, Image.FORMAT_RGBA8)
+	_paint_dome(img, [Color("47542a"), Color("5a6a30"), Color("6e7e38"), Color("869149"), Color("9aa85a")])
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 91
+	var snow := Color("eef3f5")
+	var snow_sh := Color("cdd8dc")
+	for x in CW:
+		var top := -1
+		for y in CH:
+			if img.get_pixel(x, y).a > 0.5:
+				top = y
+				break
+		if top < 0:
+			continue
+		var depth := 4 + rng.randi_range(-1, 2)  # snow clings to the crown
+		for y in range(top, mini(top + depth, CH)):
+			img.set_pixel(x, y, snow_sh if y == top + depth - 1 else snow)
+	img.save_png(DIR + "tree_canopy_winter_snow.png")
+
+func _paint_dome(img: Image, pal: Array):
 	var rim: Color = pal[0]; var dark: Color = pal[1]; var mid: Color = pal[2]
 	var light: Color = pal[3]; var glint: Color = pal[4]
 	_blob(img, Vector2(28, 24), Vector2(25, 16), rim)
@@ -53,7 +80,6 @@ func _dome(season: String, pal: Array):
 	_blob(img, Vector2(24, 20), Vector2(5, 3), light)
 	for p in [Vector2i(20, 13), Vector2i(31, 12), Vector2i(25, 18), Vector2i(36, 16)]:
 		img.set_pixelv(p, glint)
-	img.save_png(DIR + "tree_canopy_%s.png" % season)
 
 ## Leafless winter crown: bare branches fanning from the trunk top, snow-dusted.
 func _winter():

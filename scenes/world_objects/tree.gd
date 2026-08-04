@@ -9,13 +9,16 @@ extends "res://scenes/world_objects/destructible.gd"
 ## Chop-to-timber + hit-shake come from destructible.
 
 const CANOPY := {
-	"winter": preload("res://assets/objects/placeholder/tree_canopy_winter.png"),
 	"spring": preload("res://assets/objects/placeholder/tree_canopy_spring.png"),
 	"summer": preload("res://assets/objects/placeholder/tree_canopy_summer.png"),
 	"fall": preload("res://assets/objects/placeholder/tree_canopy_fall.png"),
 }
+## Winter comes two ways — bare (leafless) and snow-laden — mixed per tree.
+const WINTER_BARE := preload("res://assets/objects/placeholder/tree_canopy_winter.png")
+const WINTER_SNOW := preload("res://assets/objects/placeholder/tree_canopy_winter_snow.png")
 
 @onready var canopy: Sprite2D = $Canopy
+var _winter_snowy := false
 
 func _ready() -> void:
 	super()  # destructible wiring (hurt/damage/shake, per-instance material)
@@ -25,6 +28,7 @@ func _ready() -> void:
 	rng.seed = hash(Vector2i(roundi(global_position.x), roundi(global_position.y)))
 	var flip := rng.randf() < 0.5
 	var s := rng.randf_range(0.9, 1.12)
+	_winter_snowy = rng.randf() < 0.5  # bare vs snow-laden, this tree's whole life
 	visual.flip_h = flip
 	visual.scale = Vector2(s, s)
 	canopy.flip_h = flip
@@ -37,4 +41,7 @@ func _ready() -> void:
 		_show_season("winter")
 
 func _show_season(season: String) -> void:
-	canopy.texture = CANOPY.get(season, CANOPY["winter"])
+	if season == "winter":
+		canopy.texture = WINTER_SNOW if _winter_snowy else WINTER_BARE
+	else:
+		canopy.texture = CANOPY.get(season, WINTER_BARE)
