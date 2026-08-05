@@ -23,6 +23,7 @@ const INTERIOR_POS = Vector2(2560, 1700)
 ## can claim another slot out here.
 const SMITHY_INTERIOR_POS = Vector2(-1100, -1100)
 const WEAVER_INTERIOR_POS = Vector2(-1100, -800)
+const HERO_HOME_INTERIOR_POS = Vector2(-1100, -500)
 
 func _ready():
 	randomize()
@@ -270,6 +271,20 @@ func _spawn_world_objects():
 	weaver.get_node("Sprite").texture = load("res://assets/characters/placeholder/villager.png")
 	weaver.position = WEAVER_INTERIOR_POS + Vector2(30, 20)
 	$Nature.add_child(weaver)
+
+	# The hero's own home — enterable, no keeper (it's the player's). Sits near
+	# the spawn so it reads as home base.
+	var hero_home = preload("res://scenes/world_objects/hero_home.tscn").instantiate()
+	hero_home.name = "HeroHome"
+	hero_home.position = Vector2(300, 180)
+	$Nature.add_child(hero_home)
+
+	var hero_interior = preload("res://scenes/interiors/hero_home_interior.tscn").instantiate()
+	hero_interior.name = "HeroHomeInterior"
+	hero_interior.position = HERO_HOME_INTERIOR_POS
+	$Nature.add_child(hero_interior)
+	hero_home.get_node("EntryDoor").target = HERO_HOME_INTERIOR_POS + Vector2(0, 44)
+	hero_interior.get_node("ExitDoor").target = hero_home.position + Vector2(0, 16)
 
 	var dwelling_index = 1
 	for pos in [Vector2(250, 96), Vector2(430, 92), Vector2(84, 268)]:
