@@ -821,3 +821,44 @@ snow-laden dome. `gen_season_trees._snowy()` paints a cold-green dome
 `tree.gd` picks bare vs snowy per tree from the same position seed (stable
 across reloads), via WINTER_BARE / WINTER_SNOW in `_show_season`. `forest_smoke`
 now asserts both winter variants actually appear. Verified green.
+
+## Bigger map (grow NW) + enterable-building template
+
+Two problems solved together: the map wouldn't scroll north/west (the player
+spawn at (352,250) sat in the top-left corner, and the camera limits derive
+from `$Water.get_used_rect()` whose origin was (0,0)), and buildings weren't
+enterable beyond the great hall.
+
+- **Map grow.** `tools/grow_map.gd` extends the Water + Grass layers 48 tiles
+  north and west into NEGATIVE tile coords (world is now 144x112 = 4608x3584px;
+  camera limits reach left/top -1536). It is ADDITIVE — only fills empty cells,
+  so hand-painted terrain/village/interior are untouched. Re-runnable.
+  `tools/inspect_map.gd` prints bounds/spawn.
+- **GOTCHA (cost an hour):** do NOT grow the map by instantiate()+`PackedScene.
+  pack()`+save (the way `bake_village_map.gd` does). When run via `-s`, several
+  scripts hit "Compilation failed" at load; `pack()` then silently re-saves the
+  scene with those scripts DROPPED — the root Game node lost its `game.gd`, so
+  `_ready` never ran (no camera setup, no world objects). Instead grow_map edits
+  ONLY the two `tile_map_data` PackedByteArray blocks by base64
+  (`Marshalls.raw_to_base64`) and string-splices them into the scene text,
+  leaving every script/node byte-identical.
+- **Enterable-building template.** Reuses the hall's `door.gd` carry-through
+  pattern (interiors live in the same world at a hidden location; a door
+  teleports player in/out via its `target`). Interiors sit in the new NW void,
+  hidden behind their own black backdrop, at a small registry of slots in
+  `game.gd`: SMITHY (-1100,-1100), WEAVER (-1100,-800), HERO_HOME (-1100,-500),
+  TEKEM (-800,-1100), EANASIR (-800,-800). Each building = exterior (StaticBody
+  + walls + EntryDoor) + interior (backdrop/floor + furniture + ExitDoor), wired
+  in `game.gd`; `_place_home()` factors the villager-home case.
+- **Buildings added:** smithy (Senna — forge/anvil/bellows/tool-rack/ingots/
+  wares), weaver (warp-weighted loom, madder/woad/weld dye pots, spindle,
+  cloth), hero's home (hearth/bed/quern/pots/stool — the shared domestic kit),
+  Tekem's home (domestic kit), Ea-Nasir's home (domestic + copper ingots/clay
+  tablets/trade chest). Two anonymous roundhouses became Tekem/Ea-Nasir; one
+  remains. NPCs use ambient `villager_small_talk.dialogue` (story dialogues like
+  `smith_intro` deliberately NOT wired — they branch on chapter flags).
+- Placeholder art via `tools/gen_smith_art.gd`, `gen_weaver_art.gd`,
+  `gen_home_art.gd`, `gen_merchant_art.gd` (same CPU-Image convention).
+- Verified: 5 smoke tests (smithy/weaver/hero_home/villager_homes + phase9) all
+  green; the only suite failures are the pre-existing phase4/5/6 combat-input
+  tests, unchanged on main.
