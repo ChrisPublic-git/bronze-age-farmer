@@ -1,0 +1,55 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/objects/placeholder/black.png" id="1"]
+[ext_resource type="Texture2D" path="res://assets/objects/placeholder/interior_floor.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/objects/placeholder/hearth.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/objects/placeholder/flame.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/objects/placeholder/bed.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/objects/placeholder/trade_chest.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/objects/placeholder/copper_ingots.png" id="7"]
+[ext_resource type="Texture2D" path="res://assets/objects/placeholder/clay_tablets.png" id="8"]
+[ext_resource type="Texture2D" path="res://assets/objects/placeholder/storage_pots.png" id="9"]
+[ext_resource type="PackedScene" path="res://scenes/world_objects/door.tscn" id="10"]
+
+[node name="EaNasirHomeInterior" type="Node2D"]
+
+[node name="Backdrop" type="Sprite2D" parent="."]
+z_index = -3
+scale = Vector2(44, 32)
+texture = ExtResource("1")
+
+[node name="Floor" type="Sprite2D" parent="."]
+z_index = -2
+texture = ExtResource("2")
+
+[node name="Bed" type="Sprite2D" parent="."]
+position = Vector2(-54, -38)
+texture = ExtResource("5")
+
+[node name="TradeChest" type="Sprite2D" parent="."]
+position = Vector2(48, -40)
+texture = ExtResource("6")
+
+[node name="StoragePots" type="Sprite2D" parent="."]
+position = Vector2(-54, 12)
+texture = ExtResource("9")
+
+[node name="Hearth" type="Sprite2D" parent="."]
+position = Vector2(0, 4)
+texture = ExtResource("3")
+
+[node name="HearthFlame" type="Sprite2D" parent="."]
+position = Vector2(0, -8)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4")
+
+[node name="CopperIngots" type="Sprite2D" parent="."]
+position = Vector2(56, -6)
+texture = ExtResource("7")
+
+[node name="ClayTablets" type="Sprite2D" parent="."]
+position = Vector2(34, 18)
+texture = ExtResource("8")
+
+[node name="ExitDoor" parent="." instance=ExtResource("10")]
+position = Vector2(0, 62)

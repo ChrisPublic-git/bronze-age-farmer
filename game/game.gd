@@ -24,6 +24,8 @@ const INTERIOR_POS = Vector2(2560, 1700)
 const SMITHY_INTERIOR_POS = Vector2(-1100, -1100)
 const WEAVER_INTERIOR_POS = Vector2(-1100, -800)
 const HERO_HOME_INTERIOR_POS = Vector2(-1100, -500)
+const TEKEM_HOME_INTERIOR_POS = Vector2(-800, -1100)
+const EANASIR_HOME_INTERIOR_POS = Vector2(-800, -800)
 
 func _ready():
 	randomize()
@@ -286,8 +288,21 @@ func _spawn_world_objects():
 	hero_home.get_node("EntryDoor").target = HERO_HOME_INTERIOR_POS + Vector2(0, 44)
 	hero_interior.get_node("ExitDoor").target = hero_home.position + Vector2(0, 16)
 
+	# Two of the village dwellings are named, enterable homes now. They reuse
+	# the roundhouse exterior (hero_home.tscn) and the domestic furniture kit;
+	# each villager waits inside their own home.
+	_place_home("TekemHome", "Tekem",
+		"res://scenes/interiors/tekem_home_interior.tscn",
+		Vector2(250, 96), TEKEM_HOME_INTERIOR_POS,
+		"res://assets/characters/placeholder/villager.png")
+	_place_home("EaNasirHome", "EaNasir",
+		"res://scenes/interiors/eanasir_home_interior.tscn",
+		Vector2(430, 92), EANASIR_HOME_INTERIOR_POS,
+		"res://assets/characters/placeholder/elder.png")
+
+	# the remaining anonymous dwelling
 	var dwelling_index = 1
-	for pos in [Vector2(250, 96), Vector2(430, 92), Vector2(84, 268)]:
+	for pos in [Vector2(84, 268)]:
 		var house = preload("res://scenes/world_objects/roundhouse.tscn").instantiate()
 		house.name = "Roundhouse%d" % dwelling_index
 		dwelling_index += 1
@@ -295,6 +310,29 @@ func _spawn_world_objects():
 		$Nature.add_child(house)
 
 	_spawn_palisade()
+
+## Places an enterable villager home: the roundhouse exterior in the village,
+## its furnished interior in a hidden slot, the carry-through door pair, and
+## the resident waiting inside with ambient dialogue.
+func _place_home(ext_name, npc_name, interior_path, ext_pos, int_pos, sprite_path):
+	var home = preload("res://scenes/world_objects/hero_home.tscn").instantiate()
+	home.name = ext_name
+	home.position = ext_pos
+	$Nature.add_child(home)
+
+	var interior = load(interior_path).instantiate()
+	interior.name = ext_name + "Interior"
+	interior.position = int_pos
+	$Nature.add_child(interior)
+	home.get_node("EntryDoor").target = int_pos + Vector2(0, 44)
+	interior.get_node("ExitDoor").target = ext_pos + Vector2(0, 16)
+
+	var resident = preload("res://scenes/npcs/villager.tscn").instantiate()
+	resident.name = npc_name
+	resident.dialogue_file = "res://dialogue/ambient/villager_small_talk.dialogue"
+	resident.get_node("Sprite").texture = load(sprite_path)
+	resident.position = int_pos + Vector2(-30, 22)
+	$Nature.add_child(resident)
 
 ## The village ring — posts along the water-line, gapped at the east road
 ## and the south causeway.
