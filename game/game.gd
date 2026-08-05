@@ -18,6 +18,11 @@ const SRC_SHALLOW = 5
 ## behind its own backdrop — same world, so clocks and state keep running).
 const INTERIOR_POS = Vector2(2560, 1700)
 
+## The smithy interior sits in the far NW expanse the map-grow opened up,
+## hidden behind its own backdrop like the hearth hall. Any future interior
+## can claim another slot out here.
+const SMITHY_INTERIOR_POS = Vector2(-1100, -1100)
+
 func _ready():
 	randomize()
 	DayNightCycle.time_tick.connect(_on_time_tick)
@@ -222,6 +227,28 @@ func _spawn_world_objects():
 	keeper.get_node("Sprite").modulate = Color(0.95, 0.85, 0.75)
 	keeper.position = INTERIOR_POS + Vector2(-52, 26)
 	$Nature.add_child(keeper)
+
+	# Forge-Mistress Senna's smithy — a distinct, enterable workshop. Same
+	# carry-through door pattern as the hall: exterior EntryDoor -> interior,
+	# interior ExitDoor -> back out front.
+	var smithy = preload("res://scenes/world_objects/smithy.tscn").instantiate()
+	smithy.name = "Smithy"
+	smithy.position = Vector2(180, 300)
+	$Nature.add_child(smithy)
+
+	var smithy_interior = preload("res://scenes/interiors/smithy_interior.tscn").instantiate()
+	smithy_interior.name = "SmithyInterior"
+	smithy_interior.position = SMITHY_INTERIOR_POS
+	$Nature.add_child(smithy_interior)
+	smithy.get_node("EntryDoor").target = SMITHY_INTERIOR_POS + Vector2(0, 44)
+	smithy_interior.get_node("ExitDoor").target = smithy.position + Vector2(0, 16)
+
+	var senna = preload("res://scenes/npcs/villager.tscn").instantiate()
+	senna.name = "ForgeMistressSenna"
+	senna.dialogue_file = "res://dialogue/ambient/villager_small_talk.dialogue"
+	senna.get_node("Sprite").texture = load("res://assets/characters/placeholder/smith.png")
+	senna.position = SMITHY_INTERIOR_POS + Vector2(-34, 24)
+	$Nature.add_child(senna)
 
 	var dwelling_index = 1
 	for pos in [Vector2(250, 96), Vector2(430, 92), Vector2(84, 268)]:
