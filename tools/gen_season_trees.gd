@@ -35,11 +35,22 @@ func _trunk():
 	img.fill_rect(Rect2i(3, 26, 14, 2), d)
 	img.save_png(DIR + "tree_trunk.png")
 
+## Emits VARIANT_COUNT canopy silhouettes per leafy season so a wood reads as
+## individual trees, not one stamp. Variant 0 (no jitter) keeps the original
+## art; higher variants jitter the blob layout from a per-variant seed.
+const VARIANT_COUNT := 3
+
 ## A layered leafy crown: bumpy dark rim, mid body, top-left highlights, glints.
 func _dome(season: String, pal: Array):
-	var img := Image.create(CW, CH, false, Image.FORMAT_RGBA8)
-	_paint_dome(img, pal)
-	img.save_png(DIR + "tree_canopy_%s.png" % season)
+	for v in VARIANT_COUNT:
+		var img := Image.create(CW, CH, false, Image.FORMAT_RGBA8)
+		var rng: RandomNumberGenerator = null
+		if v > 0:
+			rng = RandomNumberGenerator.new()
+			rng.seed = hash(season) * 131 + v
+		_paint_dome(img, pal, rng)
+		var suffix := "" if v == 0 else "_%d" % v
+		img.save_png(DIR + "tree_canopy_%s%s.png" % [season, suffix])
 
 ## A snow-laden crown: a cold-green dome with snow blanketing the top contour.
 ## Mixed in with the bare winter tree (tree.gd) for a varied winter wood.
@@ -63,23 +74,34 @@ func _snowy():
 			img.set_pixel(x, y, snow_sh if y == top + depth - 1 else snow)
 	img.save_png(DIR + "tree_canopy_winter_snow.png")
 
-func _paint_dome(img: Image, pal: Array):
+## When `rng` is given, blob centers/radii are nudged a little so the crown
+## takes a distinct-but-still-tree silhouette. rng == null reproduces the
+## original stamp exactly (variant 0).
+func _paint_dome(img: Image, pal: Array, rng: RandomNumberGenerator = null):
 	var rim: Color = pal[0]; var dark: Color = pal[1]; var mid: Color = pal[2]
 	var light: Color = pal[3]; var glint: Color = pal[4]
-	_blob(img, Vector2(28, 24), Vector2(25, 16), rim)
-	_blob(img, Vector2(15, 22), Vector2(11, 9), rim)
-	_blob(img, Vector2(41, 22), Vector2(11, 9), rim)
-	_blob(img, Vector2(28, 14), Vector2(14, 10), rim)
-	_blob(img, Vector2(28, 24), Vector2(22, 13), dark)
-	_blob(img, Vector2(16, 21), Vector2(9, 7), dark)
-	_blob(img, Vector2(40, 21), Vector2(9, 7), dark)
-	_blob(img, Vector2(28, 15), Vector2(12, 8), dark)
-	_blob(img, Vector2(27, 23), Vector2(18, 10), mid)
-	_blob(img, Vector2(21, 15), Vector2(8, 5), light)
-	_blob(img, Vector2(33, 14), Vector2(6, 4), light)
-	_blob(img, Vector2(24, 20), Vector2(5, 3), light)
+	_jblob(img, rng, Vector2(28, 24), Vector2(25, 16), rim)
+	_jblob(img, rng, Vector2(15, 22), Vector2(11, 9), rim)
+	_jblob(img, rng, Vector2(41, 22), Vector2(11, 9), rim)
+	_jblob(img, rng, Vector2(28, 14), Vector2(14, 10), rim)
+	_jblob(img, rng, Vector2(28, 24), Vector2(22, 13), dark)
+	_jblob(img, rng, Vector2(16, 21), Vector2(9, 7), dark)
+	_jblob(img, rng, Vector2(40, 21), Vector2(9, 7), dark)
+	_jblob(img, rng, Vector2(28, 15), Vector2(12, 8), dark)
+	_jblob(img, rng, Vector2(27, 23), Vector2(18, 10), mid)
+	_jblob(img, rng, Vector2(21, 15), Vector2(8, 5), light)
+	_jblob(img, rng, Vector2(33, 14), Vector2(6, 4), light)
+	_jblob(img, rng, Vector2(24, 20), Vector2(5, 3), light)
 	for p in [Vector2i(20, 13), Vector2i(31, 12), Vector2i(25, 18), Vector2i(36, 16)]:
 		img.set_pixelv(p, glint)
+
+## A blob whose center (±2px) and radii (±1.5px) are jittered when rng is set.
+func _jblob(img: Image, rng: RandomNumberGenerator, center: Vector2, radii: Vector2, color: Color):
+	if rng != null:
+		center += Vector2(rng.randf_range(-2, 2), rng.randf_range(-2, 2))
+		radii += Vector2(rng.randf_range(-1.5, 1.5), rng.randf_range(-1.5, 1.5))
+		radii = radii.max(Vector2(2, 2))
+	_blob(img, center, radii, color)
 
 ## Leafless winter crown: bare branches fanning from the trunk top, snow-dusted.
 func _winter():
