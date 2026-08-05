@@ -1,0 +1,53 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/objects/placeholder/black.png" id="1"]
+[ext_resource type="Texture2D" path="res://assets/objects/placeholder/interior_floor.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/objects/placeholder/loom.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/objects/placeholder/dye_pots.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/objects/placeholder/wool_basket.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/objects/placeholder/spindle.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/objects/placeholder/cloth_stack.png" id="7"]
+[ext_resource type="Texture2D" path="res://assets/objects/placeholder/hanging_rack.png" id="8"]
+[ext_resource type="PackedScene" path="res://scenes/world_objects/door.tscn" id="9"]
+
+[node name="WeaverInterior" type="Node2D"]
+
+[node name="Backdrop" type="Sprite2D" parent="."]
+z_index = -3
+scale = Vector2(44, 32)
+texture = ExtResource("1")
+
+[node name="Floor" type="Sprite2D" parent="."]
+z_index = -2
+texture = ExtResource("2")
+
+[node name="HangRackWest" type="Sprite2D" parent="."]
+position = Vector2(-74, -46)
+texture = ExtResource("8")
+
+[node name="HangRackEast" type="Sprite2D" parent="."]
+position = Vector2(74, -46)
+texture = ExtResource("8")
+
+[node name="Loom" type="Sprite2D" parent="."]
+position = Vector2(0, -38)
+texture = ExtResource("3")
+
+[node name="ClothStack" type="Sprite2D" parent="."]
+position = Vector2(58, -4)
+texture = ExtResource("7")
+
+[node name="WoolBasket" type="Sprite2D" parent="."]
+position = Vector2(44, 16)
+texture = ExtResource("5")
+
+[node name="DyePots" type="Sprite2D" parent="."]
+position = Vector2(-56, 14)
+texture = ExtResource("4")
+
+[node name="Spindle" type="Sprite2D" parent="."]
+position = Vector2(-32, 2)
+texture = ExtResource("6")
+
+[node name="ExitDoor" parent="." instance=ExtResource("9")]
+position = Vector2(0, 62)

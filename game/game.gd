@@ -22,6 +22,7 @@ const INTERIOR_POS = Vector2(2560, 1700)
 ## hidden behind its own backdrop like the hearth hall. Any future interior
 ## can claim another slot out here.
 const SMITHY_INTERIOR_POS = Vector2(-1100, -1100)
+const WEAVER_INTERIOR_POS = Vector2(-1100, -800)
 
 func _ready():
 	randomize()
@@ -249,6 +250,26 @@ func _spawn_world_objects():
 	senna.get_node("Sprite").texture = load("res://assets/characters/placeholder/smith.png")
 	senna.position = SMITHY_INTERIOR_POS + Vector2(-34, 24)
 	$Nature.add_child(senna)
+
+	# The weaver's house — same enterable pattern, its own hidden interior slot.
+	var weaver_house = preload("res://scenes/world_objects/weaver_house.tscn").instantiate()
+	weaver_house.name = "WeaverHouse"
+	weaver_house.position = Vector2(560, 300)
+	$Nature.add_child(weaver_house)
+
+	var weaver_interior = preload("res://scenes/interiors/weaver_interior.tscn").instantiate()
+	weaver_interior.name = "WeaverInterior"
+	weaver_interior.position = WEAVER_INTERIOR_POS
+	$Nature.add_child(weaver_interior)
+	weaver_house.get_node("EntryDoor").target = WEAVER_INTERIOR_POS + Vector2(0, 44)
+	weaver_interior.get_node("ExitDoor").target = weaver_house.position + Vector2(0, 16)
+
+	var weaver = preload("res://scenes/npcs/villager.tscn").instantiate()
+	weaver.name = "Weaver"
+	weaver.dialogue_file = "res://dialogue/ambient/villager_small_talk.dialogue"
+	weaver.get_node("Sprite").texture = load("res://assets/characters/placeholder/villager.png")
+	weaver.position = WEAVER_INTERIOR_POS + Vector2(30, 20)
+	$Nature.add_child(weaver)
 
 	var dwelling_index = 1
 	for pos in [Vector2(250, 96), Vector2(430, 92), Vector2(84, 268)]:
