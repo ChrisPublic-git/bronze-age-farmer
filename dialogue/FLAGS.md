@@ -16,7 +16,7 @@ Every hidden `GameState` flag the game reads or sets, and where. Regenerate afte
 | `blessing_yield` | game/chapters/year2_fall.gd:26, scenes/minigames/festival_offering.gd:54 | scenes/crops/crop.gd:44 |
 | `bought_ea_nasir` | dialogue/year2_spring/ea_nasir.dialogue:11 | dialogue/year2_spring/ea_nasir.dialogue:2 |
 | `caravan_load` | dialogue/year3_winter/mara_council.dialogue:9, dialogue/year3_winter/mara_council.dialogue:14, dialogue/year3_winter/mara_council.dialogue:19 | dialogue/year3_spring/mara_spring3.dialogue:9, dialogue/year3_spring/mara_spring3.dialogue:11 |
-| `chapter` | game/chapters/year1_fall.gd:19, game/chapters/year1_spring.gd:17, game/chapters/year1_summer.gd:16 _(+9 more)_ | game/game.gd:83, game/game.gd:119, game/game.gd:135 |
+| `chapter` | game/chapters/year1_fall.gd:19, game/chapters/year1_spring.gd:17, game/chapters/year1_summer.gd:16 _(+9 more)_ | game/game.gd:93, game/game.gd:129, game/game.gd:145 |
 | `chieftain` | dialogue/year1_winter/father_passing.dialogue:7 | dialogue/ambient/villager_small_talk.dialogue:12 |
 | `children_trained` | scenes/minigames/war_games.gd:57 | scenes/ui/epilogue.gd:30 |
 | `dried_any` | scenes/world_objects/drying_rack.gd:33 | — |
@@ -45,7 +45,7 @@ Every hidden `GameState` flag the game reads or sets, and where. Regenerate afte
 | `lake_pact` | dialogue/year3_spring/mara_spring3.dialogue:19 | dialogue/year3_fall/herald_ultimatum.dialogue:8 |
 | `last_saved_day` | scenes/world_objects/save_point.gd:27 | — |
 | `lean_winter` | dialogue/year2_winter/mara_stores.dialogue:13 | — |
-| `load_on_start` | game/game.gd:81, scenes/ui/title_screen.gd:18 | game/game.gd:80 |
+| `load_on_start` | game/game.gd:91, scenes/ui/title_screen.gd:19 | game/game.gd:90 |
 | `meteor_fallen` | dialogue/year3_winter/meteor_fall.dialogue:5 | dialogue/year3_winter/smith_skyiron.dialogue:2, game/chapters/year3_winter.gd:20 |
 | `mummers_reencountered` | dialogue/year2_spring/mummers.dialogue:9, dialogue/year2_spring/mummers.dialogue:15 | dialogue/year2_spring/mummers.dialogue:2 |
 | `nature_favor` | dialogue/year3_spring/skystone.dialogue:12, scenes/minigames/festival_offering.gd:53 | scenes/ui/epilogue.gd:32 |

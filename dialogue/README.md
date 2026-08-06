@@ -17,6 +17,10 @@ see the new lines. No restart, no re-import.
 has syntax checking and a Test button that plays a conversation without
 running the game.
 
+**Starting a new NPC's lines?** Copy the annotated skeleton in
+[TEMPLATE.md](TEMPLATE.md) — it shows every tag/marker in order plus the
+code-side wiring and a pre-flight checklist.
+
 ## Syntax cheat sheet (Dialogue Manager 3.x)
 
 ```
