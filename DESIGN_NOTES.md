@@ -884,3 +884,20 @@ enterable beyond the great hall.
 - `-- --check` flag on the compiler = dry run: validates the whole story/ tree
   (structure + seed-before-payoff) but writes NO .dialogue and still exits
   non-zero on error — drop-in for a pre-commit hook.
+
+## Full story tree migrated to `.story` (reverse compiler + read-through doc)
+- `tools/story_decompile.gd` (`.dialogue` -> `.story`) regenerates screenplay
+  sources for all 40 shipped scenes. Mechanical, never paraphrased: it inverts
+  the forward mapping and falls back to lossless raw escapes for anything the
+  tag vocabulary doesn't model. Verified: decompile -> recompile reproduces all
+  40 `.dialogue` files **byte-for-byte** (`git diff dialogue/` empty).
+- Forward compiler (`story_compile.gd`) gained the escapes those needed:
+  `@do <expr>` (raw mutation), `@raw <line>` (verbatim, e.g. DM `% random-line`
+  gossip — 52 such lines in the ambient files), and `@if expr: <raw>` (compound
+  conditions / `count == 0` — 2 cases). Plus an `ambient` chapter bucket that
+  routes to dialogue/ambient/ and is exempt from seed-before-payoff ordering.
+- `story/**/*.story` — the 40 editable sources, one per scene, grouped by season.
+- `tools/story_bible.gd` assembles them into `STORY_TREE.md`, a single ordered
+  read-through (TOC + fenced `story` blocks). Regenerate when scenes change.
+- Existing `.dialogue` files are unchanged; `.story` is now the source of truth
+  going forward — edit `.story`, recompile, don't hand-edit generated `.dialogue`.

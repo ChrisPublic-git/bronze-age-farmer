@@ -28,6 +28,10 @@ const CHAPTER_ORDER := [
 	"year3_winter", "year3_spring", "year3_summer", "year3_fall",
 ]
 
+# Non-season output buckets: scenes not tied to a season in the timeline. They
+# are treated as always-available (their reads are never "payoff before seed").
+const EXTRA_BUCKETS := ["ambient"]
+
 const STORY_ROOT := "res://story"
 const DIALOGUE_ROOT := "res://dialogue"
 # Where non-.story code already writes flags (minigames, chapter scripts, and any
@@ -40,6 +44,7 @@ var dry_run := false        # --check: validate only, write nothing
 var written := 0            # count of .dialogue files actually written
 var issues := []            # [severity, where, msg]
 var re_extern_set: RegEx    # set_var/adjust_var in .gd / .dialogue
+var re_getvar: RegEx        # get_var("flag") — for reads inside raw expr:
 
 # Per-scene data, keyed by "chapter/scene"
 var scenes := {}            # id -> {chapter, path, reads:{flag:line}, writes:{flag:line}, seeds:{flag:target}, requires:[flag]}
@@ -51,6 +56,7 @@ func _init():
 		if a == "--check" or a == "--dry-run":
 			dry_run = true
 	re_extern_set = RegEx.create_from_string('(set_var|adjust_var)\\(\\s*"([^"]+)"')
+	re_getvar = RegEx.create_from_string('get_var\\(\\s*"([^"]+)"')
 
 	var sources := []
 	_collect(STORY_ROOT, sources)
@@ -160,13 +166,14 @@ func _compile_file(src: String) -> void:
 		return
 	var scene = header["scene"]
 	var chapter = header["chapter"]
-	if not CHAPTER_ORDER.has(chapter):
-		_add("ERROR", short, "chapter '%s' is not a known season (see CHAPTER_ORDER)" % chapter)
+	var is_bucket := not CHAPTER_ORDER.has(chapter)
+	if is_bucket and not EXTRA_BUCKETS.has(chapter):
+		_add("ERROR", short, "chapter '%s' is not a known season or bucket" % chapter)
 		return
 	var speaker = header.get("speaker", "")
 
 	var rec := {
-		"chapter": chapter, "path": short,
+		"chapter": chapter, "path": short, "bucket": is_bucket,
 		"reads": {}, "writes": {}, "seeds": {}, "requires": [],
 	}
 	for f in header.get("requires", []):
@@ -221,8 +228,8 @@ func _compile_file(src: String) -> void:
 
 	var id = "%s/%s" % [chapter, scene]
 	scenes[id] = rec
-	# record every write's chapter as a potential first-set
-	var cidx = CHAPTER_ORDER.find(chapter)
+	# record every write's chapter as a potential first-set (-1 = global for buckets)
+	var cidx = -1 if is_bucket else CHAPTER_ORDER.find(chapter)
 	for flag in rec["writes"].keys():
 		_note_first_set(flag, cidx)
 
@@ -316,6 +323,14 @@ func _handle_tag(line: String, where: String, rec: Dictionary, stack: Array, ind
 		"@endscene":
 			out.append("\t".repeat(indent) + "=> END")
 			return indent
+		"@do":  # raw escape: emit a verbatim `do <rest>` (any GDScript mutation)
+			for m in re_getvar.search_all(rest):
+				pass  # do-lines don't read for ordering; nothing to record
+			out.append("\t".repeat(indent) + "do " + rest)
+			return indent
+		"@raw":  # raw escape: emit `rest` verbatim at the current indent
+			out.append("\t".repeat(indent) + rest)
+			return indent
 		"@set", "@clear", "@inc", "@dec", "@seed", "@give", "@take":
 			var mut = _mutation(tag, rest, rec, where)
 			if mut == "":
@@ -349,6 +364,11 @@ func _handle_choice(line: String, where: String, rec: Dictionary, stack: Array, 
 
 # -------------------------------------------------------------- translation
 func _cond(expr: String, rec: Dictionary, where: String) -> String:
+	if expr.begins_with("expr:"):  # raw escape: verbatim DM condition
+		var raw = expr.substr(5).strip_edges()
+		for m in re_getvar.search_all(raw):
+			_read(rec, m.get_string(1), where)
+		return raw
 	var parts = expr.split(" ", false)
 	if parts.is_empty():
 		_add("ERROR", where, "empty condition")
@@ -437,7 +457,9 @@ func _write_output(chapter: String, scene: String, out_lines: Array) -> void:
 func _validate_ordering() -> void:
 	for id in scenes.keys():
 		var rec = scenes[id]
-		var cidx = CHAPTER_ORDER.find(rec["chapter"])
+		# bucket scenes (e.g. ambient) are always-available: treat as after the
+		# last season so their reads are never "payoff before seed".
+		var cidx = CHAPTER_ORDER.size() if rec.get("bucket", false) else CHAPTER_ORDER.find(rec["chapter"])
 		var needed := {}   # flag -> where (reads + requires)
 		for flag in rec["reads"].keys():
 			needed[flag] = rec["reads"][flag]

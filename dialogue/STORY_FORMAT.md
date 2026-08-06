@@ -108,6 +108,25 @@ A choice body runs until the next `>` or the group's `@end`.
 | `@goto title` | `=> title` (jump within file) |
 | `@endscene` | `=> END` |
 
+### Escape hatches (for DM constructs the tags don't model)
+Lossless fallbacks so *any* Dialogue Manager construct can be expressed. The
+reverse compiler (`tools/story_decompile.gd`) emits these automatically; you'll
+mostly meet them in already-converted scenes.
+| `.story` | → `.dialogue` | when |
+|---|---|---|
+| `@do <expr>` | `do <expr>` verbatim | a mutation beyond set/adjust/inventory |
+| `@raw <line>` | `<line>` verbatim | anything else, e.g. DM `% random-line` gossip |
+| `@if expr: <raw>` | `if <raw>` verbatim | compound conditions (`and`/`or`), `count == 0`, etc. |
+
+`@if expr:` still block-structures normally (`@elif`/`@else`/`@end`), and flags
+inside a raw expr are still picked up as reads for validation.
+
+### Chapters vs. buckets
+`chapter:` is normally a season (`year1_winter` … `year3_fall`, the timeline
+order the validator uses). The special bucket **`ambient`** routes to
+`dialogue/ambient/` and is treated as *always-available* — its reads are never
+"payoff before seed" (villagers gossip about whatever has happened).
+
 ---
 
 ## 3. Worked example (reproduces the current `elder_mara.dialogue`)
