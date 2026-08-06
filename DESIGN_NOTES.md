@@ -862,3 +862,22 @@ enterable beyond the great hall.
 - Verified: 5 smoke tests (smithy/weaver/hero_home/villager_homes + phase9) all
   green; the only suite failures are the pre-existing phase4/5/6 combat-input
   tests, unchanged on main.
+
+## `.story` authoring format + compiler (story tree deploy pipeline)
+- New source format for the branching narrative: `res://story/**/*.story`,
+  screenplay-shaped with a tiny `@tag` vocabulary. Spec + full tag table:
+  `dialogue/STORY_FORMAT.md` (pointer added to CLAUDE.md).
+- `tools/story_compile.gd` (`extends SceneTree`) compiles each `.story` to
+  `res://dialogue/<chapter>/<scene>.dialogue` (routed by the header `chapter:`/
+  `scene:` — so reordering a scene to another season is a one-line header edit).
+- The header `chapter:` also feeds a whole-tree **seed-before-payoff validator**:
+  no scene may read/require a flag first SET in a later season (CHAPTER_ORDER,
+  which mirrors SEASON_ADVANCES in game/game.gd). Errors are the silent break
+  that reordering events otherwise causes; exits non-zero for pre-commit use.
+  Flags set in `.gd`/existing `.dialogue` count as global seeds (no false errors).
+- Verified: `elder_mara.story` compiles **byte-identical** to the shipped
+  hand-authored `elder_mara.dialogue` (round-trip proof); a negative test
+  (a Y1 scene reading `meteor_fallen`, set in Y3 winter) is correctly flagged.
+- Generated `.dialogue` is canonical output — don't hand-edit; still run
+  `tools/lint_dialogue.gd` on the result. Existing hand-authored `.dialogue`
+  files are untouched until a scene is migrated to `.story`.
