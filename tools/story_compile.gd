@@ -8,9 +8,13 @@ extends SceneTree
 ## chain across the whole tree: no scene may READ or REQUIRE a flag that is first
 ## SET in a later chapter (the silent break that reordering scenes causes).
 ##
-## Run:  Godot --headless --path <abs> -s tools/story_compile.gd
-## Exit: 0 = compiled clean, 1 = errors (nothing written when structural errors
-##       exist in a file; ordering errors are reported but files still compile).
+## Run:   Godot --headless --path <abs> -s tools/story_compile.gd
+## Check: ... -s tools/story_compile.gd -- --check
+##        Dry run: parse + validate the whole story/ tree but write NO .dialogue
+##        files. Same exit code as a real run, so it drops straight into a
+##        pre-commit hook to guard seed-before-payoff ordering.
+## Exit: 0 = clean, 1 = errors (nothing written when structural errors exist in a
+##       file; ordering errors are reported but non-fatal files still compile).
 ##
 ## Caveat: an explicit-speaker line is detected as `Name: text`. A spoken line
 ## with a mid-sentence colon in the first ~24 chars could be misread as a
@@ -32,6 +36,8 @@ const EXTERNAL_SCAN := ["res://game", "res://scenes", "res://dialogue"]
 
 var errors := 0
 var warnings := 0
+var dry_run := false        # --check: validate only, write nothing
+var written := 0            # count of .dialogue files actually written
 var issues := []            # [severity, where, msg]
 var re_extern_set: RegEx    # set_var/adjust_var in .gd / .dialogue
 
@@ -41,6 +47,9 @@ var scenes := {}            # id -> {chapter, path, reads:{flag:line}, writes:{f
 var flag_first_set := {}
 
 func _init():
+	for a in OS.get_cmdline_user_args() + OS.get_cmdline_args():
+		if a == "--check" or a == "--dry-run":
+			dry_run = true
 	re_extern_set = RegEx.create_from_string('(set_var|adjust_var)\\(\\s*"([^"]+)"')
 
 	var sources := []
@@ -217,7 +226,9 @@ func _compile_file(src: String) -> void:
 	for flag in rec["writes"].keys():
 		_note_first_set(flag, cidx)
 
-	_write_output(chapter, scene, out_lines)
+	if not dry_run:
+		_write_output(chapter, scene, out_lines)
+		written += 1
 
 func _parse_header_line(line: String, header: Dictionary) -> void:
 	var t = line.strip_edges()
@@ -451,8 +462,11 @@ func _validate_ordering() -> void:
 
 # ------------------------------------------------------------------- report
 func _report(count: int) -> void:
-	print("\n=== STORY COMPILE ===")
-	print("compiled %d .story scene(s) -> %s" % [count, DIALOGUE_ROOT])
+	print("\n=== STORY %s ===" % ("CHECK (dry run)" if dry_run else "COMPILE"))
+	if dry_run:
+		print("validated %d .story scene(s) — no files written" % count)
+	else:
+		print("compiled %d .story scene(s) -> %s (%d file(s) written)" % [count, DIALOGUE_ROOT, written])
 	var order = {"ERROR": 0, "WARNING": 1}
 	issues.sort_custom(func(a, b): return order[a[0]] < order[b[0]])
 	for issue in issues:
@@ -462,4 +476,6 @@ func _report(count: int) -> void:
 		print("clean — no issues.")
 	else:
 		print("%d error(s), %d warning(s)." % [errors, warnings])
-	print("Now run tools/lint_dialogue.gd on the generated .dialogue files.\n")
+	if not dry_run:
+		print("Now run tools/lint_dialogue.gd on the generated .dialogue files.")
+	print("")

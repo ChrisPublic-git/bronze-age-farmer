@@ -881,3 +881,6 @@ enterable beyond the great hall.
 - Generated `.dialogue` is canonical output — don't hand-edit; still run
   `tools/lint_dialogue.gd` on the result. Existing hand-authored `.dialogue`
   files are untouched until a scene is migrated to `.story`.
+- `-- --check` flag on the compiler = dry run: validates the whole story/ tree
+  (structure + seed-before-payoff) but writes NO .dialogue and still exits
+  non-zero on error — drop-in for a pre-commit hook.

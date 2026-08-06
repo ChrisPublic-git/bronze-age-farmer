@@ -174,3 +174,12 @@ So. Chieftain at eighteen. Your father led forty winters, and still the hunger f
 Author flow: write `.story` → run converter → run `tools/lint_dialogue.gd` on the
 generated `.dialogue` → test in the Dialogue Manager tab. The converter is the
 only thing that writes `.dialogue`; don't hand-edit generated files.
+
+**Validate without writing** (pre-commit guard): add `-- --check` to the
+converter run. It parses and validates the whole `story/` tree — including
+seed-before-payoff ordering — but writes no `.dialogue` files, and exits non-zero
+on any error.
+
+```
+Godot --headless --path <abs> -s tools/story_compile.gd -- --check
+```
