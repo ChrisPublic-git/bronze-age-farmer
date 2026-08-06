@@ -8,6 +8,7 @@ is the cheap way to resume — skim it, then open only the files you need.
 - `DESIGN_NOTES.md` — running log of every design decision + gotcha. THE source.
 - `WALKTHROUGH.md` — the player-facing flow, year by year.
 - `dialogue/README.md` — how to author `.dialogue`; `dialogue/FLAGS.md` — every story flag.
+- `dialogue/STORY_FORMAT.md` — the `.story` screenplay format + tag vocabulary that compiles to `.dialogue` (use for authoring the branching story tree).
 - `git log` — what changed and why (commits are descriptive).
 - `tests/*.gd` — 22 headless smoke tests; they encode expected behavior.
 
