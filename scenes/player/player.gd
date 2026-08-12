@@ -72,6 +72,23 @@ func _on_hurt(hit_damage):
 	await get_tree().create_timer(0.6).timeout
 	invulnerable = false
 
+## Lightning knockback (Weather autoload): pushes away from the strike and
+## forces a brief stagger, overriding whatever state currently holds the
+## wheel — a status effect reached directly, not through input.
+func knock(from_position, strength):
+	if invulnerable:
+		return
+	var dir = global_position - from_position
+	if dir.length() < 1.0:
+		dir = Vector2(randf_range(-1.0, 1.0), randf_range(-1.0, 1.0))
+	velocity = dir.normalized() * strength
+	sprite.modulate = Color(0.75, 0.85, 1.0)
+	create_tween().tween_property(sprite, "modulate", Color.WHITE, 0.5)
+	$StateMachine.transition_to("Stagger")
+	invulnerable = true
+	await get_tree().create_timer(0.8).timeout
+	invulnerable = false
+
 ## Pillar 7: no death, ever. Going down means waking at the last save
 ## point — the world simply moves on without the hours between.
 func _on_downed():

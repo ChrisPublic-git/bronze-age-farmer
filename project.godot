@@ -27,6 +27,7 @@ InventoryManager="*res://game/inventory_manager.gd"
 DayNightCycle="*res://game/day_night_manager.gd"
 SaveManager="*res://game/save_manager.gd"
 Hunger="*res://game/hunger_manager.gd"
+Weather="*res://game/weather_manager.gd"
 DialogueManager="*res://addons/dialogue_manager/dialogue_manager.gd"
 
 [display]

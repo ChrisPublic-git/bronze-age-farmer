@@ -27,6 +27,19 @@ const HERO_HOME_INTERIOR_POS = Vector2(-1100, -500)
 const TEKEM_HOME_INTERIOR_POS = Vector2(-800, -1100)
 const EANASIR_HOME_INTERIOR_POS = Vector2(-800, -800)
 
+const StormLayer = preload("res://scenes/effects/storm_layer.gd")
+const LightningBolt = preload("res://scripts/effects/lightning_bolt.gd")
+const SCORCH_MARK = preload("res://scenes/effects/scorch_mark.tscn")
+
+## Roofed interiors, half the room's footprint (see the Backdrop sprites in
+## scenes/interiors/*.tscn: an 8px texture at scale (44, 32) = 352x256,
+## centered) padded a little for the doorway — lightning can't reach inside.
+const INTERIOR_HALF_SIZE = Vector2(190, 140)
+const INTERIOR_POSITIONS = [
+	INTERIOR_POS, SMITHY_INTERIOR_POS, WEAVER_INTERIOR_POS,
+	HERO_HOME_INTERIOR_POS, TEKEM_HOME_INTERIOR_POS, EANASIR_HOME_INTERIOR_POS,
+]
+
 func _ready():
 	randomize()
 	DayNightCycle.time_tick.connect(_on_time_tick)
@@ -36,6 +49,29 @@ func _ready():
 	_spawn_world_objects()
 	_spawn_forests()
 	_spawn_wilds()
+	add_child(StormLayer.new())
+	var indoor_zones = []
+	for pos in INTERIOR_POSITIONS:
+		indoor_zones.append(Rect2(pos - INTERIOR_HALF_SIZE, INTERIOR_HALF_SIZE * 2))
+	Weather.register_indoor_zones(indoor_zones)
+	Weather.lightning_warning.connect(_on_lightning_warning)
+	Weather.lightning_strike.connect(_on_lightning_strike)
+
+## Ground telegraph + bolt live in world space (so they land where the
+## storm actually threatens the player) — screen-space clouds/rain/flash are
+## StormLayer's job, not this.
+func _on_lightning_warning(strike_pos, telegraph_time):
+	var bolt = LightningBolt.new()
+	bolt.global_position = strike_pos
+	$Nature.add_child(bolt)
+	bolt.setup(telegraph_time)
+
+## Every strike that actually lands leaves a permanent scorch, whether or
+## not it caught the player — persisted like crops (persist_node group).
+func _on_lightning_strike(strike_pos):
+	var scorch = SCORCH_MARK.instantiate()
+	scorch.position = strike_pos
+	$Nature.add_child(scorch)
 
 ## The wadeable margin is DERIVED from the shoreline, not baked into the map:
 ## every deep-water cell touching land (8-neighbour) becomes shallow, so the

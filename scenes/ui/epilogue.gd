@@ -46,7 +46,7 @@ func advance():
 	if index >= slides.size():
 		GameState.set_var("game_complete", 1)
 		epilogue_finished.emit()
-		queue_free()
+		get_tree().change_scene_to_file("res://scenes/ui/play_again_screen.tscn")
 		return
 	text_label.text = slides[index]
 	text_label.modulate.a = 0.0

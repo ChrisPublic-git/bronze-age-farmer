@@ -901,3 +901,79 @@ enterable beyond the great hall.
   read-through (TOC + fenced `story` blocks). Regenerate when scenes change.
 - Existing `.dialogue` files are unchanged; `.story` is now the source of truth
   going forward — edit `.story`, recompile, don't hand-edit generated `.dialogue`.
+
+## Randomized storms (autoload "Weather")
+
+Ambient weather layered onto normal play, not a separate level.
+- `game/weather_manager.gd` (autoload `Weather`): rolls on a REAL-time
+  cooldown (170-300s, 40% chance), not the game clock — a fast-forwarded
+  in-game day (sleep, festivals) can never trigger one mid-test, since the
+  shortest roll interval outlasts every smoke test's watchdog (<=90s). While
+  active: drives `GameState.wind` gusts (also drifts arrows, see the Phase 10
+  wind mechanic), and `speed_factor()` (0.75x, mirrors `Hunger.speed_factor()`)
+  read by `walk.gd`. Storms last 40-90s.
+- Lightning is deliberately rare (one interval per 22-50s of an active storm,
+  so most storms have 0-2 strikes) and telegraphed: `lightning_warning(pos,
+  time)` fires 0.5s before `lightning_strike(pos)`, so a player who moves off
+  the marked spot escapes unscathed. Can't strike indoors — `game.gd`
+  registers a `Rect2` per hidden interior slot (`INTERIOR_POSITIONS`, derived
+  from the Backdrop sprite size in `scenes/interiors/*.tscn`) via
+  `Weather.register_indoor_zones()`; both the schedule and the resolve step
+  check it, so ducking inside mid-telegraph still saves you.
+- A landed strike near the player calls `player.knock()` (new): a shove +
+  brief `invulnerable` window (reused from the hurt-cooldown flag) + a forced
+  transition straight into a new `Stagger` player state
+  (`scenes/player/states/stagger.gd`) — entered directly via
+  `StateMachine.transition_to()`, not through any other state's
+  `_on_next_transitions()`, since it's a status effect the storm imposes, not
+  an input-driven transition.
+- Every landed strike (hit or miss) leaves a permanent scorch —
+  `scenes/effects/scorch_mark.gd/.tscn`, persisted the same way crops are
+  (`persist_node` group + `save_data()`/`apply_save()`), so it survives a
+  save/reload.
+- Visuals/audio are two separate pieces, both only instanced while game.tscn
+  is loaded (so nothing plays on the title screen even though `Weather`
+  itself keeps ticking as an autoload): `scenes/effects/storm_layer.gd`
+  (screen-space clouds via `ParallaxBackground`/`ParallaxLayer` tied to the
+  active Camera2D, a flash `ColorRect` layered *behind* the clouds so
+  lightning washes up through them, foreground rain `CPUParticles2D`) reacts
+  to `Weather`'s signals only; `scripts/effects/lightning_bolt.gd`
+  (world-space telegraph ring + jagged `Line2D` bolt + positional thunder) is
+  spawned per-strike by `game.gd`.
+- New synthesized audio (same technique as `tools/gen_wind_sound.gd`, the
+  project's only prior audio):`tools/gen_rain_sound.gd` -> `rain.res` (looping
+  hiss + scattered drop clicks) and `tools/gen_thunder_sound.gd` ->
+  `thunder.res` (one-shot crack sweeping into a rumble).
+- Verified `tests/storm_smoke`: quiet by default, a direct strike forces
+  Stagger + knockback + a scorch mark, consecutive strikes don't stack while
+  invulnerable, stagger wears off on its own, a distant strike is a no-op,
+  indoor zones block both scheduling and resolving a strike, `force_storm()`
+  drives wind resistance + gusts and ends on schedule. Full suite green
+  (phase4/5/6 fail identically on clean HEAD — pre-existing, unrelated).
+
+## Play Again screen + GameState.reset_for_new_game()
+
+Title screen and the winter cold-open cinematic already existed; the actual
+gap was the epilogue's dead end — nothing listened to `epilogue_finished`,
+so finishing the story just `queue_free()`d the epilogue and left the player
+sitting in frozen finale gameplay forever.
+- `scenes/ui/epilogue.gd`: the final `advance()` now
+  `change_scene_to_file()`s to the new `scenes/ui/play_again_screen.tscn`
+  (same carved-wood visual language as the title screen, reusing its
+  StyleBoxFlat buttons/backdrop/Pleiades) instead of just freeing itself.
+- Found in the process: chapters stamp `GameState.vars["chapter"]` as they're
+  entered and nothing ever cleared it, so replaying within the same running
+  process (no app restart — exactly what Play Again enables) would resume
+  mid-story instead of at Year 1 Winter. Fixed with
+  `GameState.reset_for_new_game()`: wipes `vars`/`wind` and resets
+  Inventory/ToolManager/DayNightCycle/Hunger/Weather to boot defaults. Both
+  `title_screen.gd _on_begin()` and `play_again_screen.gd _on_play_again()`
+  call it before opening the intro cinematic, so a stale mid-process replay
+  can no longer happen from either entry point.
+- `tests/finale_smoke.gd`: stops one `advance()` call short of the finish
+  branch (which now changes the scene) — same convention `title_smoke.gd`
+  already documents for `_on_begin`/`_on_continue`: a real scene change would
+  free the test's own root, so it's exercised manually/visually instead.
+- Verified `tests/play_again_smoke`: wiring/focus, and
+  `reset_for_new_game()` actually clearing chapter/flags/wind/inventory/tool/
+  clock/hunger/storm state set to simulate a just-finished playthrough.

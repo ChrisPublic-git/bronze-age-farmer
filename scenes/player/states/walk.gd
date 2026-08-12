@@ -10,8 +10,8 @@ func _on_physics_process(delta):
 	var direction = GameInputEvents.movement_input()
 	if direction != Vector2.ZERO:
 		player.player_direction = direction
-	# hunger shows in the legs (Hunger.speed_factor), never on screen
-	var factor = Hunger.speed_factor()
+	# hunger and storm wind resistance show in the legs, never on screen
+	var factor = Hunger.speed_factor() * Weather.speed_factor()
 	var terrain = player.terrain_at_feet()
 	if terrain == player.Terrain.SHALLOW:
 		factor *= WADE_FACTOR

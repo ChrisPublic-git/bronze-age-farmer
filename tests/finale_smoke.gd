@@ -119,10 +119,17 @@ func _ready():
 	check("toy horn" in all_text, "the children's game is found")
 	check("chose each other" in all_text, "the unity ending is read in the layers")
 	check("Seven Sisters still rise" in all_text, "the sky closes the story")
-	while is_instance_valid(epilogue):
+	# Drive through every remaining slide (index is already 0 — _ready()
+	# showed the first one) but stop short of the final advance() call: that
+	# one sets game_complete and changes the scene to the Play Again screen,
+	# which would free this test's own root (see title_smoke.gd's identical
+	# note on _on_begin/_on_continue) — exercised manually/visually instead.
+	for i in epilogue.slides.size() - 1:
 		epilogue.advance()
 		await get_tree().process_frame
-	check(GameState.get_var("game_complete") == 1, "the story completes")
+	check(epilogue.index == epilogue.slides.size() - 1, "every slide is reachable")
+	check(is_instance_valid(epilogue), "the epilogue is still up after its last slide")
+	check(GameState.get_var("game_complete") != 1, "game_complete waits for the final advance")
 
 	# --- herald settles into done-state ---
 	text = await _walk_text(ultimatum, "start")

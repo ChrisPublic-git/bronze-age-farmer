@@ -13,6 +13,7 @@
 [ext_resource type="Script" path="res://scenes/player/states/block.gd" id="10"]
 [ext_resource type="Script" path="res://scenes/player/states/aim.gd" id="11"]
 [ext_resource type="Script" path="res://scenes/player/states/swim.gd" id="13"]
+[ext_resource type="Script" path="res://scenes/player/states/stagger.gd" id="14"]
 
 [sub_resource type="RectangleShape2D" id="body"]
 size = Vector2(12, 8)
@@ -96,3 +97,6 @@ script = ExtResource("11")
 
 [node name="Swim" type="Node" parent="StateMachine"]
 script = ExtResource("13")
+
+[node name="Stagger" type="Node" parent="StateMachine"]
+script = ExtResource("14")

@@ -13,6 +13,7 @@ func _ready():
 
 func _on_begin():
 	# a fresh game opens on the winter cold-open cinematic (Continue skips it)
+	GameState.reset_for_new_game()
 	get_tree().change_scene_to_file("res://scenes/ui/intro_prologue.tscn")
 
 func _on_continue():
