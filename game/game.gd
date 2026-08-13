@@ -42,6 +42,7 @@ const INTERIOR_POSITIONS = [
 
 func _ready():
 	randomize()
+	$DialogueLayer.add_to_group("dialogue_layer")
 	DayNightCycle.time_tick.connect(_on_time_tick)
 	_on_time_tick(DayNightCycle.day, 0, 0)
 	_paint_shallow_margin()

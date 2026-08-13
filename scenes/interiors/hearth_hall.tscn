@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/objects/placeholder/black.png" id="1"]
 [ext_resource type="Texture2D" path="res://assets/objects/placeholder/interior_floor.png" id="2"]
@@ -6,6 +6,12 @@
 [ext_resource type="Texture2D" path="res://assets/objects/placeholder/hanging_rack.png" id="4"]
 [ext_resource type="PackedScene" path="res://scenes/world_objects/save_point.tscn" id="5"]
 [ext_resource type="PackedScene" path="res://scenes/world_objects/door.tscn" id="6"]
+
+[sub_resource type="RectangleShape2D" id="wall_ns"]
+size = Vector2(216, 8)
+
+[sub_resource type="RectangleShape2D" id="wall_ew"]
+size = Vector2(8, 166)
 
 [node name="HearthHall" type="Node2D"]
 
@@ -37,6 +43,24 @@ texture = ExtResource("4")
 [node name="RackEast" type="Sprite2D" parent="."]
 position = Vector2(62, -38)
 texture = ExtResource("4")
+
+[node name="Walls" type="StaticBody2D" parent="."]
+
+[node name="North" type="CollisionShape2D" parent="Walls"]
+position = Vector2(0, -79)
+shape = SubResource("wall_ns")
+
+[node name="South" type="CollisionShape2D" parent="Walls"]
+position = Vector2(0, 79)
+shape = SubResource("wall_ns")
+
+[node name="West" type="CollisionShape2D" parent="Walls"]
+position = Vector2(-104, 0)
+shape = SubResource("wall_ew")
+
+[node name="East" type="CollisionShape2D" parent="Walls"]
+position = Vector2(104, 0)
+shape = SubResource("wall_ew")
 
 [node name="ExitDoor" parent="." instance=ExtResource("6")]
 position = Vector2(0, 62)

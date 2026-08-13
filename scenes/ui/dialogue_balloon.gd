@@ -1,4 +1,4 @@
-extends CanvasLayer
+extends Control
 
 ## Classic-RPG diegetic dialogue balloon (design amendment #5): bottom-
 ## anchored carved-wood box, name plate, optional portrait, typewriter
@@ -6,9 +6,16 @@ extends CanvasLayer
 ## vertical choice list. Branching/mutations run through GameState's hidden
 ## vars via DM condition syntax — never surfaced as meters.
 ##
+## A Control, not its own CanvasLayer: a CanvasLayer created dynamically
+## well after the first frame (on a timer, or an interact press) silently
+## fails to render on the web export — it never gets included in the
+## stretch-mode scale transform the browser canvas negotiates with the DOM
+## asynchronously. game.tscn's "DialogueLayer" CanvasLayer exists from frame
+## one instead, and every balloon is added as a child of it.
+##
 ## Usage:
 ##   var balloon = preload("res://scenes/ui/dialogue_balloon.tscn").instantiate()
-##   get_tree().root.add_child(balloon)
+##   get_tree().get_first_node_in_group("dialogue_layer").add_child(balloon)
 ##   balloon.start(dialogue_resource, "start")
 
 var resource

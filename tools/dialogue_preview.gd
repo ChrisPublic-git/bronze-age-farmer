@@ -75,7 +75,10 @@ func play(path: String, title: String, flags: Dictionary) -> void:
 	apply_flags(flags)
 	var resource = build_resource(path)
 	var balloon = BALLOON.instantiate()
-	get_tree().root.add_child(balloon)
+	var layer := CanvasLayer.new()
+	layer.layer = 10
+	get_tree().root.add_child(layer)
+	layer.add_child(balloon)
 	balloon.start(resource, title)
 
 # ---------- UI ----------

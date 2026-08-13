@@ -27,7 +27,7 @@ func _meteor_scene():
 	var text = FileAccess.get_file_as_string("res://dialogue/year3_winter/meteor_fall.dialogue")
 	var resource = DialogueManager.create_resource_from_text(text)
 	var balloon = BALLOON.instantiate()
-	get_tree().root.add_child(balloon)
+	get_tree().get_first_node_in_group("dialogue_layer").add_child(balloon)
 	balloon.start(resource, "start")
 
 func _spawn_cast():

@@ -47,4 +47,7 @@ script = ExtResource("4_dakft")
 [node name="InventoryPanel" type="CanvasLayer" parent="." instance=ExtResource("4")]
 script = ExtResource("6_u5opy")
 
+[node name="DialogueLayer" type="CanvasLayer" parent="."]
+layer = 10
+
 [node name="TouchControls" parent="." instance=ExtResource("7_touch")]
