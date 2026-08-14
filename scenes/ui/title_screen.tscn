@@ -1,9 +1,8 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scenes/ui/title_screen.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/ui/placeholder/title_backdrop.png" id="2"]
 [ext_resource type="Texture2D" path="res://assets/ui/placeholder/pleiades.png" id="3"]
-[ext_resource type="AudioStream" path="res://assets/audio/title/title_crickets.ogg" id="4"]
 
 [sub_resource type="StyleBoxFlat" id="button_normal"]
 bg_color = Color(0.055, 0.043, 0.032, 0.18)
@@ -160,6 +159,5 @@ theme_override_styles/focus = SubResource("focus_ring")
 mouse_filter = 2
 
 [node name="TitleCrickets" type="AudioStreamPlayer" parent="."]
-stream = ExtResource("4")
 volume_db = -14.0
 autoplay = true
