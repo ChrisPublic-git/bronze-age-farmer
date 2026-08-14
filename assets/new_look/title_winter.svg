@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" shape-rendering="crispEdges">
+  <rect width="640" height="360" fill="#10151a"/>
+  <rect y="238" width="640" height="122" fill="#d4d5ce"/>
+  <path d="M0 263 Q80 248 160 260 T320 257 T480 262 T640 253 V360 H0 Z" fill="#c1c5c2"/>
+  <path d="M0 300 Q115 278 222 294 T435 292 T640 284 V360 H0 Z" fill="#e0e0d8" opacity="0.55"/>
+
+  <!-- distant tree / stake silhouettes -->
+  <g fill="#26312f" opacity="0.72">
+    <rect x="75" y="194" width="3" height="49"/><polygon points="53,216 77,160 99,216"/>
+    <rect x="542" y="201" width="3" height="40"/><polygon points="522,219 544,169 565,219"/>
+    <rect x="483" y="211" width="3" height="29"/><polygon points="468,222 484,186 501,222"/>
+  </g>
+
+  <!-- lonely roundhouse, folk-art simple -->
+  <ellipse cx="321" cy="254" rx="74" ry="20" fill="#8f918b" opacity="0.35"/>
+  <rect x="265" y="217" width="112" height="43" fill="#5c4938"/>
+  <ellipse cx="321" cy="218" rx="56" ry="20" fill="#6c5942"/>
+  <polygon points="252,219 321,164 390,219" fill="#566044"/>
+  <polygon points="268,213 321,175 374,213" fill="#666b4b"/>
+  <rect x="306" y="229" width="25" height="31" fill="#20201c"/>
+  <rect x="312" y="235" width="13" height="18" fill="#694327"/>
+  <rect x="317" y="237" width="6" height="13" fill="#b9692f"/>
+  <rect x="292" y="188" width="7" height="21" fill="#554231" opacity="0.65"/>
+  <path d="M319 166 C311 149 326 140 318 126 C329 135 337 146 327 160 Z" fill="#687074" opacity="0.35"/>
+
+  <!-- Seven Sisters -->
+  <g fill="#ddd7bd">
+    <rect x="293" y="47" width="3" height="3"/><rect x="314" y="42" width="3" height="3"/>
+    <rect x="331" y="55" width="3" height="3"/><rect x="347" y="44" width="3" height="3"/>
+    <rect x="360" y="62" width="3" height="3"/><rect x="321" y="67" width="3" height="3"/>
+    <rect x="342" y="72" width="3" height="3"/>
+  </g>
+
+  <!-- sparse snow in air -->
+  <g fill="#dfe2df" opacity="0.55">
+    <rect x="42" y="93" width="2" height="2"/><rect x="88" y="128" width="2" height="2"/>
+    <rect x="139" y="74" width="2" height="2"/><rect x="201" y="114" width="2" height="2"/>
+    <rect x="421" y="92" width="2" height="2"/><rect x="474" y="132" width="2" height="2"/>
+    <rect x="535" y="78" width="2" height="2"/><rect x="596" y="119" width="2" height="2"/>
+  </g>
+</svg>
