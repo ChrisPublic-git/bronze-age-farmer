@@ -1,0 +1,109 @@
+name: Story validation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "story/**"
+      - "tools/story_compile.gd"
+      - "tools/lint_dialogue.gd"
+      - "tools/story_bible.gd"
+      - ".github/workflows/story-validation.yml"
+  pull_request:
+    paths:
+      - "story/**"
+      - "tools/story_compile.gd"
+      - "tools/lint_dialogue.gd"
+      - "tools/story_bible.gd"
+      - ".github/workflows/story-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: story-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate-and-build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install Godot 4.7.1
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -L \
+            "https://github.com/godotengine/godot/releases/download/4.7.1-stable/Godot_v4.7.1-stable_linux.x86_64.zip" \
+            -o /tmp/godot.zip
+          mkdir -p "$HOME/godot"
+          unzip -q /tmp/godot.zip -d "$HOME/godot"
+          chmod +x "$HOME/godot/Godot_v4.7.1-stable_linux.x86_64"
+          echo "$HOME/godot" >> "$GITHUB_PATH"
+
+      - name: Verify Godot
+        run: Godot_v4.7.1-stable_linux.x86_64 --version
+
+      - name: Validate .story dependency chain
+        run: >-
+          Godot_v4.7.1-stable_linux.x86_64
+          --headless
+          --path "$GITHUB_WORKSPACE"
+          -s tools/story_compile.gd
+          -- --check
+
+      - name: Compile .story to Dialogue Manager files
+        run: >-
+          Godot_v4.7.1-stable_linux.x86_64
+          --headless
+          --path "$GITHUB_WORKSPACE"
+          -s tools/story_compile.gd
+
+      - name: Lint generated dialogue
+        run: >-
+          Godot_v4.7.1-stable_linux.x86_64
+          --headless
+          --path "$GITHUB_WORKSPACE"
+          -s tools/lint_dialogue.gd
+
+      - name: Rebuild STORY_TREE.md
+        run: >-
+          Godot_v4.7.1-stable_linux.x86_64
+          --headless
+          --path "$GITHUB_WORKSPACE"
+          -s tools/story_bible.gd
+
+      - name: Require generated files to be committed on pull requests
+        if: github.event_name == 'pull_request'
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -n "$(git status --porcelain -- dialogue STORY_TREE.md)" ]]; then
+            echo "::error::Generated dialogue/story files are out of sync with story/*.story."
+            echo "Run the story compiler, dialogue lint, and story bible generator, then commit the generated files."
+            git status --short -- dialogue STORY_TREE.md
+            git diff -- dialogue STORY_TREE.md
+            exit 1
+          fi
+
+      - name: Commit generated story outputs on main
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "$(git status --porcelain -- dialogue STORY_TREE.md)" ]]; then
+            echo "Generated story files are already up to date."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dialogue STORY_TREE.md
+          git commit -m "Regenerate story outputs"
+          git push
