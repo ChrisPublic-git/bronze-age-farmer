@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" shape-rendering="crispEdges">
+  <rect width="640" height="360" fill="#222a30"/>
+  <path d="M0 230 Q120 209 228 226 T442 221 T640 217 V360 H0 Z" fill="#b9c0bf"/>
+  <path d="M0 268 Q116 245 239 263 T470 256 T640 249 V360 H0 Z" fill="#d6d8d3" opacity="0.83"/>
+
+  <!-- village ahead: only roundhouses -->
+  <g opacity="0.68">
+    <g transform="translate(402 173) scale(.62)">
+      <rect x="0" y="38" width="78" height="29" fill="#544435"/>
+      <polygon points="-8,40 39,5 86,40" fill="#505842"/>
+      <rect x="31" y="50" width="16" height="17" fill="#20211e"/>
+      <path d="M40 7 C35 -4 45 -10 41 -20 C50 -12 54 -1 48 7 Z" fill="#71797c" opacity=".35"/>
+    </g>
+    <g transform="translate(487 189) scale(.44)">
+      <rect x="0" y="38" width="78" height="29" fill="#514235"/>
+      <polygon points="-8,40 39,5 86,40" fill="#4c5540"/>
+      <rect x="31" y="50" width="16" height="17" fill="#20211e"/>
+    </g>
+    <g transform="translate(333 195) scale(.42)">
+      <rect x="0" y="38" width="78" height="29" fill="#514235"/>
+      <polygon points="-8,40 39,5 86,40" fill="#4c5540"/>
+      <rect x="31" y="50" width="16" height="17" fill="#20211e"/>
+    </g>
+  </g>
+
+  <!-- darker near foreground -->
+  <path d="M0 313 Q115 285 215 302 T443 299 T640 293 V360 H0 Z" fill="#9fa9a9" opacity=".64"/>
+
+  <!-- a few stakes/reeds poking through snow -->
+  <g stroke="#59615d" stroke-width="3" opacity=".7">
+    <path d="M91 274 l-4 -35 M98 273 l5 -29 M109 278 l-2 -38"/>
+    <path d="M560 254 l-4 -33 M568 256 l6 -27 M578 257 l-1 -38"/>
+  </g>
+</svg>
