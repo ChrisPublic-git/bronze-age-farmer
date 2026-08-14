@@ -2,20 +2,8 @@ name: Story validation
 
 on:
   push:
-    branches: [main]
-    paths:
-      - "story/**"
-      - "tools/story_compile.gd"
-      - "tools/lint_dialogue.gd"
-      - "tools/story_bible.gd"
-      - ".github/workflows/story-validation.yml"
+    branches: [main, "rebuild/new-look"]
   pull_request:
-    paths:
-      - "story/**"
-      - "tools/story_compile.gd"
-      - "tools/lint_dialogue.gd"
-      - "tools/story_bible.gd"
-      - ".github/workflows/story-validation.yml"
   workflow_dispatch:
 
 permissions:
@@ -49,6 +37,37 @@ jobs:
 
       - name: Verify Godot
         run: Godot_v4.7.1-stable_linux.x86_64 --version
+
+      - name: Import project and parse resources
+        run: >-
+          Godot_v4.7.1-stable_linux.x86_64
+          --headless
+          --path "$GITHUB_WORKSPACE"
+          --editor --quit
+
+      - name: Smoke-load rebuilt title screen
+        run: >-
+          Godot_v4.7.1-stable_linux.x86_64
+          --headless
+          --path "$GITHUB_WORKSPACE"
+          --quit-after 4
+          res://scenes/ui/title_screen.tscn
+
+      - name: Smoke-load rebuilt winter prologue
+        run: >-
+          Godot_v4.7.1-stable_linux.x86_64
+          --headless
+          --path "$GITHUB_WORKSPACE"
+          --quit-after 4
+          res://scenes/ui/intro_prologue.tscn
+
+      - name: Smoke-load playable opening roundhouse
+        run: >-
+          Godot_v4.7.1-stable_linux.x86_64
+          --headless
+          --path "$GITHUB_WORKSPACE"
+          --quit-after 4
+          res://scenes/opening/opening_roundhouse.tscn
 
       - name: Validate .story dependency chain
         run: >-
@@ -86,7 +105,6 @@ jobs:
           set -euo pipefail
           if [[ -n "$(git status --porcelain -- dialogue STORY_TREE.md)" ]]; then
             echo "::error::Generated dialogue/story files are out of sync with story/*.story."
-            echo "Run the story compiler, dialogue lint, and story bible generator, then commit the generated files."
             git status --short -- dialogue STORY_TREE.md
             git diff -- dialogue STORY_TREE.md
             exit 1
