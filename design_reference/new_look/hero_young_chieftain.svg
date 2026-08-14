@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="768" viewBox="0 0 128 192" shape-rendering="crispEdges">
+  <rect width="128" height="192" fill="#1d1c19"/>
+  <text x="64" y="14" text-anchor="middle" font-family="monospace" font-size="7" font-weight="bold" fill="#b48b52">YOUNG CHIEFTAIN</text>
+  <ellipse cx="64" cy="172" rx="28" ry="6" fill="#121210"/>
+
+  <!-- legs / boots -->
+  <rect x="51" y="133" width="11" height="31" fill="#42452b"/>
+  <rect x="67" y="133" width="11" height="31" fill="#42452b"/>
+  <rect x="50" y="158" width="12" height="10" fill="#31271e"/>
+  <rect x="66" y="158" width="12" height="10" fill="#31271e"/>
+
+  <!-- tunic -->
+  <rect x="43" y="84" width="40" height="55" fill="#423326"/>
+  <rect x="46" y="88" width="34" height="44" fill="#4f3d2c"/>
+  <rect x="43" y="103" width="40" height="36" fill="#423326"/>
+  <polygon points="43,136 83,136 80,149 66,147 64,143 62,147 46,149" fill="#423326"/>
+  <rect x="37" y="91" width="8" height="41" fill="#423326"/>
+  <rect x="82" y="92" width="8" height="39" fill="#423326"/>
+  <rect x="37" y="124" width="8" height="12" fill="#8f6a4d"/>
+  <rect x="82" y="123" width="8" height="12" fill="#8f6a4d"/>
+
+  <!-- neck / face -->
+  <rect x="51" y="70" width="24" height="18" fill="#8f6a4d"/>
+  <rect x="45" y="48" width="37" height="31" fill="#b08b64"/>
+  <rect x="49" y="78" width="28" height="4" fill="#8f6a4d"/>
+
+  <!-- unruly hair -->
+  <rect x="42" y="39" width="40" height="16" fill="#271f1a"/>
+  <rect x="39" y="44" width="9" height="19" fill="#271f1a"/>
+  <rect x="76" y="43" width="10" height="18" fill="#271f1a"/>
+  <polygon points="42,43 48,34 53,40 59,31 64,39 70,33 73,41 82,36 81,50 42,50" fill="#271f1a"/>
+  <polygon points="43,49 61,46 66,53 60,59 59,68 52,73 45,69" fill="#271f1a"/>
+  <rect x="46" y="57" width="11" height="14" fill="#271f1a"/>
+  <polyline points="48,39 54,35 58,39" fill="none" stroke="#34281f" stroke-width="2"/>
+  <polyline points="67,39 72,35 76,40" fill="none" stroke="#34281f" stroke-width="2"/>
+  <!-- one visible eye -->
+  <rect x="69" y="59" width="3" height="3" fill="#141412"/>
+  <line x1="62" y1="73" x2="69" y2="73" stroke="#624636" stroke-width="1"/>
+
+  <!-- cloak thrown over shoulder -->
+  <polygon points="39,78 57,80 52,91 47,111 43,131 34,123 35,95" fill="#3d484c"/>
+  <polygon points="37,80 52,81 48,88 39,102 35,94" fill="#2f383b"/>
+  <line x1="38" y1="88" x2="42" y2="122" stroke="#4d585a" stroke-width="2"/>
+
+  <!-- prominent bronze brooch -->
+  <circle cx="53.5" cy="83.5" r="5.5" fill="#8f652f"/>
+  <circle cx="53.5" cy="83.5" r="3.5" fill="#ba893e"/>
+  <circle cx="53.5" cy="83.5" r="1.4" fill="#4c3a22"/>
+
+  <!-- belt -->
+  <rect x="43" y="118" width="40" height="5" fill="#5b3f29"/>
+  <rect x="61" y="118" width="6" height="6" fill="#8f652f"/>
+  <rect x="63" y="120" width="2" height="2" fill="#141412"/>
+
+  <!-- meteor sword at side -->
+  <polygon points="83,113 89,114 96,158 91,161" fill="#2a2b2b"/>
+  <line x1="87" y1="117" x2="93" y2="155" stroke="#4e5860" stroke-width="2"/>
+  <rect x="83" y="106" width="8" height="5" fill="#4e5860"/>
+  <rect x="85" y="99" width="4" height="9" fill="#7b8992"/>
+  <rect x="82" y="108" width="11" height="3" fill="#7b8992"/>
+  <!-- Seven Sisters marks on the meteor sword hilt -->
+  <g fill="#cdcfb8">
+    <rect x="86" y="101" width="1" height="1"/><rect x="89" y="102" width="1" height="1"/>
+    <rect x="85" y="104" width="1" height="1"/><rect x="88" y="105" width="1" height="1"/>
+    <rect x="90" y="106" width="1" height="1"/><rect x="84" y="107" width="1" height="1"/>
+    <rect x="87" y="108" width="1" height="1"/>
+  </g>
+  <line x1="79" y1="119" x2="87" y2="116" stroke="#5b3f29" stroke-width="2"/>
+
+  <text x="64" y="183" text-anchor="middle" font-family="monospace" font-size="4.2" fill="#826749">UNRULY HAIR · SHOULDER CLOAK · METEOR SWORD</text>
+</svg>
