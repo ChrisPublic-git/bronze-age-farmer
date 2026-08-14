@@ -3,6 +3,16 @@ extends Control
 ## Title screen — dark shroud, the Sisters overhead, carved-wood choices.
 ## Continue appears only when a banked fire exists; Begin always starts
 ## Year 1 Winter fresh. Fully pad-navigable (focus starts on Begin).
+## The visible title/menu treatment is carried by title_backdrop.png; the
+## buttons remain live controls over the painted menu for pad/mouse/touch.
+
+const SMOKE_COLOR := Color(0.62, 0.58, 0.50, 0.18)
+const SMOKE_ORIGIN := Vector2(500, 575)
+const CRICKET_VOLUME_DB := -14.0
+
+var _smoke_puffs: Array[ColorRect] = []
+var _sister_base_modulate := Color(1, 1, 1, 0.42)
+var _time := 0.0
 
 func _ready():
 	$Menu/Continue.visible = SaveManager.has_save()
@@ -10,6 +20,62 @@ func _ready():
 	$Menu/Begin.pressed.connect(_on_begin)
 	$Menu/Continue.pressed.connect(_on_continue)
 	$Menu/Quit.pressed.connect(_on_quit)
+	_configure_living_title()
+
+func _process(delta):
+	_time += delta
+	_animate_smoke()
+	_animate_sisters()
+
+func _configure_living_title():
+	# The new title backdrop is the authored visual source for title text,
+	# menu plates, hearth glow, dusk fields, and footer.
+	if has_node("LogoPlate"):
+		$LogoPlate.visible = false
+	if has_node("Title"):
+		$Title.visible = false
+	if has_node("Subtitle"):
+		$Subtitle.visible = false
+	if has_node("Footer"):
+		$Footer.visible = false
+
+	if has_node("Sisters"):
+		$Sisters.modulate = _sister_base_modulate
+
+	_setup_smoke()
+	if has_node("TitleCrickets"):
+		$TitleCrickets.volume_db = CRICKET_VOLUME_DB
+		$TitleCrickets.finished.connect($TitleCrickets.play)
+		$TitleCrickets.play()
+
+func _setup_smoke():
+	if not has_node("Smoke"):
+		return
+	var smoke_root = $Smoke
+	for child in smoke_root.get_children():
+		child.queue_free()
+	_smoke_puffs.clear()
+	for i in range(9):
+		var puff := ColorRect.new()
+		puff.color = SMOKE_COLOR
+		puff.size = Vector2(6 + (i % 3) * 2, 4 + (i % 2) * 2)
+		puff.position = SMOKE_ORIGIN
+		smoke_root.add_child(puff)
+		_smoke_puffs.append(puff)
+
+func _animate_smoke():
+	for i in _smoke_puffs.size():
+		var puff := _smoke_puffs[i]
+		var phase := fmod((_time * 0.055) + float(i) / float(_smoke_puffs.size()), 1.0)
+		var sway := sin(_time * 0.55 + float(i) * 1.7) * (4.0 + phase * 10.0)
+		puff.position = SMOKE_ORIGIN + Vector2(sway, -phase * 92.0)
+		puff.modulate.a = max(0.0, 0.28 * (1.0 - phase))
+
+func _animate_sisters():
+	if not has_node("Sisters"):
+		return
+	var twinkle := 0.34 + sin(_time * 1.35) * 0.06 + sin(_time * 2.1 + 1.4) * 0.035
+	$Sisters.modulate = Color(1.0, 1.0, 1.0, clamp(twinkle, 0.26, 0.46))
 
 func _on_begin():
 	# a fresh game opens on the winter cold-open cinematic (Continue skips it)
