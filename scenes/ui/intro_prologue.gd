@@ -1,31 +1,23 @@
 extends Control
 
 ## Cold-open cinematic, played on Begin (Continue skips it). Beats:
-##   black -> synthesized winter wind rises + fade in -> narration ->
-##   the hero presses into the village through a bitter storm ->
-##   the wind dies down, the snow thins, and we fade into the village (gameplay).
+##   the peaceful title-screen memory gives way to black -> synthesized winter
+##   wind rises + the authored winter image fades in -> the wind dies down,
+##   snow thins, and we fade into the village (gameplay).
 ## Any input skips straight to the game. The wind is procedural
-## (assets/audio/wind.res, tools/gen_wind_sound.gd) — the game ships no audio.
+## (assets/audio/wind.res, tools/gen_wind_sound.gd).
 
-const NARRATION := "The winter was long and cold; the harvest had been poor.\nThe old chieftain is dying..."
-const CREAM := Color(0.909, 0.862, 0.752)
 const WIND := preload("res://assets/audio/wind.res")
-const HERO_TEX := preload("res://assets/characters/placeholder/villager.png")
 
 var _done := false
 var _snow: CPUParticles2D
-var _hero: Sprite2D
-var _text: Label
 var _fade: ColorRect
 var _wind: AudioStreamPlayer
 
 func _ready():
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	var vp := get_viewport_rect().size
-	_full_rect(Color(0.17, 0.20, 0.24))         # cold winter sky
 	_snow = _make_snow(vp)
-	_hero = _make_hero(vp)
-	_text = _make_text(vp)
 	_fade = _full_rect(Color(0, 0, 0, 1))       # topmost, for the fades
 	_wind = AudioStreamPlayer.new()
 	_wind.stream = WIND
@@ -71,33 +63,6 @@ func _flake_texture() -> ImageTexture:
 			img.set_pixel(x, y, Color(1, 1, 1, clampf(1.0 - d / 3.0, 0.0, 1.0)))
 	return ImageTexture.create_from_image(img)
 
-func _make_hero(vp: Vector2) -> Sprite2D:
-	var s := Sprite2D.new()
-	s.texture = HERO_TEX
-	s.modulate = Color(0.06, 0.07, 0.09, 0.32)  # a dark figure, barely there
-	s.scale = Vector2(1.4, 1.4)
-	s.position = Vector2(vp.x * 0.5, vp.y * 0.86)
-	add_child(s)
-	move_child(s, get_child_count() - 2)        # under the snow but over the sky
-	return s
-
-func _make_text(vp: Vector2) -> Label:
-	var l := Label.new()
-	l.text = NARRATION
-	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	l.add_theme_color_override("font_color", CREAM)
-	l.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.7))
-	l.add_theme_constant_override("shadow_offset_y", 2)
-	l.add_theme_font_size_override("font_size", 16)
-	l.set_anchors_preset(Control.PRESET_FULL_RECT)
-	l.offset_top = vp.y * 0.30
-	l.offset_bottom = -vp.y * 0.30
-	l.modulate.a = 0.0
-	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(l)
-	return l
-
 # --- the sequence -----------------------------------------------------------
 
 func _run() -> void:
@@ -105,14 +70,7 @@ func _run() -> void:
 	_prop(_wind, "volume_db", -8.0, 2.6)         # the wind rises
 	await _fade_to(0.0, 2.2)                      # fade in from black
 	if _done: return
-	await _node_alpha(_text, 1.0, 1.5)           # narration in
-	if _done: return
-	await _wait(3.6)
-	if _done: return
-	await _node_alpha(_text, 0.0, 1.4)           # narration out
-	if _done: return
-	_prop(_hero, "position:y", _hero.position.y - 64.0, 5.5)  # he presses on
-	await _wait(2.6)
+	await _wait(5.2)
 	if _done: return
 	_prop(_wind, "volume_db", -45.0, 4.0)        # the wind dies down
 	_node_alpha(_snow, 0.05, 4.0)                # the snow thins

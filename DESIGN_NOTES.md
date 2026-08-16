@@ -977,3 +977,30 @@ sitting in frozen finale gameplay forever.
 - Verified `tests/play_again_smoke`: wiring/focus, and
   `reset_for_new_game()` actually clearing chapter/flags/wind/inventory/tool/
   clock/hunger/storm state set to simulate a just-finished playthrough.
+
+## Approved art direction + title/prologue integration (2026-08-14)
+
+- Added `design_reference/ART_DIRECTION.md` as the visual source of truth and
+  checked in the six approved reference images under `design_reference/art/`.
+  The direction locks the pleasing simplicity of the original concepts:
+  painterly chunky pixel texture, warm fire against cool atmosphere, readable
+  silhouettes, round thatched houses, and a water-protected isthmus village.
+- Historical details use Únětice/Nebra material culture and Must Farm's lived-in
+  domestic feeling, but roundhouses remain an intentional art-direction choice.
+  Explicitly reject generic medieval/Viking/fantasy shorthand and unrequested
+  increases in visual complexity.
+- `assets/ui/title/title_backdrop.png` is now the active final title art. The
+  scene keeps real transparent controls aligned over the painted BEGIN/CONTINUE/
+  QUIT plates, so mouse/touch/pad navigation still works without duplicating the
+  baked lettering. Continue stays in the layout but is disabled when no save
+  exists; focus receives only a restrained bronze outline.
+- Title ambience now combines quiet cricket audio, normalized-position drifting
+  smoke, a subtle Sisters twinkle, and a small low-frame-rate pixel-fire cycle.
+  The fire uses hard 2px colour blocks and irregular frame shapes rather than a
+  smooth modern particle effect.
+- `assets/ui/intro/long_winter.png` replaces the flat procedural winter sky and
+  placeholder villager. The animated snow and synthesized wind remain over the
+  authored image, preserving the title's peaceful memory -> bitter winter
+  emotional transition.
+- `art/seasonal_village_guide.png` controls palette/weather only; it must never
+  override the canonical simple isthmus layout.

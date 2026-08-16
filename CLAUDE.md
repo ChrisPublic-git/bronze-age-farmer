@@ -57,6 +57,18 @@ Live web build: https://bronze-age-farmer.netlify.app
 - Save-points, not death. Relocation is a valid strategy.
 - Content: protagonist is 18+; no romance before Y3 Summer; no sexual content ever.
 
+## Non-negotiable visual direction
+- Read `design_reference/ART_DIRECTION.md` before creating or replacing art.
+- The six approved images in `design_reference/art/` are the style bible.
+- Keep the simple painterly/chunky 16-bit texture; do not add detail merely to
+  make an image more realistic or impressive.
+- Home village = round thatched houses on an isthmus with water on three sides.
+  Únětice/Nebra material culture grounds the details; avoid generic medieval or
+  Viking shorthand. Roundhouses are an intentional departure from strict
+  reconstruction.
+- Fire stays chunky pixel art with believable irregular animation. Title
+  ambience stays subtle: drifting smoke, faint star twinkle, low crickets.
+
 ## How to work here cheaply (per user's global rules)
 - One feature/fix per session; start a FRESH session per major task.
 - Update `DESIGN_NOTES.md` + auto-memory before ending a session.
