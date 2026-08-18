@@ -977,3 +977,33 @@ sitting in frozen finale gameplay forever.
 - Verified `tests/play_again_smoke`: wiring/focus, and
   `reset_for_new_game()` actually clearing chapter/flags/wind/inventory/tool/
   clock/hunger/storm state set to simulate a just-finished playthrough.
+
+## Style bible + title screen art pass (2026-08-18)
+
+User supplied a set of "2.0" concept-art mockups (title screen, character
+roster, roundhouse asset kit, interior/village mood shots) as pasted images
+— no source files on disk, so nothing could be imported directly. Captured
+as `STYLE_BIBLE.md`: the authoritative reference for the visual direction,
+covering only the title screen so far; character sprites and the roundhouse
+kit are noted as future, separately-scoped work (full asset-pipeline
+overhaul, not a one-session task).
+- The existing `title_screen.tscn` composition (title card, Begin/Continue/
+  Quit, Pleiades overlay, footer line) already matched the mockup structure
+  almost exactly — this was a refinement of the CPU-generated placeholder
+  backdrop, not a rebuild.
+- `tools/gen_title_scene_art.gd`: reworked the backdrop toward the mockup —
+  wider/warmer horizon afterglow band, roof-thatch rim + rising smoke wisp
+  on the roundhouse, added a standing stone + short fence section, removed
+  the lone robed figure (not present in the reference composition).
+- `tools/gen_title_art.gd`: doubled the Pleiades canvas and spread the
+  cluster into a wider, more recognizable loose-dipper shape with a soft
+  glow halo on the brighter stars.
+- Footer text now ends with a period ("...you plant.") to match the mockup
+  copy exactly.
+- Confirms **Elder Mara** (previously an unapproved pending name per this
+  project's CLAUDE.md) via the user's own character-concepts mockup — treat
+  as approved going forward.
+- Verified via `tests/title_smoke` and `tests/play_again_smoke` (both share
+  the backdrop/button StyleBoxFlats) — PASS. No viewport screenshot tool
+  used per the headless-only rule; art checked by reading the generated PNGs
+  directly.
