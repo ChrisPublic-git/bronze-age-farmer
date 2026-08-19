@@ -978,6 +978,111 @@ sitting in frozen finale gameplay forever.
   `reset_for_new_game()` actually clearing chapter/flags/wind/inventory/tool/
   clock/hunger/storm state set to simulate a just-finished playthrough.
 
+## 2.0 art direction — player sprite (first asset replaced)
+
+User wants to move the whole game toward the "2.0" style captured in
+`STYLE_BIBLE.md`. No image-generation tool is available in this
+environment, so the actual replacement work is procedural — reworking the
+same `tools/gen_*.gd` CPU-drawn `Image` approach the placeholder art
+already uses, just with the new palette/silhouette details. `PROMPT_GUIDE.md`
+remains the path to real final-fidelity art via an external generator.
+Confirmed with the user to do this one asset group at a time rather than
+attempting the whole game at once; started with the player sprite since
+it's the most-seen asset and sets the proportions/shading approach.
+
+- `tools/gen_placeholder_player.gd`: player now reads as the Young
+  Chieftain — olive tunic, dark trousers, blue-gray shoulder cloak with a
+  brass clasp, a belt line. Frame layout (32×32 cells, 8 cols × 3 rows,
+  idle/walk/action/swim × down/up/side) is unchanged, so
+  `tools/build_player_frames.gd` (re-run after regenerating the sheet) and
+  the state-machine animation wiring didn't need touching.
+- Verified `tests/phase2_smoke` and `tests/water_smoke` — both PASS (the
+  `use_tool`/`cycle_tool` InputMap warning in water_smoke is pre-existing,
+  unrelated to this change).
+- Next up (pending user direction): the roundhouse building kit, then
+  interiors.
+
+## 2.0 art direction — NPC roster
+
+`tools/gen_placeholder_villagers.gd` reworked: 2.0 palette across the
+board, plus a small held/worn prop per character so each reads distinctly
+at 22×30 (`villager`/pitchfork, `smith`/hammer, `elder`/staff,
+`weaver`/basket, `bard`/lyre, `trader`/pouch — mapping to Forge-Mistress
+Senna, Elder Mara, and Ea-Nasir).
+- Three NPCs previously faked visual variety with a `Sprite.modulate` tint
+  over the generic `villager.png` (Bard: cyan tint in
+  `game/chapters/year1_summer.gd` + `year2_winter.gd`; Ea-Nasir: orange
+  tint in `year2_spring.gd`) — now point at real dedicated sprites and the
+  modulate lines are gone. The Weaver (`game/game.gd`, spawned inside
+  `WeaverInterior`) also moved off the generic texture onto `weaver.png`.
+- Verified `tests/weaver_smoke`, `tests/villager_homes_smoke`,
+  `tests/year1_summer_smoke`, `tests/year2_spring_smoke`,
+  `tests/year2_winter_smoke` — all PASS.
+
+## 2.0 art direction — final art drop replaces the procedural placeholders
+
+User ran `PROMPT_GUIDE.md`'s prompts through ChatGPT and produced a
+`BronzeAgeFarmer_ArtDrop` folder (title backdrop, Pleiades, player sheet,
+6 NPC portraits, plus hearth-effects/roundhouse-building/terrain art not
+wired in yet — see STYLE_BIBLE.md "Unused ArtDrop assets"). Every dropped
+file matched this project's existing placeholder dimensions exactly (640×360
+backdrop, 48×32 Pleiades, 256×96 8×3 player sheet, 22×30 NPCs), so this was
+a straight file copy over the same paths — zero code changes.
+- **Found first in a different checkout.** The drop folder was sitting in
+  `/Volumes/The Boneyard/GODOT_projects/bronze-age-farmer` (lowercase) —
+  a second, separate clone of this same GitHub repo, on branch
+  `rebuild/new-look`. That branch is a dormant side-experiment from
+  2026-08-13 (5 commits, all user-authored, SVG-based "deep winter"
+  reimagining with its own opening scene) predating today's style-bible
+  work and unrelated to it. Confirmed with the user before touching
+  anything: copy the matching PNGs into *this* project
+  (`BronzeAgeFarmer`, mixed-case), leave `rebuild/new-look` untouched.
+  Worth remembering this second checkout exists if title-screen/NPC art
+  ever seems to have "already been done" in a future session — check
+  which checkout you're actually in.
+- The three superseded `tools/gen_*.gd` procedural-art scripts
+  (`gen_title_scene_art.gd`, `gen_title_art.gd`, `gen_placeholder_player.gd`,
+  `gen_placeholder_villagers.gd`) are kept in the repo but header-commented
+  as superseded, since re-running any of them would silently overwrite the
+  final art with the old placeholder.
+- **Known content mismatch:** the dropped `villager.png` reads as a
+  spear-and-cloak figure close to the player's own Young Chieftain look,
+  not a plain worker — see STYLE_BIBLE.md for detail. It's reused for
+  several unrelated minor NPCs (taxman, healer, herald, envoy, village
+  child, Ulu, Tekem), so they all now look like chieftain-lookalikes.
+  Flagged, not fixed.
+- Re-verified the full art-touching test set after the swap:
+  `tests/phase2_smoke`, `tests/water_smoke`, `tests/weaver_smoke`,
+  `tests/villager_homes_smoke`, `tests/year1_summer_smoke`,
+  `tests/year2_spring_smoke`, `tests/year2_winter_smoke`,
+  `tests/title_smoke`, `tests/play_again_smoke` — all PASS.
+
+## 2.0 art direction — second, larger art drop (wildlife + future content)
+
+A second `BronzeAgeFarmer_ArtDrop` landed the same day, this time directly
+in the correct project (`assets/BronzeAgeFarmer_ArtDrop`, no second-checkout
+confusion this round). Bigger than the first: direct-replacement wildlife
+art plus a bunch of genuinely new content (bard performance animations,
+village children, sheep/chicken/village-dog) that doesn't have an existing
+code path yet.
+- Copied the 8 direct-replacement wildlife files (bear/boar/boar_wild/deer/
+  duck/goat/hare/pheasant) — dimensions matched exactly, zero code changes,
+  `game/wildlife.gd` already pointed at these paths.
+- Marked `tools/gen_placeholder_npcs.gd` and `tools/gen_wildlife_art.gd`
+  fully superseded; `tools/gen_hunting_art.gd` only partly (`_hare()` is
+  superseded, `_arrow()`/`_meat()` are still the live procedural art —
+  don't blanket-supersede a file that's still partially in use).
+- Verified `tests/phase10_smoke`, `tests/phase11_smoke`,
+  `tests/barrier_smoke`, `tests/water_smoke` — all PASS.
+- **Deliberately not wired this session** (see STYLE_BIBLE.md "Unused
+  ArtDrop assets" for the full list + why): hearth effects, roundhouse
+  buildings, terrain tiles, the Bard's extended performance-animation set
+  (he's currently a static `Sprite2D`, not `AnimatedSprite2D` — animating
+  him is a state-machine addition, not a file swap), village children (no
+  child NPC exists in any chapter yet), and three animal species with zero
+  existing spawn code (sheep, chicken, village dog). Each is its own
+  future-session unit of work.
+
 ## Style bible + title screen art pass (2026-08-18)
 
 User supplied a set of "2.0" concept-art mockups (title screen, character

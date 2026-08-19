@@ -1,7 +1,14 @@
 extends SceneTree
 
-## Generates a placeholder 4-direction player sheet (Cainos-palette, slim
-## naturalistic proportions per the art brief — not chibi).
+## SUPERSEDED 2026-08-18: assets/characters/placeholder/player_sheet.png is
+## now the final ChatGPT-generated art from BronzeAgeFarmer_ArtDrop (see
+## STYLE_BIBLE.md), same 8x3 grid layout as this script draws. Re-running
+## this script overwrites it with the older procedural placeholder — don't,
+## unless intentionally reverting.
+##
+## Generates a placeholder 4-direction player sheet — 2.0 style bible palette
+## (STYLE_BIBLE.md "Young Chieftain": blue-gray shoulder cloak with a clasp,
+## leather belt, dark trousers), slim naturalistic proportions — not chibi.
 ## Layout: 32x32 cells; rows = down/up/side; cols = idle(0), walk(1-2),
 ## action(3-5), swim(6-7 — body submerged to the chest, arms stroking).
 ## Side row faces right; left is flip_h.
@@ -10,7 +17,11 @@ extends SceneTree
 const CELL = 32
 
 var skin = Color("c9a889")
-var tunic = Color("8a7a5f")
+var tunic = Color("6f6b45")       # olive/khaki tunic
+var trousers = Color("332b1f")    # dark brown trousers
+var cloak = Color("5c6470")       # blue-gray shoulder cloak
+var clasp = Color("c9a04a")       # brass clasp accent
+var belt = Color("2e241c")
 var hair = Color("4a3a2c")
 var eye = Color("2e241c")
 var tool_c = Color("9aa0a6")
@@ -45,10 +56,19 @@ func _draw_pose(img, col, row):
 	# legs: two 3px columns, feet on y=29 (node origin = ground contact)
 	var left_up = 1 if lead_leg == 0 else 0
 	var right_up = 1 if lead_leg == 1 else 0
-	img.fill_rect(Rect2i(ox + 12, oy + 25 - left_up, 3, 5), hair)
-	img.fill_rect(Rect2i(ox + 17, oy + 25 - right_up, 3, 5), hair)
-	# torso: slim tunic
+	img.fill_rect(Rect2i(ox + 12, oy + 25 - left_up, 3, 5), trousers)
+	img.fill_rect(Rect2i(ox + 17, oy + 25 - right_up, 3, 5), trousers)
+	# torso: olive tunic
 	img.fill_rect(Rect2i(ox + 11, oy + 13 - bob, 10, 12), tunic)
+	# shoulder cloak + brass clasp — full back coverage when facing away,
+	# a single trailing wedge on the near side otherwise
+	if row == 1:
+		img.fill_rect(Rect2i(ox + 11, oy + 13 - bob, 10, 7), cloak)
+	else:
+		img.fill_rect(Rect2i(ox + 11, oy + 13 - bob, 3, 11), cloak)
+		img.set_pixel(ox + 13, oy + 13 - bob, clasp)
+	# belt
+	img.fill_rect(Rect2i(ox + 11, oy + 22 - bob, 10, 1), belt)
 	# head
 	img.fill_rect(Rect2i(ox + 12, oy + 5 - bob, 8, 8), skin)
 	# hair cap; covers face fully on "up" row

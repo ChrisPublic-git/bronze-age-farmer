@@ -1,5 +1,11 @@
 extends SceneTree
 
+## SUPERSEDED 2026-08-18: assets/characters/placeholder/{deer,boar_wild,
+## pheasant,duck}.png are now final ChatGPT-generated art from
+## BronzeAgeFarmer_ArtDrop (see STYLE_BIBLE.md). Re-running this script
+## overwrites them with the older procedural placeholders — don't, unless
+## intentionally reverting.
+##
 ## Placeholder sprites for wild game: deer, boar, pheasant, duck. Muted
 ## palette, feet at the bottom row (origin = ground contact for Y-sort).
 ## Run: Godot --headless --path <abs> -s tools/gen_wildlife_art.gd

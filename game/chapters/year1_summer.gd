@@ -47,8 +47,7 @@ func _spawn_cast():
 	var bard = VILLAGER.instantiate()
 	bard.name = "Bard"
 	bard.dialogue_file = "res://dialogue/year1_summer/bard_road.dialogue"
-	bard.get_node("Sprite").texture = load("res://assets/characters/placeholder/villager.png")
-	bard.get_node("Sprite").modulate = Color(0.75, 0.9, 0.9)
+	bard.get_node("Sprite").texture = load("res://assets/characters/placeholder/bard.png")
 	bard.position = Vector2(420, 110)
 	bard.add_to_group("chapter_cast")
 	nature.add_child(bard)

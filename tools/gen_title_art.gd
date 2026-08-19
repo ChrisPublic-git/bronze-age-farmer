@@ -1,5 +1,10 @@
 extends SceneTree
 
+## SUPERSEDED 2026-08-18: assets/ui/placeholder/pleiades.png is now the final
+## ChatGPT-generated art from BronzeAgeFarmer_ArtDrop (see STYLE_BIBLE.md).
+## Re-running this script overwrites it with the older procedural
+## placeholder — don't, unless intentionally reverting.
+##
 ## The Seven Sisters for the title screen — the game's celestial calendar,
 ## first thing the player ever sees.
 ## Run: Godot --headless --path . -s tools/gen_title_art.gd

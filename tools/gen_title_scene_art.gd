@@ -1,5 +1,10 @@
 extends SceneTree
 
+## SUPERSEDED 2026-08-18: assets/ui/placeholder/title_backdrop.png is now the
+## final ChatGPT-generated art from BronzeAgeFarmer_ArtDrop (see
+## STYLE_BIBLE.md). Re-running this script overwrites it with the older
+## procedural placeholder — don't, unless intentionally reverting.
+##
 ## Title backdrop (640x360): a somber Bronze Age dusk — night sky fading to a
 ## warm afterglow band, layered hill silhouettes, a thatched roundhouse with
 ## an ember-lit doorway and a wisp of smoke, two trees, and a standing stone

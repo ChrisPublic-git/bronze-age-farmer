@@ -1,5 +1,11 @@
 extends SceneTree
 
+## SUPERSEDED 2026-08-18: assets/characters/placeholder/{bear_sheet,
+## boar_sheet,goat_sheet}.png are now final ChatGPT-generated art from
+## BronzeAgeFarmer_ArtDrop (see STYLE_BIBLE.md). Re-running this script
+## overwrites them with the older procedural placeholders — don't, unless
+## intentionally reverting.
+##
 ## Placeholder NPC sheets in the Cainos palette. Per species: 2 columns
 ## (idle, walk leg-shift), 1 row, facing right (flip_h for left).
 ## Run: Godot --headless --path . -s tools/gen_placeholder_npcs.gd
