@@ -39,8 +39,7 @@ func _spawn_cast():
 	var dealer = VILLAGER.instantiate()
 	dealer.name = "EaNasir"
 	dealer.dialogue_file = "res://dialogue/year2_spring/ea_nasir.dialogue"
-	dealer.get_node("Sprite").texture = load("res://assets/characters/placeholder/villager.png")
-	dealer.get_node("Sprite").modulate = Color(1.0, 0.75, 0.5)
+	dealer.get_node("Sprite").texture = load("res://assets/characters/placeholder/trader.png")
 	dealer.position = Vector2(470, 130)
 	dealer.add_to_group("chapter_cast")
 	nature.add_child(dealer)

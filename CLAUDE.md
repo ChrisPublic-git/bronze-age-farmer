@@ -61,4 +61,6 @@ Live web build: https://bronze-age-farmer.netlify.app
 - One feature/fix per session; start a FRESH session per major task.
 - Update `DESIGN_NOTES.md` + auto-memory before ending a session.
 - Commit at the end of a working unit (branch is `main`, local only, no remote).
-- Unapproved invented names pending user OK: Elder Mara, Forge-Mistress Senna, Tekem.
+- Unapproved invented names pending user OK: Forge-Mistress Senna, Tekem.
+  (Elder Mara confirmed 2026-08-18 — appears in the user's own 2.0 character
+  concept art, see STYLE_BIBLE.md.)

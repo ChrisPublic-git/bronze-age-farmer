@@ -307,7 +307,7 @@ func _spawn_world_objects():
 	var weaver = preload("res://scenes/npcs/villager.tscn").instantiate()
 	weaver.name = "Weaver"
 	weaver.dialogue_file = "res://dialogue/ambient/villager_small_talk.dialogue"
-	weaver.get_node("Sprite").texture = load("res://assets/characters/placeholder/villager.png")
+	weaver.get_node("Sprite").texture = load("res://assets/characters/placeholder/weaver.png")
 	weaver.position = WEAVER_INTERIOR_POS + Vector2(30, 20)
 	$Nature.add_child(weaver)
 

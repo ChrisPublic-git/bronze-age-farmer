@@ -22,6 +22,10 @@ func _arrow():
 	img.set_pixel(1, 3, shaft)
 	img.save_png("res://assets/objects/placeholder/arrow.png")
 
+## SUPERSEDED 2026-08-18: hare.png is now final ChatGPT-generated art from
+## BronzeAgeFarmer_ArtDrop (see STYLE_BIBLE.md) — calling this overwrites it
+## with the older procedural placeholder. _arrow() and _meat() below are
+## still current/live.
 ## 16x12 hare, feet at the bottom row.
 func _hare():
 	var img = Image.create(16, 12, false, Image.FORMAT_RGBA8)
